@@ -34,7 +34,7 @@ The authoritative patch catalog with descriptions and options is generated in RE
 ### B. Telemetry & Tracking Elimination
 - **Block Trackers**:
   - *Objective*: Prevent transmission of usage logs, crash events, and advertising attribution data.
-  - *How*: Strips advertising identifier and attribution permissions from the manifest, and stubs third-party crash reporting and event tracking methods.
+  - *How*: Strips advertising identifier, attribution, and location permissions from the manifest, including legacy `<uses-permission-sdk-23>` declarations, and stubs third-party crash reporting and event tracking methods.
 
 ### C. Pro Subscription & Feature Gating
 - **Unlock Pro**:

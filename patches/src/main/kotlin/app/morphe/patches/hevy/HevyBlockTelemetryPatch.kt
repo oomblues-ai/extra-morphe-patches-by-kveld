@@ -53,14 +53,16 @@ private val hevyTelemetryResourcePatch = resourcePatch(
         var disabledReceivers = 0
 
         document(manifestFile.absolutePath).use { doc ->
-            // 1. Remove tracking & ads permissions
-            val usesPermissions = doc.getElementsByTagName("uses-permission")
+            // 1. Remove tracking & ads permissions (both <uses-permission> and <uses-permission-sdk-23>)
             val toRemove = mutableListOf<Element>()
-            for (i in 0 until usesPermissions.length) {
-                val elem = usesPermissions.item(i) as? Element ?: continue
-                val name = elem.getAttribute("android:name")
-                if (name in blockedPermissions) {
-                    toRemove.add(elem)
+            for (tagName in listOf("uses-permission", "uses-permission-sdk-23")) {
+                val nodes = doc.getElementsByTagName(tagName)
+                for (i in 0 until nodes.length) {
+                    val elem = nodes.item(i) as? Element ?: continue
+                    val name = elem.getAttribute("android:name")
+                    if (name in blockedPermissions) {
+                        toRemove.add(elem)
+                    }
                 }
             }
             toRemove.forEach {
