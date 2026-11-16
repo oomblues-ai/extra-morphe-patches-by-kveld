@@ -11,7 +11,7 @@ Technical documentation and patch catalog for NokoPrint on Android.
 | **Target App** | NokoPrint - WiFi, Bluetooth, USB |
 | **Package Name** | `com.nokoprint` |
 | **Target Version** | `Single pinned version (see README Patch Catalog)` |
-| **Target Package Format** | XAPK bundle |
+| **Target Package Format** | APKS bundle |
 | **Primary Architecture** | universal (`arm64-v8a` / `armeabi-v7a` / `x86` / `x86_64`) |
 | **Download Target** | [APKCube](https://apkcube.com/nokoprint-print-from-phone/com.nokoprint) |
 | **Authoritative Source** | APKCube |
@@ -57,5 +57,5 @@ The authoritative patch catalog with descriptions and options is generated in RE
 
 ## 4. Known Limitations
 
-- **XAPK Container Format**: Target package is distributed as an XAPK container containing split architecture binaries.
+- **APKS Container Format**: The target package is distributed as an APKS container holding the base APK plus split architecture and density binaries.
 - **Driver Download Connectivity**: Hardening network security preserves HTTP endpoints required by legacy network printers and remote driver repositories.

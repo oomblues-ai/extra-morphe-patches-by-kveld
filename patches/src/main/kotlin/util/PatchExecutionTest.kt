@@ -101,15 +101,20 @@ enum class TargetApp(
         appName = "NokoPrint",
         packageName = Constants.NOKOPRINT_PACKAGE_NAME,
         candidateFilenames = listOf(
+            "NokoPrint-Print-from-Phone_${Constants.NOKOPRINT_TARGET_VERSION}_apkcube.apks",
+            "nokoprint_${Constants.NOKOPRINT_TARGET_VERSION}_apkcube.apks",
+            "com.nokoprint_${Constants.NOKOPRINT_TARGET_VERSION}.apks",
+            "nokoprint_${Constants.NOKOPRINT_TARGET_VERSION}.apks",
             "nokoprint_${Constants.NOKOPRINT_TARGET_VERSION}_orig.xapk",
             "NokoPrint+-+Print+from+Phone_${Constants.NOKOPRINT_TARGET_VERSION}_APKPure.xapk",
             "com.nokoprint_${Constants.NOKOPRINT_TARGET_VERSION}.xapk",
             "com.nokoprint_${Constants.NOKOPRINT_TARGET_VERSION}.apk",
             "nokoprint_${Constants.NOKOPRINT_TARGET_VERSION}.apk",
+            "nokoprint.apks",
             "nokoprint.xapk",
             "nokoprint.apk",
         ),
-        filePattern = Regex("(?i).*nokoprint.*\\.(?:apk|xapk)$"),
+        filePattern = Regex("(?i).*nokoprint.*\\.(?:apk|apkm|xapk|apks)$"),
         patchDirectoryPart = "nokoprint",
         referenceSha256 = Constants.NOKOPRINT_INPUT_SHA256,
     ),
@@ -520,7 +525,9 @@ fun main(args: Array<String>) {
     val userHome = System.getProperty("user.home") ?: "."
     val searchDirs = getSearchDirectories(userHome)
 
-    val explicitApkArg = args.firstOrNull { it.endsWith(".apk") || it.endsWith(".apkm") || File(it).isFile }
+    val explicitApkArg = args.firstOrNull {
+        it.endsWith(".apk") || it.endsWith(".apkm") || it.endsWith(".xapk") || it.endsWith(".apks") || File(it).isFile
+    }
         ?: System.getenv("TARGET_APK_PATH")
         ?: System.getProperty("targetApk")
         ?: System.getProperty("apk")
@@ -661,7 +668,7 @@ fun main(args: Array<String>) {
                 false
             }
             if (isPartialSplit) {
-                println("[APKM] Detected partial base APK without split DEX. Redirecting to bundle: ${companionApkm.name}")
+                println("[CONTAINER] Detected partial base APK without split DEX. Redirecting to bundle: ${companionApkm.name}")
                 companionApkm
             } else {
                 apkFile
@@ -673,7 +680,7 @@ fun main(args: Array<String>) {
         apkFile
     }
 
-    val actualApkFile = if (effectiveApkFile.name.endsWith(".apkm", ignoreCase = true) || effectiveApkFile.name.endsWith(".xapk", ignoreCase = true)) {
+    val actualApkFile = if (effectiveApkFile.name.endsWith(".apkm", ignoreCase = true) || effectiveApkFile.name.endsWith(".xapk", ignoreCase = true) || effectiveApkFile.name.endsWith(".apks", ignoreCase = true)) {
         val apkmExtractDir = File("build/tmp/patcher-apkm-source").absoluteFile
         apkmExtractDir.deleteRecursively()
         apkmExtractDir.mkdirs()
@@ -735,7 +742,7 @@ fun main(args: Array<String>) {
                         java.nio.file.Files.write(entryPath, dexBytes)
                     }
                 }
-                println("[APKM] Merged ${splitDexes.size} DEX file(s) from split APK(s) into base.apk (total DEX files: $maxDexIndex)")
+                println("[CONTAINER] Merged ${splitDexes.size} DEX file(s) from split APK(s) into base.apk (total DEX files: $maxDexIndex)")
             }
         }
         extractedBase

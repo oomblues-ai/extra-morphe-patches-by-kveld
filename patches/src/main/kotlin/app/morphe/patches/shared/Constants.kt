@@ -117,18 +117,18 @@ object Constants {
     )
 
     const val NOKOPRINT_PACKAGE_NAME = "com.nokoprint"
-    const val NOKOPRINT_TARGET_VERSION = "5.28.8"
-    const val NOKOPRINT_INPUT_SHA256 = "99eae16361f290a750ba317a9e5abc7b5701f1eb08652417e3fc643698e46a52"
+    const val NOKOPRINT_TARGET_VERSION = "5.30.0"
+    const val NOKOPRINT_INPUT_SHA256 = "415cbf76db3fb5eb1d145b8953c06c182034d755fe57388b5e1613be4aee19ca"
 
     val COMPATIBILITY_NOKOPRINT = Compatibility(
         name = "NokoPrint - WiFi, Bluetooth, USB",
         packageName = NOKOPRINT_PACKAGE_NAME,
-        apkFileType = ApkFileType.XAPK,
+        apkFileType = ApkFileType.APKS,
         appIconColor = 0x0288D1,
         targets = listOf(
             AppTarget(
                 version = NOKOPRINT_TARGET_VERSION,
-                description = "Download com.nokoprint v$NOKOPRINT_TARGET_VERSION (XAPK bundle) from APKPure",
+                description = "Download com.nokoprint v$NOKOPRINT_TARGET_VERSION (APKS bundle) from APKCube",
             )
         )
     )
