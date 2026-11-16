@@ -52,7 +52,7 @@ The authoritative patch catalog with descriptions and options is generated in RE
 
 4. **Bypass Signature Check**:
    - **Objective**: Allow re-signed application packages to run without integrity errors or tamper alerts.
-   - **How**: Returns the official APK signature hash during telemetry checks, clears the signature blacklist, silences tamper toasts, disables injection detection gates, stubs the cracking verdict persistence plus the security dialog render, and neutralizes a second cracking interceptor on the template feed (it would otherwise relaunch the notice on specific server verdicts) so the blocking notice can never display, and stubs Pangle PGL signature verification gates.
+   - **How**: Returns the official APK signature hash during telemetry checks, clears the signature blacklist, silences tamper toasts, disables injection detection gates, stubs the cracking verdict persistence plus the security dialog render, and neutralizes a second cracking interceptor on the template feed (it would otherwise relaunch the notice on specific server verdicts) so the blocking notice can never display, stubs Pangle PGL signature verification gates, and disables the startup version update gate so a repackaged build is never shown the blocking dialog that sends the user to the app store.
 
 5. **Bypass Unsafe Package Modal**:
    - **Objective**: Prevent blocking security warning dialogs on startup.
@@ -121,6 +121,9 @@ The authoritative patch catalog with descriptions and options is generated in RE
    A widely shared mod APK advertising premium unlock, watermark removal, and working online features was compared statically against this patch set. Every advertised behavior maps to a patch already present here (Unlock Premium incl. BusinessManager flags, Remove Watermark incl. default ending, Ultra HD export, premium templates, effects region bypass, API redirect). The mod keeps stock API hosts, stock device identifiers, and all bundled ad and analytics SDKs, so its feature set is a subset of what these patches provide; differences in online-feature behavior between the mod and a patched build come from request content (hosts, app version, device identifiers) or region, not from a technique the mod has and this set lacks.
 7. **Shared Effects Device Identifier**:
    Bypass Effects Region Restriction sends the same constant device identifier (`0`) and platform (`windows`) on every install. If the server rate-limits per device, all patched installs share one bucket, which can look like capacity throttling. This is unconfirmed; if template or effect feeds throttle while a stock build on the same network passes, report it so a per-install identifier can be evaluated.
+
+8. **Version Update Dialog Suppression**:
+   The version update dialog is suppressed entirely, including ordinary non-blocking update prompts, because the same backend-driven panel is what renders the blocking notice on a repackaged build; updating is manual afterwards.
 
 ---
 

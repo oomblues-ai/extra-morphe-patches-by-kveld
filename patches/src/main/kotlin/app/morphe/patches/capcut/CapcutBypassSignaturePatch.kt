@@ -95,6 +95,14 @@ private object PglSignatureValidateFingerprint : Fingerprint(
     parameters = listOf(),
 )
 
+private object VersionUpdateGateFingerprint : Fingerprint(
+    definingClass = "Lcom/vega/main/update/VersionUpdateService;",
+    name = "a",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = listOf(),
+)
+
 @Suppress("unused")
 val capcutBypassSignaturePatch = bytecodePatch(
     name = "Bypass Signature Check",
@@ -169,6 +177,9 @@ val capcutBypassSignaturePatch = bytecodePatch(
         PglSignatureValidateFingerprint.method.replaceWithReturnVoid()
         patched++
 
-        println("[Bypass Signature Check] Applied $patched hooks -> APK signature spoofed to official, tamper gates disabled, cracking verdict persistence and security dialog render stubbed, template-feed cracking interceptor neutralized, PGL signature verification stubbed.")
+        VersionUpdateGateFingerprint.method.replaceWithReturnBoolean(false)
+        patched++
+
+        println("[Bypass Signature Check] Applied $patched hooks -> APK signature spoofed to official, tamper gates disabled, cracking verdict persistence and security dialog render stubbed, template-feed cracking interceptor neutralized, PGL signature verification stubbed, startup version update dialog never rendered.")
     }
 }
