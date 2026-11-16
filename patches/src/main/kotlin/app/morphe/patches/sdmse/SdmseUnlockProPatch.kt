@@ -4,6 +4,7 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.instructionsOrNull
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -29,6 +30,12 @@ import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 private const val FOSS_INFO_CLASS = "Leu/darken/sdmse/common/upgrade/core/UpgradeRepoFoss\$Info;"
 private const val FIELD_IS_PRO = "isPro"
 private const val TYPE_BOOLEAN = "Z"
+
+// Google Play flavor markers (upstream app/src/gplay source set). They are present only in the
+// Play build, which ships Play Billing and contains no UpgradeRepoFoss at all.
+private const val GPLAY_REPO_CLASS = "Leu/darken/sdmse/common/upgrade/core/UpgradeRepoGplay;"
+private const val GPLAY_BILLING_CLASS = "Leu/darken/sdmse/common/upgrade/core/billing/BillingData;"
+private const val PATCH_LOG_PREFIX = "[Unlock Pro]"
 
 // UpgradeRepoFoss$Info.<init>(Z, Instant, FossUpgrade$Type, Throwable)V [0x10001, classes.dex]
 //
@@ -95,6 +102,7 @@ val sdmseUnlockProPatch = bytecodePatch(
     compatibleWith(COMPATIBILITY_SDMSE)
 
     execute {
+        rejectUnsupportedFlavor()
         hookInfoConstructor(UpgradeInfoConstructorFingerprint.method)
         shortCircuitIsPro(IsProSuspendFingerprint.method)
 
@@ -189,4 +197,30 @@ private fun patchMethodReads(method: MutableMethod): Int {
         }
     }
     return patched
+}
+
+/**
+ * Fail loud on a Google Play (gplay flavor) build before any fingerprint runs.
+ *
+ * UpgradeRepoFoss exists only in the FOSS flavor; the Play build ships UpgradeRepoGplay and Play
+ * Billing instead, so the fingerprints below can never match there; users now get a plain
+ * message pointing at the FOSS release instead of a fingerprint error.
+ */
+private fun BytecodePatchContext.rejectUnsupportedFlavor() {
+    if (classDefByOrNull(FOSS_INFO_CLASS) != null) return
+
+    val playMarkers = listOf(GPLAY_REPO_CLASS, GPLAY_BILLING_CLASS)
+        .filter { classDefByOrNull(it) != null }
+    if (playMarkers.isNotEmpty()) {
+        throw PatchException(
+            "$PATCH_LOG_PREFIX This is the Google Play build of SD Maid SE, which this patch cannot modify. " +
+                "Download the standalone FOSS release APK from https://github.com/d4rken-org/sdmaid-se/releases " +
+                "and patch that file.",
+        )
+    }
+    throw PatchException(
+        "$PATCH_LOG_PREFIX This APK is not a supported SD Maid SE build: the Pro unlock targets the FOSS " +
+            "standalone release only. Download it from https://github.com/d4rken-org/sdmaid-se/releases " +
+            "and patch that file.",
+    )
 }

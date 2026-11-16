@@ -59,7 +59,7 @@ During target reconnaissance, other common patch families were systematically ev
 
 ## 5. Known Limitations
 
-- **FOSS Standalone Target Scope**: This patch is designed specifically for the FOSS standalone APK (`eu.darken.sdmse`). Google Play Store variants containing `UpgradeRepoGplay` and Google Play Billing dependencies are not targeted by this patch.
+- **FOSS Standalone Target Scope**: This patch is designed specifically for the FOSS standalone APK (`eu.darken.sdmse`). Google Play Store variants containing `UpgradeRepoGplay` and Google Play Billing dependencies are not targeted by this patch. Patching a Play Store build (or an `.apkm`/APKMirror bundle of it) now aborts with an explicit message naming the required FOSS release instead of a fingerprint error.
 - **System and Storage Permissions**: Core functionality requires standard Android runtime permissions (All Files Access / `MANAGE_EXTERNAL_STORAGE`, AccessibilityService for automated UI clicks, or Shizuku/root for system-level operations). The patch unlocks application-level Pro feature flags; it does not bypass Android OS-enforced permission models.
 
 ---
