@@ -13,8 +13,8 @@ Technical documentation and patch catalog for NokoPrint on Android.
 | **Target Version** | `Single pinned version (see README Patch Catalog)` |
 | **Target Package Format** | XAPK bundle |
 | **Primary Architecture** | universal (`arm64-v8a` / `armeabi-v7a` / `x86` / `x86_64`) |
-| **Download Target** | [APKPure](https://d.apkpure.com/b/XAPK/com.nokoprint) |
-| **Authoritative Source** | APKPure |
+| **Download Target** | [APKCube](https://apkcube.com/nokoprint-print-from-phone/com.nokoprint) |
+| **Authoritative Source** | APKCube |
 
 ---
 

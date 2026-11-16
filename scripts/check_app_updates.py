@@ -36,7 +36,7 @@ APP_SPECS: List[Dict[str, Any]] = [
     #     "name": "My App",                         # 2. Display name shown in logs, issue titles, and alerts
     #     "package_name": "com.example.app",        # 3. Android application package name
     #     "constant_key": "MY_APP_TARGET_VERSION",  # 4. Target version constant defined in Constants.kt
-    #     "source_type": "apkpure",                 # 5. Upstream host type: "apkpure", "apkmirror", "uptodown" or "github"
+    #     "source_type": "apkpure",                 # 5. Upstream host type: "apkpure", "apkcube", "apkmirror", "uptodown" or "github"
     #     "source_name": "APKPure",                 # 6. Display name of upstream host, must match the entry's source
     #     "source_url": "https://apkpure.com/slug/com.example.app",  # 7. Canonical listing URL (HTTP 200 verified live)
     #     "allow_beta": False,                      # Pre-release filter (typically False for stable patch releases)
@@ -132,9 +132,9 @@ APP_SPECS: List[Dict[str, Any]] = [
         "name": "NokoPrint",
         "package_name": "com.nokoprint",
         "constant_key": "NOKOPRINT_TARGET_VERSION",
-        "source_type": "apkpure",
-        "source_name": "APKPure",
-        "source_url": "https://apkpure.com/nokoprint-wifi-bluetooth-usb/com.nokoprint",
+        "source_type": "apkcube",
+        "source_name": "APKCube",
+        "source_url": "https://apkcube.com/nokoprint-print-from-phone/com.nokoprint",
         "allow_beta": False,
     },
     {
@@ -646,6 +646,51 @@ def extract_apkpure_versions(html: str, package_name: str) -> List[str]:
     return versions
 
 
+def extract_apkcube_version(html: str) -> Optional[str]:
+    """Extract latest version from an APKCube app listing HTML.
+
+    Host: APKCube (https://apkcube.com/<slug>/<package>)
+    Precedence: JSON-LD SoftwareApplication softwareVersion, rendered version/code
+    pair, then <title> pattern. Returns None when none match or when html is falsy.
+    Fixture test: test_apkcube_extraction_nokoprint
+    """
+    if not html:
+        return None
+
+    # 1. JSON-LD SoftwareApplication softwareVersion
+    m_jsonld = re.search(r'"softwareVersion"\s*:\s*"([^"]+)"', html)
+    if m_jsonld:
+        v_cand = m_jsonld.group(1).strip()
+        core, _ = parse_version(v_cand)
+        if core:
+            return v_cand
+
+    # 2. Rendered version/code pair
+    m_rendered = re.search(
+        r'text-muted-foreground">([0-9][0-9.]*)<!-- --> \(<!-- -->[0-9]+',
+        html,
+    )
+    if m_rendered:
+        v_cand = m_rendered.group(1).strip()
+        core, _ = parse_version(v_cand)
+        if core:
+            return v_cand
+
+    # 3. Title pattern
+    m_title = re.search(
+        r"<title>[^<]*?\b([0-9]+(?:\.[0-9]+)+)\b[^<]*APK Download",
+        html,
+        re.I,
+    )
+    if m_title:
+        v_cand = m_title.group(1).strip()
+        core, _ = parse_version(v_cand)
+        if core:
+            return v_cand
+
+    return None
+
+
 def newest_unignored_version(
     candidates: List[str],
     patterns: Optional[List[str]],
@@ -731,6 +776,7 @@ def run_update_checks(
         source_name = spec.get("source_name") or {
             "apkmirror": "APKMirror",
             "apkpure": "APKPure",
+            "apkcube": "APKCube",
             "uptodown": "Uptodown",
             "github": "GitHub",
         }.get(source_type, source_type.title())
@@ -761,6 +807,8 @@ def run_update_checks(
                 # APKPure variant resolution is omitted: APKPure download endpoints serve
                 # dynamic tokens / redirects without stable per-variant release tables.
                 remote_version = extract_apkpure_version(html)
+            elif source_type == "apkcube":
+                remote_version = extract_apkcube_version(html)
             elif source_type == "uptodown":
                 remote_version = extract_uptodown_version(html)
             elif source_type == "github":
@@ -1037,6 +1085,31 @@ class TestUpdateChecker(unittest.TestCase):
         </html>
         """
         self.assertIsNone(extract_apkpure_version(metadata_only_html))
+
+    def test_apkcube_extraction_nokoprint(self) -> None:
+        """Verify APKCube extracts current version from listing HTML ignoring decoy versions."""
+        fixture_html = """
+        <html>
+          <head>
+            <title>NokoPrint - Print from Phone 5.28.8 APK Download - APKCube</title>
+            <script type="application/ld+json">
+              {
+                "@context": "https://schema.org",
+                "@type": "SoftwareApplication",
+                "name": "NokoPrint - Print from Phone",
+                "softwareVersion": "5.28.8"
+              }
+            </script>
+          </head>
+          <body>
+            <div class="version-history">
+              <span class="old-version">5.28.4</span>
+            </div>
+          </body>
+        </html>
+        """
+        self.assertEqual(extract_apkcube_version(fixture_html), "5.28.8")
+        self.assertIsNone(extract_apkcube_version(""))
 
     def test_github_extraction_sdmse(self) -> None:
         """Verify GitHub extracts SD Maid SE release tag including rc prereleases."""
