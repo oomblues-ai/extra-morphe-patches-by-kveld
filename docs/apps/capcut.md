@@ -82,6 +82,10 @@ The authoritative patch catalog with descriptions and options is generated in RE
     - **Objective**: Prevent crashes, hangs, and unhandled exceptions when Google Play Billing is invoked on devices without Google Mobile Services.
     - **How**: Stubs `BillingClientImpl.h` (`launchBillingFlow`) and `BillingClientImpl.f` (`isFeatureSupported`) to return `BillingResult` with `BILLING_UNAVAILABLE` (`zzdb.b`), stubs `BillingClientImpl.m` (`startConnection`) to notify `BillingClientStateListener.d` immediately with `BILLING_UNAVAILABLE`, stubs `BillingClientImpl.k` (`queryPurchasesAsync`) to return `BILLING_UNAVAILABLE` with an empty list, forces `BillingClientImpl.g` (`isReady`) to return `false`, and stubs `GoogleBillingService.isSupportGooglePay` and `GoogleIapExternalServiceProvider.isSupportGooglePay` to return `false`.
 
+12. **VPN & Proxy Compatibility**:
+    - **Objective**: Keep region-restricted effects, templates and tools working when the device connects through a VPN or an HTTP proxy.
+    - **How**: Forces the VPN probe, the Wi-Fi proxy probe and the Chromium network library VPN probe to return false, so the app never tags the session as tunnelled and the server does not apply its tunnel policy.
+
 ### C. Resource and Binary Debloat Axes
 
 1. **Locale Assets Slimmer (`resourcePatch`)**:
@@ -102,6 +106,9 @@ The authoritative patch catalog with descriptions and options is generated in RE
    Asset language bundles for stripped languages will fall back to English. res/values-* tables are untouched by this patch.
 3. **Native Bloat Slimmer**:
    Stripping speech recognition and synthesis engines disables voice effects, text-to-speech, and automatic captions.
+
+4. **VPN & Proxy Compatibility**:
+   The patch is on by default. It only changes what the app reports about the connection and does not change the actual route traffic takes.
 
 ---
 
