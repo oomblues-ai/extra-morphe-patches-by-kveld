@@ -8,6 +8,7 @@ import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.loadPatchesFromJar
 import app.morphe.patcher.resource.CpuArchitecture
 import app.morphe.patches.shared.Constants
+import app.morphe.patcher.apk.ApkMerger
 import app.morphe.patcher.apk.ApkUtils
 import app.morphe.patcher.apk.ApkUtils.applyTo
 import kotlinx.coroutines.runBlocking
@@ -19,6 +20,18 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.security.MessageDigest
 
+/**
+ * How a split container (.apkm/.xapk/.apks) becomes the patch workspace.
+ *
+ * DEX_ONLY: extract base.apk and fuse split classes*.dex into it (historical behavior).
+ * FULL_BUNDLE: merge base plus every split into one standalone APK with the patcher's ApkMerger,
+ *              so split-resident native libraries (the .so files under lib/<abi>/) are visible to rawResourcePatch.
+ */
+enum class SplitMergeMode {
+    DEX_ONLY,
+    FULL_BUNDLE,
+}
+
 enum class TargetApp(
     val id: String,
     val appName: String,
@@ -27,6 +40,7 @@ enum class TargetApp(
     val filePattern: Regex,
     val patchDirectoryPart: String,
     val referenceSha256: String = "",
+    val splitMergeMode: SplitMergeMode = SplitMergeMode.DEX_ONLY,
 ) {
     // Register one entry per target app, e.g.:
     // EXAMPLE(
@@ -168,6 +182,10 @@ enum class TargetApp(
         appName = "IbisPaint X",
         packageName = Constants.IBIS_PAINT_PACKAGE_NAME,
         candidateFilenames = listOf(
+            "ibis-Paint-X_${Constants.IBIS_PAINT_TARGET_VERSION}_apkcube.apks",
+            "ibispaint_${Constants.IBIS_PAINT_TARGET_VERSION}_apkcube.apks",
+            "jp.ne.ibis.ibispaintx.app_${Constants.IBIS_PAINT_TARGET_VERSION}.apks",
+            "ibispaint.apks",
             "ibis-paint-x-${Constants.IBIS_PAINT_TARGET_VERSION.replace('.', '-')}.xapk",
             "ibis-paint-x-${Constants.IBIS_PAINT_TARGET_VERSION.replace('.', '-')} (1).xapk",
             "ibis-paint-x_${Constants.IBIS_PAINT_TARGET_VERSION}.xapk",
@@ -176,9 +194,10 @@ enum class TargetApp(
             "ibispaint.xapk",
             "ibispaint.apk",
         ),
-        filePattern = Regex("(?i)^(?:jp\\.ne\\.ibis\\.ibispaintx\\.app|ibis[-_ ]paint(?:[-_ ]x)?|ibispaint)[-_0-9. ()]*\\.(?:apk|apkm|xapk)$"),
+        filePattern = Regex("(?i)^(?:jp\\.ne\\.ibis\\.ibispaintx\\.app|ibis[-_ ]paint(?:[-_ ]x)?|ibispaint)[-_a-z0-9. ()]*\\.(?:apk|apkm|xapk|apks)$"),
         patchDirectoryPart = "ibispaint",
         referenceSha256 = Constants.IBIS_PAINT_INPUT_SHA256,
+        splitMergeMode = SplitMergeMode.FULL_BUNDLE,
     ),
     ;
 
@@ -680,72 +699,86 @@ fun main(args: Array<String>) {
         apkFile
     }
 
-    val actualApkFile = if (effectiveApkFile.name.endsWith(".apkm", ignoreCase = true) || effectiveApkFile.name.endsWith(".xapk", ignoreCase = true) || effectiveApkFile.name.endsWith(".apks", ignoreCase = true)) {
+    val actualApkFile = if (effectiveApkFile.name.endsWith(".apkm", ignoreCase = true) ||
+        effectiveApkFile.name.endsWith(".xapk", ignoreCase = true) ||
+        effectiveApkFile.name.endsWith(".apks", ignoreCase = true)
+    ) {
         val apkmExtractDir = File("build/tmp/patcher-apkm-source").absoluteFile
         apkmExtractDir.deleteRecursively()
         apkmExtractDir.mkdirs()
-        val extractedBase = File(apkmExtractDir, "base.apk")
-        java.util.zip.ZipFile(effectiveApkFile).use { apkmZip ->
-            val baseEntry = apkmZip.getEntry("base.apk")
-                ?: apkmZip.entries().asSequence().firstOrNull { it.name.endsWith(".apk") && (it.name.contains("base") || it.name.startsWith(targetApp.packageName)) }
-                ?: apkmZip.entries().asSequence().filter { it.name.endsWith(".apk") }.maxByOrNull { it.size }
-                ?: error("No base APK found in bundle: ${effectiveApkFile.name}")
-            val splitApkEntries = apkmZip.entries().asSequence()
-                .filter { it.name.endsWith(".apk", ignoreCase = true) && it.name != baseEntry.name }
-                .sortedBy { it.name }
-                .toList()
+        if (targetApp.splitMergeMode == SplitMergeMode.FULL_BUNDLE) {
+            val mergedApk = File(apkmExtractDir, "merged-base.apk")
+            println("[CONTAINER] Merging every split of ${effectiveApkFile.name} into a single APK via ApkMerger...")
+            ApkMerger().merge(effectiveApkFile, mergedApk)
+            if (!mergedApk.isFile || mergedApk.length() == 0L) {
+                error("[CONTAINER] ApkMerger produced no output for ${effectiveApkFile.name}")
+            }
+            println("[CONTAINER] Merged bundle APK: ${mergedApk.name} (${mergedApk.length()} bytes)")
+            mergedApk
+        } else {
+            val extractedBase = File(apkmExtractDir, "base.apk")
+            java.util.zip.ZipFile(effectiveApkFile).use { apkmZip ->
+                val baseEntry = apkmZip.getEntry("base.apk")
+                    ?: apkmZip.entries().asSequence().firstOrNull { it.name.endsWith(".apk") && (it.name.contains("base") || it.name.startsWith(targetApp.packageName)) }
+                    ?: apkmZip.entries().asSequence().filter { it.name.endsWith(".apk") }.maxByOrNull { it.size }
+                    ?: error("No base APK found in bundle: ${effectiveApkFile.name}")
+                val splitApkEntries = apkmZip.entries().asSequence()
+                    .filter { it.name.endsWith(".apk", ignoreCase = true) && it.name != baseEntry.name }
+                    .sortedBy { it.name }
+                    .toList()
 
-            val splitDexes = mutableListOf<ByteArray>()
-            for (splitEntry in splitApkEntries) {
-                apkmZip.getInputStream(splitEntry).use { splitStream ->
-                    java.util.zip.ZipInputStream(splitStream).use { splitZip ->
-                        val currentSplitDexes = mutableListOf<Pair<String, ByteArray>>()
-                        var entry = splitZip.nextEntry
-                        while (entry != null) {
-                            val safeName = if (!entry.isDirectory) safeZipEntryName(entry.name) else null
-                            if (safeName != null && Regex("^classes\\d*\\.dex$").matches(safeName)) {
-                                currentSplitDexes.add(safeName to splitZip.readBytes())
+                val splitDexes = mutableListOf<ByteArray>()
+                for (splitEntry in splitApkEntries) {
+                    apkmZip.getInputStream(splitEntry).use { splitStream ->
+                        java.util.zip.ZipInputStream(splitStream).use { splitZip ->
+                            val currentSplitDexes = mutableListOf<Pair<String, ByteArray>>()
+                            var entry = splitZip.nextEntry
+                            while (entry != null) {
+                                val safeName = if (!entry.isDirectory) safeZipEntryName(entry.name) else null
+                                if (safeName != null && Regex("^classes\\d*\\.dex$").matches(safeName)) {
+                                    currentSplitDexes.add(safeName to splitZip.readBytes())
+                                }
+                                entry = splitZip.nextEntry
                             }
-                            entry = splitZip.nextEntry
-                        }
-                        currentSplitDexes.sortBy { it.first }
-                        splitDexes.addAll(currentSplitDexes.map { it.second })
-                    }
-                }
-            }
-
-            apkmZip.getInputStream(baseEntry).use { input ->
-                extractedBase.outputStream().buffered().use { output ->
-                    input.copyTo(output)
-                }
-            }
-
-            if (splitDexes.isNotEmpty()) {
-                var maxDexIndex = 1
-                java.util.zip.ZipFile(extractedBase).use { baseZip ->
-                    baseZip.entries().asSequence().forEach { entry ->
-                        val m = Regex("^classes(\\d*)\\.dex$").matchEntire(entry.name)
-                        if (m != null) {
-                            val num = m.groupValues[1]
-                            val idx = if (num.isEmpty()) 1 else num.toInt()
-                            if (idx > maxDexIndex) maxDexIndex = idx
+                            currentSplitDexes.sortBy { it.first }
+                            splitDexes.addAll(currentSplitDexes.map { it.second })
                         }
                     }
                 }
 
-                val uri = java.net.URI.create("jar:" + extractedBase.toURI())
-                val env = mapOf("create" to "false")
-                java.nio.file.FileSystems.newFileSystem(uri, env).use { fs ->
-                    for (dexBytes in splitDexes) {
-                        maxDexIndex++
-                        val entryPath = fs.getPath("classes$maxDexIndex.dex")
-                        java.nio.file.Files.write(entryPath, dexBytes)
+                apkmZip.getInputStream(baseEntry).use { input ->
+                    extractedBase.outputStream().buffered().use { output ->
+                        input.copyTo(output)
                     }
                 }
-                println("[CONTAINER] Merged ${splitDexes.size} DEX file(s) from split APK(s) into base.apk (total DEX files: $maxDexIndex)")
+
+                if (splitDexes.isNotEmpty()) {
+                    var maxDexIndex = 1
+                    java.util.zip.ZipFile(extractedBase).use { baseZip ->
+                        baseZip.entries().asSequence().forEach { entry ->
+                            val m = Regex("^classes(\\d*)\\.dex$").matchEntire(entry.name)
+                            if (m != null) {
+                                val num = m.groupValues[1]
+                                val idx = if (num.isEmpty()) 1 else num.toInt()
+                                if (idx > maxDexIndex) maxDexIndex = idx
+                            }
+                        }
+                    }
+
+                    val uri = java.net.URI.create("jar:" + extractedBase.toURI())
+                    val env = mapOf("create" to "false")
+                    java.nio.file.FileSystems.newFileSystem(uri, env).use { fs ->
+                        for (dexBytes in splitDexes) {
+                            maxDexIndex++
+                            val entryPath = fs.getPath("classes$maxDexIndex.dex")
+                            java.nio.file.Files.write(entryPath, dexBytes)
+                        }
+                    }
+                    println("[CONTAINER] Merged ${splitDexes.size} DEX file(s) from split APK(s) into base.apk (total DEX files: $maxDexIndex)")
+                }
             }
+            extractedBase
         }
-        extractedBase
     } else {
         effectiveApkFile
     }
