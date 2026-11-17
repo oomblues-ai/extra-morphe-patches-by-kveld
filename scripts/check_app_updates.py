@@ -149,17 +149,24 @@ APP_SPECS: List[Dict[str, Any]] = [
         "version_ignore_patterns": [r"^9\."],
     },
     # --------------------------------------------------------------------------
-    # SUBE (APKPure) - copy-paste-filled from "ADD NEW APP HERE" template
+    # SUBE (APKMirror) - copy-paste-filled from "ADD NEW APP HERE" template
     # --------------------------------------------------------------------------
     {
         "id": "sube",
         "name": "SUBE",
         "package_name": "com.sube.app",
         "constant_key": "SUBE_TARGET_VERSION",
-        "source_type": "apkpure",
-        "source_name": "APKPure",
-        "source_url": "https://apkpure.com/sube/com.sube.app",
+        "source_type": "apkmirror",
+        "source_name": "APKMirror",
+        "source_url": "https://www.apkmirror.com/apk/nacion-servicios/sube/",
+        "path_prefix": "/apk/nacion-servicios/sube/sube-",
         "allow_beta": False,
+        "version_ignore_patterns": [r"^20\."],
+        "variant_match": {
+            "arch": "universal",
+            "dpi": "120-640dpi",
+            "type": "BUNDLE",
+        },
     },
     # --------------------------------------------------------------------------
     # SD Maid SE (GitHub) - copy-paste-filled from "ADD NEW APP HERE" template
@@ -355,17 +362,12 @@ def fetch_html(url: str) -> Optional[str]:
         return None
 
 
-def extract_apkmirror_latest_release(
+def extract_apkmirror_releases(
     html: str,
     path_prefix: str,
     allow_beta: bool = False,
-) -> Optional[Tuple[str, str]]:
-    """Extract latest remote version and release URL from APKMirror listing HTML.
-
-    Host: APKMirror (https://www.apkmirror.com/apk/...)
-    Precedence: Release links matching path_prefix sorted descending by numeric
-    core and suffix, filtering out beta/alpha/preview/rc when allow_beta=False.
-    """
+) -> List[Tuple[str, str]]:
+    """Extract ordered candidate releases as (version, release_url) pairs from APKMirror listing HTML."""
     candidates: List[Tuple[Tuple[int, ...], str, str, str]] = []
 
     link_pattern = r'<a[^>]*class="[^"]*fontBlack[^"]*"[^>]*href="([^"]+)"[^>]*>(.*?)</a>'
@@ -395,14 +397,45 @@ def extract_apkmirror_latest_release(
                 candidates.append((core, sfx, raw_v, href))
 
     if not candidates:
-        return None
+        return []
 
     # Sort descending by numeric core then suffix
     candidates.sort(key=lambda c: (c[0], c[1]), reverse=True)
-    best_ver = candidates[0][2]
-    best_href = candidates[0][3]
-    release_url = best_href if best_href.startswith("http") else f"https://www.apkmirror.com{best_href}"
-    return best_ver, release_url
+    releases: List[Tuple[str, str]] = []
+    for c in candidates:
+        raw_v = c[2]
+        href = c[3]
+        url = href if href.startswith("http") else f"https://www.apkmirror.com{href}"
+        releases.append((raw_v, url))
+    return releases
+
+
+def extract_apkmirror_latest_release(
+    html: str,
+    path_prefix: str,
+    allow_beta: bool = False,
+) -> Optional[Tuple[str, str]]:
+    """Extract latest remote version and release URL from APKMirror listing HTML.
+
+    Host: APKMirror (https://www.apkmirror.com/apk/...)
+    Precedence: Release links matching path_prefix sorted descending by numeric
+    core and suffix, filtering out beta/alpha/preview/rc when allow_beta=False.
+    """
+    releases = extract_apkmirror_releases(html, path_prefix, allow_beta=allow_beta)
+    return releases[0] if releases else None
+
+
+def extract_apkmirror_unignored_release(
+    html: str,
+    path_prefix: str,
+    ignore_patterns: Optional[List[str]],
+    allow_beta: bool = False,
+) -> Optional[Tuple[str, str]]:
+    """Return the first APKMirror release whose version is not matched by ignore_patterns."""
+    for version, release_url in extract_apkmirror_releases(html, path_prefix, allow_beta=allow_beta):
+        if not is_version_ignored(version, ignore_patterns):
+            return version, release_url
+    return None
 
 
 def extract_apkmirror_version(
@@ -824,6 +857,15 @@ def run_update_checks(
                     extract_apkpure_versions(html, package_name),
                     ignore_patterns,
                 )
+            elif source_type == "apkmirror" and html:
+                unignored = extract_apkmirror_unignored_release(
+                    html,
+                    spec["path_prefix"],
+                    ignore_patterns,
+                    allow_beta=allow_beta,
+                )
+                if unignored:
+                    remote_version, release_url = unignored
 
         if not remote_version:
             status = "unknown"
@@ -1453,6 +1495,7 @@ class TestUpdateChecker(unittest.TestCase):
             # Set Twitter to an older version to trigger update-available
             temp_constants.write_text(
                 'const val TWITTER_TARGET_VERSION = "12.35.0-prod.01"\n'
+                'const val XIAOMI_EARBUDS_TARGET_VERSION = "1.38.0i"\n'
                 'const val SUBE_TARGET_VERSION = "2.7.25"\n',
                 encoding="utf-8",
             )
@@ -1477,11 +1520,11 @@ class TestUpdateChecker(unittest.TestCase):
                 </div>
             </div>
             """
-            sube_listing_html = """
+            xiaomi_listing_html = """
             <a class="btn normal-download-btn da dt-main-download-btn"
-               data-dt-package_name="com.sube.app"
-               data-dt-version="2.8.0"
-               href="https://apkpure.com/sube/com.sube.app/download">
+               data-dt-package_name="com.mi.earphone"
+               data-dt-version="1.39.0i"
+               href="https://apkpure.com/xiaomi-earbuds/com.mi.earphone/download">
               Download APK
             </a>
             """
@@ -1491,8 +1534,8 @@ class TestUpdateChecker(unittest.TestCase):
                     return twitter_listing_html
                 if url == "https://www.apkmirror.com/apk/x-corp/twitter/x-12-36-1-prod-01-release/":
                     return twitter_release_html
-                if "com.sube.app" in url:
-                    return sube_listing_html
+                if "com.mi.earphone" in url:
+                    return xiaomi_listing_html
                 return None
 
             results = run_update_checks(temp_constants, fetch_fn=fake_fetch)
@@ -1504,9 +1547,9 @@ class TestUpdateChecker(unittest.TestCase):
             )
 
             # APKPure app without variant_match has empty download_url
-            sube_res = next(r for r in results if r["id"] == "sube")
-            self.assertEqual(sube_res["status"], "update-available")
-            self.assertEqual(sube_res["download_url"], "")
+            xiaomi_res = next(r for r in results if r["id"] == "xiaomi-earbuds")
+            self.assertEqual(xiaomi_res["status"], "update-available")
+            self.assertEqual(xiaomi_res["download_url"], "")
 
     def test_issue_body_formatting(self) -> None:
         """Verify issue body includes Direct download only when download_url is present and non-empty."""
@@ -1560,6 +1603,93 @@ class TestUpdateChecker(unittest.TestCase):
             self.assertTrue(
                 spec.get("source_url"),
                 f"Spec for {key} has empty or missing source_url",
+            )
+
+    def test_extract_apkmirror_unignored_release_skips_ignored(self) -> None:
+        """Verify extract_apkmirror_unignored_release skips ignored releases and returns the next candidate."""
+        listing_html = """
+        <div>
+          <a class="fontBlack" href="/apk/nacion-servicios/sube/sube-20-06-01-0-release/">
+            SUBE 20.06.01.0
+          </a>
+          <a class="fontBlack" href="/apk/nacion-servicios/sube/sube-2-7-25-release/">
+            SUBE 2.7.25
+          </a>
+          <a class="fontBlack" href="/apk/nacion-servicios/sube/sube-2-7-24-release/">
+            SUBE 2.7.24
+          </a>
+        </div>
+        """
+        result = extract_apkmirror_unignored_release(
+            listing_html,
+            "/apk/nacion-servicios/sube/sube-",
+            [r"^20\."],
+            allow_beta=False,
+        )
+        self.assertIsNotNone(result)
+        assert result is not None
+        version, release_url = result
+        self.assertEqual(version, "2.7.25")
+        self.assertEqual(
+            release_url,
+            "https://www.apkmirror.com/apk/nacion-servicios/sube/sube-2-7-25-release/",
+        )
+
+    def test_sube_apkmirror_phantom_ignored_and_variant_resolved(self) -> None:
+        """Verify SUBE on APKMirror skips 20.06.01.0 phantom release and resolves 2.7.25 variant."""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            temp_constants = Path(tmpdir) / "Constants.kt"
+            temp_constants.write_text(
+                'const val SUBE_TARGET_VERSION = "2.7.24"\n',
+                encoding="utf-8",
+            )
+
+            listing_html = """
+            <div>
+              <a class="fontBlack" href="/apk/nacion-servicios/sube/sube-20-06-01-0-release/">
+                SUBE 20.06.01.0
+              </a>
+              <a class="fontBlack" href="/apk/nacion-servicios/sube/sube-2-7-25-release/">
+                SUBE 2.7.25
+              </a>
+              <a class="fontBlack" href="/apk/nacion-servicios/sube/sube-2-7-24-release/">
+                SUBE 2.7.24
+              </a>
+              <a class="fontBlack" href="/apk/nacion-servicios/sube/sube-2-7-26-beta-release/">
+                SUBE 2.7.26 Beta
+              </a>
+            </div>
+            """
+
+            release_html = """
+            <div class="table topmargin variants-table">
+                <div class="table-row headerFont">
+                    <div class="table-cell dowrap-break-all">
+                        <a class="accent_color" href="/apk/nacion-servicios/sube/sube-2-7-25-release/sube-2-7-25-android-apk-download/">2.7.25</a>
+                        <span class="apkm-badge success">BUNDLE</span>
+                    </div>
+                    <div class="table-cell dowrap">universal</div>
+                    <div class="table-cell dowrap">Android 6.0+</div>
+                    <div class="table-cell dowrap">120-640dpi</div>
+                </div>
+            </div>
+            """
+
+            def fake_fetch(url: str) -> Optional[str]:
+                if url == "https://www.apkmirror.com/apk/nacion-servicios/sube/":
+                    return listing_html
+                if url == "https://www.apkmirror.com/apk/nacion-servicios/sube/sube-2-7-25-release/":
+                    return release_html
+                return None
+
+            results = run_update_checks(temp_constants, fetch_fn=fake_fetch)
+            sube_entry = next(r for r in results if r["id"] == "sube")
+            self.assertEqual(sube_entry["remote_version"], "2.7.25")
+            self.assertEqual(sube_entry["status"], "update-available")
+            self.assertTrue(sube_entry["download_url"])
+            self.assertEqual(
+                sube_entry["download_url"],
+                "https://www.apkmirror.com/apk/nacion-servicios/sube/sube-2-7-25-release/sube-2-7-25-android-apk-download/",
             )
 
 
