@@ -56,7 +56,7 @@ The authoritative patch catalog with descriptions and options is generated in RE
 
 5. **Bypass Unsafe Package Modal**:
    - **Objective**: Prevent blocking security warning dialogs on startup.
-   - **How**: Rewrites Lynx schema default fallback addresses to point directly to the template portal instead of the security notice dialog.
+   - **How**: Rewrites the Lynx schema fallback to the template portal and redirects any page that would render the unsafe-package notice to templates, so the blocking security warning never appears.
 
 6. **Unlock Premium**:
    - **Objective**: Enable VIP editing capabilities and premium user interface elements locally.
