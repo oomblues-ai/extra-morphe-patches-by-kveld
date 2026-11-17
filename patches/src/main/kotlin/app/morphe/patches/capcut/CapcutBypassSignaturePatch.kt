@@ -3,11 +3,15 @@ package app.morphe.patches.capcut
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.StringComparisonType
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.removeInstructions
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.string
 import app.morphe.patches.shared.Constants
+import app.morphe.patches.shared.clearTryBlocks
+import app.morphe.patches.shared.ensureRegisterCount
 import app.morphe.patches.shared.replaceWithReturnBoolean
 import app.morphe.patches.shared.replaceWithReturnVoid
+import app.morphe.patches.shared.sharedExtensionPatch
 import com.android.tools.smali.dexlib2.AccessFlags
 
 private object AppUtilsGetSignatureFingerprint : Fingerprint(
@@ -103,6 +107,20 @@ private object VersionUpdateGateFingerprint : Fingerprint(
     parameters = listOf(),
 )
 
+private object ScaffoldApplicationOnCreateFingerprint : Fingerprint(
+    definingClass = "Lcom/vega/launcher/ScaffoldApplication;",
+    name = "onCreate",
+    returnType = "V",
+    parameters = listOf(),
+)
+
+private object PglSignatureReportFingerprint : Fingerprint(
+    definingClass = "Lcom/pgl/ssdk/t;",
+    name = "f",
+    returnType = "Ljava/lang/String;",
+    parameters = listOf(),
+)
+
 @Suppress("unused")
 val capcutBypassSignaturePatch = bytecodePatch(
     name = "Bypass Signature Check",
@@ -110,9 +128,32 @@ val capcutBypassSignaturePatch = bytecodePatch(
     default = true,
 ) {
     compatibleWith(Constants.COMPATIBILITY_CAPCUT)
+    dependsOn(sharedExtensionPatch)
 
     execute {
         var patched = 0
+
+        val scaffoldOnCreateMethod = ScaffoldApplicationOnCreateFingerprint.methodOrNull
+            ?: error("[CapCut Signature Report] ScaffoldApplication.onCreate fingerprint did not resolve.")
+        scaffoldOnCreateMethod.addInstructions(
+            0,
+            "invoke-static/range {p0 .. p0}, Lcom/kveld9/morphe/extra/extension/CapcutSignatureSpoof;->init(Landroid/content/Context;)V",
+        )
+        patched++
+
+        val pglReportMethod = PglSignatureReportFingerprint.methodOrNull
+            ?: error("[CapCut Signature Report] com.pgl.ssdk.t;->f() fingerprint did not resolve.")
+        pglReportMethod.clearTryBlocks()
+        pglReportMethod.ensureRegisterCount(1)
+        pglReportMethod.removeInstructions(0, pglReportMethod.implementation?.instructions?.count() ?: 0)
+        pglReportMethod.addInstructions(
+            0,
+            """
+                const-string v0, "52:CD:57:3E:F0:AA:FF:4C:18:8A:72:6D:37:40:1A:73:DF:7E:B0:6D"
+                return-object v0
+            """.trimIndent(),
+        )
+        patched++
 
         AppUtilsGetSignatureFingerprint.method.addInstructions(
             0,
@@ -180,6 +221,6 @@ val capcutBypassSignaturePatch = bytecodePatch(
         VersionUpdateGateFingerprint.method.replaceWithReturnBoolean(false)
         patched++
 
-        println("[Bypass Signature Check] Applied $patched hooks -> APK signature spoofed to official, tamper gates disabled, cracking verdict persistence and security dialog render stubbed, template-feed cracking interceptor neutralized, PGL signature verification stubbed, startup version update dialog never rendered.")
+        println("[Bypass Signature Check] Applied $patched hooks -> Official signing certificate reporting spoofed in PackageManager and ServiceManager, PGL signature reporting spoofed, APK signature spoofed to official, tamper gates disabled, cracking verdict persistence and security dialog render stubbed, template-feed cracking interceptor neutralized, PGL signature verification stubbed, startup version update dialog never rendered.")
     }
 }

@@ -52,7 +52,13 @@ The authoritative patch catalog with descriptions and options is generated in RE
 
 4. **Bypass Signature Check**:
    - **Objective**: Allow re-signed application packages to run without integrity errors or tamper alerts.
-   - **How**: Returns the official APK signature hash during telemetry checks, clears the signature blacklist, silences tamper toasts, disables injection detection gates, stubs the cracking verdict persistence plus the security dialog render, and neutralizes a second cracking interceptor on the template feed (it would otherwise relaunch the notice on specific server verdicts) so the blocking notice can never display, stubs Pangle PGL signature verification gates, and disables the startup version update gate so a repackaged build is never shown the blocking dialog that sends the user to the app store.
+   - **How**: Returns the official APK signature hash during telemetry checks, clears the signature blacklist, silences tamper toasts, disables injection detection gates, stubs the cracking verdict persistence plus the security dialog render, neutralizes a second cracking interceptor on the template feed (it would otherwise relaunch the notice on specific server verdicts) so the blocking notice can never display, stubs Pangle PGL signature verification gates, disables the startup version update gate so a repackaged build is never shown the blocking dialog that sends the user to the app store, and spoofs the official signing certificate in the application package manager and service manager cache so remote security verification never requests the blocking unsafe package notice.
+
+   #### Official Signing Certificate Reporting
+
+   When running a modified package, CapCut queries the installed signing certificate from the Android package manager and transmits that value to remote servers. If the reported certificate does not match the official release key, the backend returns a security response that renders a blocking safety notice dialog.
+
+   The patch installs an in-process proxy over the package manager interface (`ActivityThread.sPackageManager`) and binds it to the system service cache (`ServiceManager.sCache`). Any query returning `PackageInfo` for the application provides the official release certificate across both legacy signature arrays (`signatures`) and modern signing history structures (`signingInfo`). It also clears persisted security verdict keys (`sa`, `se`) from shared preferences and replaces the Pangle SSDK signature reporting helper (`com.pgl.ssdk.t.f`) so runtime queries resolve to the official certificate immediately upon application startup. Because the application reports the official signing certificate across all package manager queries and security helpers, the server never issues the unsafe package security notice.
 
 5. **Bypass Unsafe Package Modal**:
    - **Objective**: Prevent blocking security warning dialogs on startup.
