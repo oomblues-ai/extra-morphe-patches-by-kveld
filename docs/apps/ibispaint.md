@@ -11,12 +11,9 @@ Technical documentation and patch catalog for IbisPaint X on Android.
 | **Target App** | IbisPaint X |
 | **Package Name** | `jp.ne.ibis.ibispaintx.app` |
 | **Target Version** | `Single pinned version (see README Patch Catalog)` |
-| **Target Package Format** | XAPK bundle |
+| **Target Package Format** | APKS bundle |
 | **Primary Architecture** | `arm64-v8a` |
-| **Authoritative Source** | APKPure (XAPK bundle) |
-
-> [!NOTE] Upstream Source Divergence
-> Automated update tracking (`scripts/check_app_updates.py`) queries Uptodown for release metadata because the APKMirror listing now returns HTTP 451 with a removed-page body and APKPure returns HTTP 410 for this package. Candidate binaries for patching must still be obtained as XAPK bundles from APKPure, as APKMirror binary downloads are subject to HTTP 451 legal restrictions in several jurisdictions.
+| **Authoritative Source** | APKCube (APKS bundle) |
 
 ---
 
@@ -33,10 +30,10 @@ The authoritative patch catalog with descriptions and options is generated in RE
 1. **Enable Prime membership**:
    - **Objective**: Unlocks features locked behind the Prime subscription paywall locally.
    - **How**: Performs in-situ binary patching of `libibispaint.so` in `lib/arm64-v8a/`:
-     - Patches `_ZN9ibispaint13SystemChecker9isFailureEv` at file offset `0x18B6C80` with `mov w0, wzr; ret` (`0xE0, 0x03, 0x1F, 0x2A, 0xC0, 0x03, 0x5F, 0xD6`) to force false.
-     - Patches `_ZN9ibispaint19AccountRightManager24isPromotionalPrimeMemberEv` at file offset `0x1B96B5C` with `mov w0, #1; ret` (`0x20, 0x00, 0x80, 0x52, 0xC0, 0x03, 0x5F, 0xD6`) to force true.
+     - Patches `_ZN9ibispaint13SystemChecker9isFailureEv` at file offset `0x1A9D0DC` with `mov w0, wzr; ret` (`0xE0, 0x03, 0x1F, 0x2A, 0xC0, 0x03, 0x5F, 0xD6`) to force false.
+     - Patches `_ZN9ibispaint19AccountRightManager24isPromotionalPrimeMemberEv` at file offset `0x1D71980` with `mov w0, #1; ret` (`0x20, 0x00, 0x80, 0x52, 0xC0, 0x03, 0x5F, 0xD6`) to force true.
    - **Fingerprint Assertions**: Verifies original bytes before modifying:
-     - `_ZN9ibispaint13SystemChecker9isFailureEv`: `48 d0 00 d0 08 bd 45 f9`
+     - `_ZN9ibispaint13SystemChecker9isFailureEv`: `48 dc 00 b0 08 75 45 f9`
      - `_ZN9ibispaint19AccountRightManager24isPromotionalPrimeMemberEv`: `e8 0f 1e fc fd fb 00 a9`
 
 ---
@@ -44,7 +41,7 @@ The authoritative patch catalog with descriptions and options is generated in RE
 ## 4. Known Limitations
 
 - **Architecture Constraint**: The patch strictly targets `arm64-v8a` native binaries. Other ABIs (`armeabi-v7a`, `x86`, `x86_64`) are not supported.
-- **Container Format**: The application is distributed as an XAPK split bundle containing architecture splits.
+- **Container Format**: The app ships as an APKS bundle from APKCube whose native libraries live in the `split_config.arm64_v8a.apk` split; the test runner merges the bundle into one APK before patching.
 
 ---
 

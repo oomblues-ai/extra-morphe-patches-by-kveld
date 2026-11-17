@@ -39,17 +39,17 @@ val ibisPaintEnablePrimePatch = rawResourcePatch(
 
 private const val PRIMARY_LIB_PATH = "lib/arm64-v8a/libibispaint.so"
 
-private const val IS_FAILURE_OFFSET = 0x18B6C80L
+private const val IS_FAILURE_OFFSET = 0x1A9D0DCL
 private val IS_FAILURE_EXPECTED = byteArrayOf(
-    0x48.toByte(), 0xD0.toByte(), 0x00.toByte(), 0xD0.toByte(),
-    0x08.toByte(), 0xBD.toByte(), 0x45.toByte(), 0xF9.toByte(),
+    0x48.toByte(), 0xDC.toByte(), 0x00.toByte(), 0xB0.toByte(),
+    0x08.toByte(), 0x75.toByte(), 0x45.toByte(), 0xF9.toByte(),
 )
 private val IS_FAILURE_PATCH = byteArrayOf(
     0xE0.toByte(), 0x03.toByte(), 0x1F.toByte(), 0x2A.toByte(),
     0xC0.toByte(), 0x03.toByte(), 0x5F.toByte(), 0xD6.toByte(),
 )
 
-private const val IS_PROMO_OFFSET = 0x1B96B5CL
+private const val IS_PROMO_OFFSET = 0x1D71980L
 private val IS_PROMO_EXPECTED = byteArrayOf(
     0xE8.toByte(), 0x0F.toByte(), 0x1E.toByte(), 0xFC.toByte(),
     0xFD.toByte(), 0xFB.toByte(), 0x00.toByte(), 0xA9.toByte(),

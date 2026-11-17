@@ -185,18 +185,18 @@ object Constants {
     )
 
     const val IBIS_PAINT_PACKAGE_NAME = "jp.ne.ibis.ibispaintx.app"
-    const val IBIS_PAINT_TARGET_VERSION = "14.1.2"
-    const val IBIS_PAINT_INPUT_SHA256 = "7c52acb5d784eef2d4b9f39c4f83829a5d0ff99cc36d9e23626330be4f55ff12"
+    const val IBIS_PAINT_TARGET_VERSION = "14.1.6"
+    const val IBIS_PAINT_INPUT_SHA256 = "7dc32f73a99ffd381b7fea140e7c56b8b62bcd72dba519150ac361c693b6cc84"
 
     val COMPATIBILITY_IBIS_PAINT = Compatibility(
         name = "IbisPaint X",
         packageName = IBIS_PAINT_PACKAGE_NAME,
-        apkFileType = ApkFileType.XAPK,
+        apkFileType = ApkFileType.APKS,
         appIconColor = 0x0B649B,
         targets = listOf(
             AppTarget(
                 version = IBIS_PAINT_TARGET_VERSION,
-                description = "Download jp.ne.ibis.ibispaintx.app v$IBIS_PAINT_TARGET_VERSION (XAPK bundle) from APKPure",
+                description = "Download jp.ne.ibis.ibispaintx.app v$IBIS_PAINT_TARGET_VERSION (APKS bundle) from APKCube",
             )
         )
     )
