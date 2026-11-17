@@ -144,8 +144,8 @@ enum class TargetApp(
         appName = "SUBE",
         packageName = Constants.SUBE_PACKAGE_NAME,
         candidateFilenames = listOf(
-            "sube_${Constants.SUBE_TARGET_VERSION}.xapk",
-            "SUBE_${Constants.SUBE_TARGET_VERSION}_APKPure.xapk",
+            "com.sube.app_${Constants.SUBE_TARGET_VERSION}.apkm",
+            "sube_${Constants.SUBE_TARGET_VERSION}.apkm",
         ),
         filePattern = Regex("(?i).*(?:sube).*\\.(?:apk|apkm|xapk)$"),
         patchDirectoryPart = "sube",

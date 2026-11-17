@@ -11,10 +11,10 @@ Technical documentation and patch catalog for SUBE (Sistema Único de Boleto Ele
 | **Target App** | SUBE |
 | **Package Name** | `com.sube.app` |
 | **Target Version** | `Single pinned version (see README Patch Catalog)` |
-| **Target Package Format** | XAPK bundle |
-| **Primary Architecture** | universal (`arm64-v8a` / `armeabi-v7a`) |
-| **Download Target** | [APKPure](https://d.apkpure.com/b/XAPK/com.sube.app) |
-| **Authoritative Source** | APKPure |
+| **Target Package Format** | APKM bundle (universal, all densities) |
+| **Primary Architecture** | universal (`arm64-v8a` / `armeabi-v7a` / `x86_64`) |
+| **Download Target** | [APKMirror](https://www.apkmirror.com/apk/nacion-servicios/sube/) (universal, 120-640dpi) |
+| **Authoritative Source** | APKMirror |
 
 ---
 
@@ -66,7 +66,7 @@ The authoritative patch catalog with descriptions and options is generated in RE
 
 ## 5. Known Limitations
 
-- **XAPK Container Format**: Target package is distributed as an XAPK bundle containing base application code and configuration splits.
+- **APKM Container Format**: Target package is distributed as an APKM bundle containing the base application code plus architecture, density and language splits.
 - **Backend Server Dependency**: Online card accreditation (`Acreditar`), balance recharges, and payment history require live network connectivity to SUBE / Nación Servicios backend infrastructure. Remote transaction signing and server authorization cannot be mocked or bypassed client-side.
 
 ---

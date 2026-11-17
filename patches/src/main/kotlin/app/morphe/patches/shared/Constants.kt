@@ -152,17 +152,17 @@ object Constants {
 
     const val SUBE_PACKAGE_NAME = "com.sube.app"
     const val SUBE_TARGET_VERSION = "2.7.25"
-    const val SUBE_INPUT_SHA256 = "87484f3c3f89b79883f9a842f2871ac3a9670d04143e3378d9c4dcf4cc20cad9"
+    const val SUBE_INPUT_SHA256 = "491e3b51913ed49c0b8e3a5baa430d928f6174df47002129410bac894e5410cc"
 
     val COMPATIBILITY_SUBE = Compatibility(
         name = "SUBE",
         packageName = SUBE_PACKAGE_NAME,
-        apkFileType = ApkFileType.XAPK,
+        apkFileType = ApkFileType.APKM,
         appIconColor = 0x00A4E4,
         targets = listOf(
             AppTarget(
                 version = SUBE_TARGET_VERSION,
-                description = "Download com.sube.app v$SUBE_TARGET_VERSION (XAPK bundle) from APKPure",
+                description = "Download com.sube.app v$SUBE_TARGET_VERSION (APKM) universal 120-640dpi versionCode 212 from APKMirror",
             )
         )
     )
