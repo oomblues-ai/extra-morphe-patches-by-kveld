@@ -7,6 +7,7 @@ import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.string
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.shared.Constants
+import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
@@ -25,6 +26,16 @@ private object CommerceApiCapcutApiFingerprint : Fingerprint(
 
 private object PassportApiCapcutApiFingerprint : Fingerprint(
     strings = listOf(string("passport-api.capcutapi.com", StringComparisonType.CONTAINS)),
+)
+
+private object ValidDomainManagerFingerprint : Fingerprint(
+    definingClass = "Lcom/bytedance/helios/network/pipeline/ValidDomainManager;",
+    name = "b",
+    returnType = "V",
+    parameters = listOf(
+        "Lcom/bytedance/pumbaa/base/CommonProxy;",
+        "Lcom/bytedance/helios/api/config/ShutdownConfig;",
+    ),
 )
 
 private data class HostRedirect(
@@ -195,7 +206,51 @@ val capcutRedirectApiBootPatch = bytecodePatch(
         }
 
         val totalRewrites = appliedCounts.values.sum()
+        var patched = totalRewrites
+
+        val validDomainMethod = ValidDomainManagerFingerprint.methodOrNull
+            ?: error("[Redirect API to v2 Boot] ValidDomainManager.b fingerprint did not resolve.")
+        val instructions = validDomainMethod.implementation?.instructions?.toList()
+            ?: error("[Redirect API to v2 Boot] ValidDomainManager.b has no implementation.")
+        val returnIndex = instructions.indexOfLast { it.opcode == Opcode.RETURN_VOID }
+        if (returnIndex < 0) {
+            error("[Redirect API to v2 Boot] ValidDomainManager.b has no return-void instruction.")
+        }
+
+        validDomainMethod.addInstructions(
+            returnIndex,
+            """
+                sget-object v0, Lcom/bytedance/helios/network/pipeline/ValidDomainManager;->b:Ljava/util/HashSet;
+                const-string v1, "editor-api-v2-boot.capcutapi.com"
+                invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+                move-result v1
+                const-string v1, "feed-api-v2-boot.capcutapi.com"
+                invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+                move-result v1
+                const-string v1, "commerce-api-v2-boot.capcutapi.com"
+                invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+                move-result v1
+                const-string v1, "passport-api-v2-boot.capcutapi.com"
+                invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+                move-result v1
+                sget-object v0, Lcom/bytedance/helios/network/pipeline/ValidDomainManager;->c:Ljava/util/HashSet;
+                const-string v1, "editor-api-v2-boot.capcutapi.com"
+                invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+                move-result v1
+                const-string v1, "feed-api-v2-boot.capcutapi.com"
+                invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+                move-result v1
+                const-string v1, "commerce-api-v2-boot.capcutapi.com"
+                invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+                move-result v1
+                const-string v1, "passport-api-v2-boot.capcutapi.com"
+                invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+                move-result v1
+            """.trimIndent(),
+        )
+        patched++
+
         val breakdown = FUNCTIONAL_HOST_REDIRECTS.joinToString(", ") { "${it.oldHost}: ${appliedCounts[it.oldHost] ?: 0}" }
-        println("[Redirect API to v2 Boot] Applied $totalRewrites rewrites -> $breakdown.")
+        println("[Redirect API to v2 Boot] Applied $patched hooks ($totalRewrites rewrites) -> $breakdown, alternate v2-boot hosts allowed in ValidDomainManager.")
     }
 }
