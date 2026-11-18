@@ -16,7 +16,7 @@ UI and debloating patches were removed because Piko-NewX covers them; this repos
 | **Target Package Format** | APKM |
 | **Primary Architecture** | `arm64-v8a` |
 | **Authoritative Source** | APKMirror |
-| **Download Target** | [X (arm64-v8a, 120-640dpi)](https://www.apkmirror.com/apk/x-corp/x/) |
+| **Download Target** | [X (arm64-v8a, 480-640dpi)](https://www.apkmirror.com/apk/x-corp/x/) |
 
 ---
 

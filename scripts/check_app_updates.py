@@ -73,7 +73,7 @@ APP_SPECS: List[Dict[str, Any]] = [
         "allow_beta": False,
         "variant_match": {
             "arch": "arm64-v8a",
-            "dpi": "120-640dpi",
+            "dpi": "480-640dpi",
             "type": "BUNDLE",
         },
     },
@@ -1464,8 +1464,8 @@ class TestUpdateChecker(unittest.TestCase):
                         <span class="apkm-badge success">BUNDLE</span>
                     </div>
                     <div class="table-cell dowrap">arm64-v8a + armeabi-v7a</div>
-                    <div class="table-cell dowrap">Android 12L+</div>
-                    <div class="table-cell dowrap">120-640dpi</div>
+                    <div class="table-cell dowrap">Android 9.0+</div>
+                    <div class="table-cell dowrap">480-640dpi</div>
                 </div>
             </div>
             """
