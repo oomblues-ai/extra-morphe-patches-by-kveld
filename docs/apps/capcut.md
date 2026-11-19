@@ -118,7 +118,60 @@ The authoritative patch catalog with descriptions and options is generated in RE
 
 ---
 
-## 5. Known Limitations
+## 5. Maintenance Risk Between Updates
+
+CapCut re-obfuscates a large part of its own code on every release, so how long a patch survives
+depends on what it anchors to, not on how complex it is. The tiers below come from the anchors each
+patch uses today.
+
+### A. Breaks on every release
+
+These anchor on single-letter obfuscated methods or on a fully obfuscated class name, so the first
+release that renumbers them leaves the patch without a target. The mechanical contract check compares
+their literal anchors only, so a predicate that stops matching is not reported and they have to be
+re-verified by hand on every bump.
+
+- **Unlock Ultra HD Export**: every gate is a lettered method (`c`, `d`, `e`, `j`, `p`) inside the obfuscated class `LX/A8R;`, selected by predicates that require the `ITemplateExportUltraHdBusinessFunction` reference.
+- **Unlock Premium Templates**: the gates are the lettered methods `O6`, `R6`, `Q6`, `T6` and `U6` of `CutSamePurchaseViewModel`, each picked by a predicate over `IGeneralTemplatePaidExportFunction` and `IBusinessTemplateExportFunction`.
+- **Unlock Premium**: six of the fourteen gates are lettered methods (`B`, `y`, `x`, `v`, `A`, `t`) of `BusinessManager` selected by predicates; the other eight are stable named methods.
+- **Remove Watermark**: anchors on the lettered methods `C4`, `P0`, `D4`, `F4`, `w4` and `A2` of `WatermarkBusinessFunction`, plus `EditConfig.k`.
+- **Neutralize Play Billing**: anchors on the R8-renamed `BillingClientImpl` methods `h`, `m`, `g`, `f` and `k`, which change letter on every Play Billing bump.
+- **Bypass Signature Check**: the widest bytecode surface of the set (signature reports, cracking verdicts, the security dialog, the version update gate, the package manager and service manager proxies, and the Pangle SSDK helper), so any of those entry points moving breaks it.
+
+### B. Breaks on most releases
+
+These depend on obfuscated or internal members that move between builds, but keep at least one
+stable anchor:
+
+- **Bypass Effects Region Restriction** (the effect configuration builder and `EffectConfiguration.setDeviceId`)
+- **Bypass GeoBlock Region Restriction** (the `GeoBlockConfig` list getters)
+- **Bypass Unsafe Package Modal** (the Lynx schema constructor plus the deeplink and Lynx activities)
+- **Redirect API to v2 Boot** (the host string pool plus `ValidDomainManager`)
+- **VPN & Proxy Compatibility** (`NetworkUtils.g` is lettered; the proxy and VPN probes are named)
+
+### C. Fails silently
+
+These resolve their targets by class name and return quietly when the class is gone, so a release
+that renames them still reports a successful patching run while the hook does nothing:
+
+- **Block Telemetry & Trackers**: fourteen dispatcher classes are looked up by name and skipped on a miss, and one AppMeasurement fingerprint is anonymous, so the applied-hook summary in the run log is the only signal that a target moved.
+
+### D. Holds across releases
+
+Manifest, asset and resource work does not depend on obfuscated names and survives bumps:
+
+- **Locale Assets Slimmer** and **Native Bloat Slimmer** (asset and native library axes)
+- The manifest purge layers of **Block Telemetry & Trackers** and **Neutralize Play Billing**
+
+### Triage order for the next release
+
+1. **Unlock Ultra HD Export**, **Unlock Premium Templates**, **Unlock Premium**, **Remove Watermark**, **Neutralize Play Billing** and **Bypass Signature Check** first: they break on every bump.
+2. Then the patches in section B, widest surface first.
+3. Then read the applied-hook summary of **Block Telemetry & Trackers** in the run log: a class that moved is skipped without failing the run.
+
+---
+
+## 6. Known Limitations
 
 1. **Templates Catalog**:
    The templates feed returns an empty list on re-signed builds due to remote signature verification.
@@ -137,6 +190,6 @@ The authoritative patch catalog with descriptions and options is generated in RE
 
 ---
 
-## 6. Canonical Universal Patches
+## 7. Canonical Universal Patches
 
 The generic maintenance patches removed from this guide (screen densities, `res/values-*` languages) are covered by the universal patches in the canonical collection [kveld-morphe-patches](https://github.com/kveld9/kveld-morphe-patches): `Remove Unused Screen Sizes` and `Remove Extra Languages`. For further generic maintenance (packaging leftovers, background sync, native trackers, telemetry) that collection also provides `Clean App Packaging`, `Stop Background Sync`, `Remove Tracking Libraries` and `Block Trackers`. Add that source in Morphe Manager alongside this one to use them; universal patches apply to any APK, including CapCut.
