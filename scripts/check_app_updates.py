@@ -56,7 +56,7 @@ APP_SPECS: List[Dict[str, Any]] = [
         "allow_beta": False,
         "variant_match": {
             "arch": "arm64-v8a",
-            "dpi": "120-480dpi",
+            "dpi": "480-640dpi",
             "type": "BUNDLE",
         },
     },

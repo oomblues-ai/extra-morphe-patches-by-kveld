@@ -14,7 +14,7 @@ Technical documentation and patch catalog for Instagram on Android.
 | **Target Package Format** | APKM |
 | **Primary Architecture** | `arm64-v8a` |
 | **Authoritative Source** | APKMirror |
-| **Download Target** | [Instagram (arm64-v8a, 120-480dpi)](https://www.apkmirror.com/apk/instagram/instagram-instagram/) |
+| **Download Target** | [Instagram (arm64-v8a, 480-640dpi)](https://www.apkmirror.com/apk/instagram/instagram-instagram/) |
 
 ---
 
