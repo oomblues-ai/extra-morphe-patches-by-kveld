@@ -134,8 +134,8 @@ object Constants {
     )
 
     const val XIAOMI_EARBUDS_PACKAGE_NAME = "com.mi.earphone"
-    const val XIAOMI_EARBUDS_TARGET_VERSION = "1.38.0i"
-    const val XIAOMI_EARBUDS_INPUT_SHA256 = "cf0f1e7ed1e02d3a76ddaa81110ea385415a4ad5bd4aa41fca38b9da33cf8b85"
+    const val XIAOMI_EARBUDS_TARGET_VERSION = "1.39.0i"
+    const val XIAOMI_EARBUDS_INPUT_SHA256 = "1bc46305c9747584dc337acecff6f4b7ba83a87f87f6849da4dbd95b11981426"
 
     val COMPATIBILITY_XIAOMI_EARBUDS = Compatibility(
         name = "Xiaomi Earbuds",

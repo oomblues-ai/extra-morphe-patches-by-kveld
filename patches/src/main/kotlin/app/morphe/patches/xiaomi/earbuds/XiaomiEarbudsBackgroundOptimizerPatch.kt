@@ -101,15 +101,15 @@ val xiaomiEarbudsBackgroundOptimizerPatch = bytecodePatch(
             hookedMethods.add("KeepAliveForegroundService\$Companion.start")
         }
 
-        // 2. KeepAliveForegroundService.startForegroundServiceInternal()V - Neutralizes notification building and startForeground
+        // 2. KeepAliveForegroundService.startForegroundInternal(Notification)V - Neutralizes startForeground on the foreground service
         Fingerprint(
             definingClass = "Lcom/mi/earphone/keepalive/KeepAliveForegroundService;",
-            name = "startForegroundServiceInternal",
-            parameters = listOf(),
+            name = "startForegroundInternal",
+            parameters = listOf("Landroid/app/Notification;"),
             returnType = "V",
         ).method.apply {
             replaceWithReturnVoid()
-            hookedMethods.add("KeepAliveForegroundService.startForegroundServiceInternal")
+            hookedMethods.add("KeepAliveForegroundService.startForegroundInternal")
         }
 
         // 3. KeepAliveForegroundService.isStarted()Z - Enforces service state as false
