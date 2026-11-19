@@ -9,7 +9,7 @@ import app.morphe.patches.shared.replaceWithReturnBoolean
 
 private object CutSamePurchaseViewModelU6Fingerprint : Fingerprint(
     definingClass = "Lcom/vega/libcutsame/viewmodel/CutSamePurchaseViewModel;",
-    name = "A6",
+    name = "O6",
     returnType = "Z",
     parameters = listOf(),
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
@@ -22,7 +22,7 @@ private object CutSamePurchaseViewModelU6Fingerprint : Fingerprint(
 
 private object CutSamePurchaseViewModelX6Fingerprint : Fingerprint(
     definingClass = "Lcom/vega/libcutsame/viewmodel/CutSamePurchaseViewModel;",
-    name = "D6",
+    name = "R6",
     returnType = "Z",
     parameters = listOf(),
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
@@ -35,20 +35,20 @@ private object CutSamePurchaseViewModelX6Fingerprint : Fingerprint(
 
 private object CutSamePurchaseViewModelW6Fingerprint : Fingerprint(
     definingClass = "Lcom/vega/libcutsame/viewmodel/CutSamePurchaseViewModel;",
-    name = "C6",
+    name = "Q6",
     returnType = "Z",
     parameters = listOf(),
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     custom = { method, _ ->
         method.implementation?.instructions?.any {
-            (it as? ReferenceInstruction)?.reference.toString().contains("BeautyConfig")
+            (it as? ReferenceInstruction)?.reference.toString().contains("TemplateEditorRepo")
         } == true
     },
 )
 
 private object CutSamePurchaseViewModelZ6Fingerprint : Fingerprint(
     definingClass = "Lcom/vega/libcutsame/viewmodel/CutSamePurchaseViewModel;",
-    name = "F6",
+    name = "T6",
     returnType = "Z",
     parameters = listOf(),
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
@@ -61,7 +61,7 @@ private object CutSamePurchaseViewModelZ6Fingerprint : Fingerprint(
 
 private object CutSamePurchaseViewModelA6Fingerprint : Fingerprint(
     definingClass = "Lcom/vega/libcutsame/viewmodel/CutSamePurchaseViewModel;",
-    name = "G6",
+    name = "U6",
     returnType = "Z",
     parameters = listOf(),
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),

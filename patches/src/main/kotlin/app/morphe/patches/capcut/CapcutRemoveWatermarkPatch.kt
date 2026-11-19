@@ -8,7 +8,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
 
 private object WatermarkBusinessFunctionB4Fingerprint : Fingerprint(
     definingClass = "Lcom/vega/subscription/biz/function/WatermarkBusinessFunction;",
-    name = "B4",
+    name = "C4",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "Z",
     parameters = listOf("Lcom/vega/subscriptionapi/biz/function/WatermarkSceneParams;"),
@@ -16,7 +16,7 @@ private object WatermarkBusinessFunctionB4Fingerprint : Fingerprint(
 
 private object WatermarkBusinessFunctionQ0Fingerprint : Fingerprint(
     definingClass = "Lcom/vega/subscription/biz/function/WatermarkBusinessFunction;",
-    name = "Q0",
+    name = "P0",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "Z",
     parameters = listOf("Lcom/vega/subscriptionapi/biz/function/WatermarkSceneParams;"),
@@ -24,7 +24,7 @@ private object WatermarkBusinessFunctionQ0Fingerprint : Fingerprint(
 
 private object WatermarkBusinessFunctionD4Fingerprint : Fingerprint(
     definingClass = "Lcom/vega/subscription/biz/function/WatermarkBusinessFunction;",
-    name = "C4",
+    name = "D4",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "Z",
     parameters = listOf("Lcom/lemon/lv/clipmonetize/wrapper/BenefitResource;"),
@@ -32,15 +32,15 @@ private object WatermarkBusinessFunctionD4Fingerprint : Fingerprint(
 
 private object WatermarkBusinessFunctionF4Fingerprint : Fingerprint(
     definingClass = "Lcom/vega/subscription/biz/function/WatermarkBusinessFunction;",
-    name = "E4",
+    name = "F4",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "Z",
-    parameters = listOf("Lcom/vega/subscriptionapi/biz/function/WatermarkBusinessParam;", "Lcom/lemon/lv/clipmonetize/wrapper/BenefitResource;"),
+    parameters = listOf("LX/1RX;", "Lcom/lemon/lv/clipmonetize/wrapper/BenefitResource;"),
 )
 
 private object WatermarkBusinessFunctionV4Fingerprint : Fingerprint(
     definingClass = "Lcom/vega/subscription/biz/function/WatermarkBusinessFunction;",
-    name = "v4",
+    name = "w4",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "Z",
     parameters = listOf("Lcom/lemon/lv/clipmonetize/wrapper/BenefitResource;"),
@@ -48,7 +48,7 @@ private object WatermarkBusinessFunctionV4Fingerprint : Fingerprint(
 
 private object WatermarkBusinessFunctionY2Fingerprint : Fingerprint(
     definingClass = "Lcom/vega/subscription/biz/function/WatermarkBusinessFunction;",
-    name = "y2",
+    name = "A2",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "Z",
     parameters = listOf(),

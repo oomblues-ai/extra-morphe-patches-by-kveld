@@ -5,45 +5,71 @@ import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patches.shared.Constants
 import app.morphe.patches.shared.replaceWithReturnBoolean
 import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 
 private object TemplateExportUltraHdUtilsCFingerprint : Fingerprint(
-    definingClass = "Lcom/vega/edit/base/utils/TemplateExportUltraHdUtils;",
+    definingClass = "LX/A8R;",
     name = "c",
     returnType = "Z",
     parameters = listOf(),
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    custom = { method, _ ->
+        method.implementation?.instructions?.any {
+            (it as? ReferenceInstruction)?.reference.toString().contains("ITemplateExportUltraHdBusinessFunction")
+        } == true
+    },
 )
 
 private object TemplateExportUltraHdUtilsDFingerprint : Fingerprint(
-    definingClass = "Lcom/vega/edit/base/utils/TemplateExportUltraHdUtils;",
+    definingClass = "LX/A8R;",
     name = "d",
     returnType = "Z",
     parameters = listOf(),
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    custom = { method, _ ->
+        method.implementation?.instructions?.any {
+            (it as? ReferenceInstruction)?.reference.toString().contains("ITemplateExportUltraHdBusinessFunction")
+        } == true
+    },
 )
 
 private object TemplateExportUltraHdUtilsEFingerprint : Fingerprint(
-    definingClass = "Lcom/vega/edit/base/utils/TemplateExportUltraHdUtils;",
+    definingClass = "LX/A8R;",
     name = "e",
     returnType = "Z",
     parameters = listOf(),
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    custom = { method, _ ->
+        method.implementation?.instructions?.any {
+            (it as? ReferenceInstruction)?.reference.toString().contains("ITemplateExportUltraHdBusinessFunction")
+        } == true
+    },
 )
 
 private object TemplateExportUltraHdUtilsJFingerprint : Fingerprint(
-    definingClass = "Lcom/vega/edit/base/utils/TemplateExportUltraHdUtils;",
+    definingClass = "LX/A8R;",
     name = "j",
     returnType = "Z",
     parameters = listOf(),
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    custom = { method, _ ->
+        method.implementation?.instructions?.any {
+            (it as? ReferenceInstruction)?.reference.toString().contains("LvOneClickExportUltraHdConfigs")
+        } == true
+    },
 )
 
 private object TemplateExportUltraHdUtilsQFingerprint : Fingerprint(
-    definingClass = "Lcom/vega/edit/base/utils/TemplateExportUltraHdUtils;",
-    name = "q",
+    definingClass = "LX/A8R;",
+    name = "p",
     returnType = "Z",
     parameters = listOf(),
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    custom = { method, _ ->
+        method.implementation?.instructions?.any {
+            (it as? ReferenceInstruction)?.reference.toString().contains("ITemplateExportUltraHdBusinessFunction")
+        } == true
+    },
 )
 
 @Suppress("unused")
