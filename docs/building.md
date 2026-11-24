@@ -84,15 +84,14 @@ Run any subsequent `unzip` or `strings` inspection against `scratch/base.apk`.
 
 Releases are automated via Forgejo Actions workflows located in `.forgejo/workflows/`.
 
-The self-hosted Forgejo instance has no runner attached yet, so CI jobs stay queued/disabled until one is registered. Workflows retain labels such as `codeberg-tiny`, `codeberg-small`, `codeberg-medium`, and `codeberg-medium-lazy` with an execution cap of 10 minutes (`timeout-minutes: 10`).
+A host-mode runner is registered with the `codeberg-*` and `self-hosted` labels, so jobs run while its workstation is online and queue otherwise. Workflows retain an execution cap of 10 minutes (`timeout-minutes: 10`).
 
 ### Secrets and Repository Variables
 
 - `GPR_ENABLED`: Repository variable (`true` or `false`).
 - `GPR_USER` / `GPR_KEY`: GitHub Packages credentials for the Morphe Gradle plugin (`app.morphe.patches`). A cold runner on the self-hosted Forgejo instance cannot resolve the Gradle plugin without these credentials.
 - `RENOVATE_TOKEN`: Personal access token for the scheduled Renovate workflow.
-- `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID`: Bot credentials for release announcements.
-- Required variables for publishing: `CODEBERG_API_URL=https://git.kvkdns.org/api/v1` and `CODEBERG_TOKEN` (a Forgejo access token, stored at `~/.config/forgejo/token`).
+- Required variables for publishing: `FORGEJO_API_URL=https://git.kvkdns.org/api/v1`, `FORGEJO_TOKEN` (a Forgejo access token, stored at `~/.config/forgejo/token`) and `GIT_CREDENTIALS` with the same token so semantic-release can push over HTTPS and emit public changelog links. The legacy `CODEBERG_API_URL` and `CODEBERG_TOKEN` names are still accepted as fallbacks.
 
 Releases trigger automatically on push to `main` or `dev`, or manually through the `Release` workflow (`workflow_dispatch`). Semantic-release derives the version from Conventional Commits since the last tag and publishes the `.mpp` artifact to the self-hosted Forgejo instance releases.
 
@@ -101,5 +100,5 @@ Releases trigger automatically on push to `main` or `dev`, or manually through t
 If running in an environment without hosted CI/CD credentials:
 
 ```bash
-CODEBERG_API_URL=https://git.kvkdns.org/api/v1 CODEBERG_TOKEN="$(cat ~/.config/forgejo/token)" npx semantic-release --noCi
+FORGEJO_API_URL=https://git.kvkdns.org/api/v1 FORGEJO_TOKEN="$(cat ~/.config/forgejo/token)" GIT_CREDENTIALS="$(cat ~/.config/forgejo/token)" npx semantic-release --noCi
 ```
