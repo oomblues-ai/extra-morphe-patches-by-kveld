@@ -146,9 +146,9 @@ APP_SPECS: List[Dict[str, Any]] = [
         "name": "Xiaomi Earbuds",
         "package_name": "com.mi.earphone",
         "constant_key": "XIAOMI_EARBUDS_TARGET_VERSION",
-        "source_type": "apkpure",
-        "source_name": "APKPure",
-        "source_url": "https://apkpure.com/xiaomi-earbuds/com.mi.earphone",
+        "source_type": "apkcube",
+        "source_name": "APKCube",
+        "source_url": "https://apkcube.com/xiaomi-earbuds/com.mi.earphone",
         "allow_beta": False,
         "version_ignore_patterns": [r"^9\."],
     },
@@ -738,7 +738,7 @@ def extract_apkcube_version(html: str) -> Optional[str]:
 
     # 3. Title pattern
     m_title = re.search(
-        r"<title>[^<]*?\b([0-9]+(?:\.[0-9]+)+)\b[^<]*APK Download",
+        r"<title>[^<]*?\b([0-9]+(?:\.[0-9]+)+[a-zA-Z0-9._-]*)\b[^<]*APK Download",
         html,
         re.I,
     )
@@ -1262,15 +1262,16 @@ class TestUpdateChecker(unittest.TestCase):
 
             phantom_html = """
             <html>
-              <body>
-                <a class="btn normal-download-btn da dt-main-download-btn"
-                   data-dt-package_name="com.mi.earphone"
-                   data-dt-version="9.0.278"
-                   href="https://apkpure.com/xiaomi-earbuds/com.mi.earphone/download"
-                   title="Download Xiaomi Earbuds latest version apk">
-                  <strong class="text one-line">Download APK (20 MB)</strong>
-                </a>
-              </body>
+              <head>
+                <script type="application/ld+json">
+                  {
+                    "@context": "https://schema.org",
+                    "@type": "SoftwareApplication",
+                    "name": "Xiaomi Earbuds",
+                    "softwareVersion": "9.0.278"
+                  }
+                </script>
+              </head>
             </html>
             """
 
@@ -1293,15 +1294,16 @@ class TestUpdateChecker(unittest.TestCase):
             # Live 1.x update must still report update-available
             live_html = """
             <html>
-              <body>
-                <a class="btn normal-download-btn da dt-main-download-btn"
-                   data-dt-package_name="com.mi.earphone"
-                   data-dt-version="1.39.0"
-                   href="https://apkpure.com/xiaomi-earbuds/com.mi.earphone/download"
-                   title="Download Xiaomi Earbuds latest version apk">
-                  <strong class="text one-line">Download APK (20 MB)</strong>
-                </a>
-              </body>
+              <head>
+                <script type="application/ld+json">
+                  {
+                    "@context": "https://schema.org",
+                    "@type": "SoftwareApplication",
+                    "name": "Xiaomi Earbuds",
+                    "softwareVersion": "1.39.0"
+                  }
+                </script>
+              </head>
             </html>
             """
 
@@ -1315,21 +1317,12 @@ class TestUpdateChecker(unittest.TestCase):
             self.assertEqual(xiaomi_live["status"], "update-available")
             self.assertEqual(xiaomi_live["remote_version"], "1.39.0")
 
-            # Phantom main button plus real 1.x download links must resolve to the
-            # newest kept version instead of reporting unknown forever.
+            # Title pattern fallback must also extract valid kept version
             mixed_html = """
             <html>
-              <body>
-                <a class="btn normal-download-btn da dt-main-download-btn"
-                   data-dt-package_name="com.mi.earphone"
-                   data-dt-version="9.0.278"
-                   href="https://apkpure.com/xiaomi-earbuds/com.mi.earphone/download"
-                   title="Download Xiaomi Earbuds latest version apk">
-                  <strong class="text one-line">Download APK (20 MB)</strong>
-                </a>
-                <a href="/com.mi.earphone/download/1.38.0i">1.38.0i</a>
-                <a href="/com.mi.earphone/download/1.39.0i">1.39.0i</a>
-              </body>
+              <head>
+                <title>Xiaomi Earbuds 1.39.0i APK Download - APKCube</title>
+              </head>
             </html>
             """
 
@@ -1508,12 +1501,18 @@ class TestUpdateChecker(unittest.TestCase):
             </div>
             """
             xiaomi_listing_html = """
-            <a class="btn normal-download-btn da dt-main-download-btn"
-               data-dt-package_name="com.mi.earphone"
-               data-dt-version="1.39.0i"
-               href="https://apkpure.com/xiaomi-earbuds/com.mi.earphone/download">
-              Download APK
-            </a>
+            <html>
+              <head>
+                <script type="application/ld+json">
+                  {
+                    "@context": "https://schema.org",
+                    "@type": "SoftwareApplication",
+                    "name": "Xiaomi Earbuds",
+                    "softwareVersion": "1.39.0i"
+                  }
+                </script>
+              </head>
+            </html>
             """
 
             def fake_fetch(url: str) -> Optional[str]:

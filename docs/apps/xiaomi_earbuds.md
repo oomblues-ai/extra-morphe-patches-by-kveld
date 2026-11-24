@@ -13,8 +13,8 @@ Technical documentation and patch catalog for Xiaomi Earbuds on Android.
 | **Target Version** | `Single pinned version (see README Patch Catalog)` |
 | **Target Package Format** | XAPK bundle |
 | **Primary Architecture** | universal (`arm64-v8a` / `armeabi-v7a`) |
-| **Download Target** | [APKPure](https://d.apkpure.com/b/XAPK/com.mi.earphone) |
-| **Authoritative Source** | APKPure |
+| **Download Target** | [APKCube](https://apkcube.com/xiaomi-earbuds/com.mi.earphone) |
+| **Authoritative Source** | APKCube |
 
 ---
 

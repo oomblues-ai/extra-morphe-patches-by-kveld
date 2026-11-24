@@ -145,7 +145,7 @@ object Constants {
         targets = listOf(
             AppTarget(
                 version = XIAOMI_EARBUDS_TARGET_VERSION,
-                description = "Download com.mi.earphone v$XIAOMI_EARBUDS_TARGET_VERSION (XAPK bundle) from APKPure",
+                description = "Download com.mi.earphone v$XIAOMI_EARBUDS_TARGET_VERSION (XAPK bundle) from APKCube",
             )
         )
     )
