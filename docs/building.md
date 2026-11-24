@@ -88,16 +88,16 @@ Run any subsequent `unzip` or `strings` inspection against `scratch/base.apk`.
 
 Releases are automated via Forgejo Actions workflows located in `.forgejo/workflows/`.
 
-A host-mode runner is registered with the `codeberg-*` and `self-hosted` labels, so jobs run while its workstation is online and queue otherwise. Workflows retain an execution cap of 10 minutes (`timeout-minutes: 10`).
+A host-mode runner is registered with the `codeberg-*` and `self-hosted` labels, so jobs run while its workstation is online and queue otherwise. Workflows retain an execution cap of 10 minutes (`timeout-minutes: 10`). The runner host must export `ANDROID_HOME` pointing at its Android SDK, otherwise every Gradle task aborts with `SDK location not found`.
 
 ### Secrets and Repository Variables
 
-- `GPR_ENABLED`: Repository variable (`true` or `false`).
-- `GPR_USER` / `GPR_KEY`: GitHub Packages credentials for the Morphe Gradle plugin (`app.morphe.patches`). A cold runner on the self-hosted Forgejo instance cannot resolve the Gradle plugin without these credentials.
+- `GPR_ENABLED`: Repository variable, set to `true`. It is the switch that lets the `Gradle Verification` and `Release` jobs run; while it is unset those jobs skip through their visible status jobs, so a green run does not mean the build or the release was exercised.
+- `GPR_USER` / `GPR_KEY`: only consulted when the `app.morphe.patches` Gradle plugin has to be downloaded again. The runner user keeps a warm Gradle cache, and the upstream GitHub Packages endpoint rejects the stored credentials while the GitHub account stays suspended, so a cold cache needs a reachable mirror before the jobs can build.
 - `RENOVATE_TOKEN`: Personal access token for the scheduled Renovate workflow.
 - Required variables for publishing: `FORGEJO_API_URL=https://git.kvkdns.org/api/v1`, `FORGEJO_TOKEN` (a Forgejo access token, stored at `~/.config/forgejo/token`) and `GIT_CREDENTIALS` with the same token so semantic-release can push over HTTPS and emit public changelog links. The legacy `CODEBERG_API_URL` and `CODEBERG_TOKEN` names are still accepted as fallbacks.
 
-Releases trigger automatically on push to `main` or `dev`, or manually through the `Release` workflow (`workflow_dispatch`). Semantic-release derives the version from Conventional Commits since the last tag and publishes the `.mpp` artifact to the self-hosted Forgejo instance releases.
+Releases trigger automatically on every push to `main`, or manually through the `Release` workflow (`workflow_dispatch`). This repository has no experimental channel: it releases stable versions only. Semantic-release derives the version from Conventional Commits since the last tag and publishes the `.mpp` artifact to the self-hosted Forgejo instance releases.
 
 ### Local Fallback
 
