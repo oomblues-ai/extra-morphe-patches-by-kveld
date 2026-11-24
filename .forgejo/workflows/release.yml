@@ -61,18 +61,6 @@ jobs:
             echo "released=false" >> "$OUT"
           fi
 
-      - name: Notify Telegram
-        if: steps.release.outputs.released == 'true' && github.ref == 'refs/heads/main'
-        continue-on-error: true
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          FORGEJO_SERVER_URL: ${{ github.server_url }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
-        run: |
-          TAG=$(git describe --tags --abbrev=0)
-          RELEASE_TAG="$TAG" RELEASE_VERSION="${TAG#v}" RELEASE_NOTES="$(git tag -l --format='%(contents)' "$TAG")" RELEASE_PROJECT_NAME="kveld9 Extra Patches" GITHUB_REPOSITORY="$GITHUB_REPOSITORY" FORGEJO_SERVER_URL="$FORGEJO_SERVER_URL" python3 .github/scripts/notify_telegram.py
-
       - name: Verify project compiles
         if: steps.release.outputs.released != 'true'
         env:
