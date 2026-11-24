@@ -1,3 +1,40 @@
+## [1.33.0](https://codeberg.org/kveld9/kveld-extra-morphe-patches/compare/v1.32.1...v1.33.0) (2026-11-24)
+
+### Bug Fixes
+
+* **capcut:** load templates with the alternate boot hosts ([8848ac6](https://codeberg.org/kveld9/kveld-extra-morphe-patches/commit/8848ac620d4dc2122a9157a09fdfba662429f101))
+* **capcut:** report the official signing certificate to the server ([2dcfc21](https://codeberg.org/kveld9/kveld-extra-morphe-patches/commit/2dcfc217272499b25c4390f979ff3a9b0c488199)), closes [#6](https://codeberg.org/kveld9/kveld-extra-morphe-patches/issues/6)
+* **capcut:** stop the blocking update notice on startup ([24a4a38](https://codeberg.org/kveld9/kveld-extra-morphe-patches/commit/24a4a383920ea5b4f63c13f62f1ab50ad74bdc49)), closes [#6](https://codeberg.org/kveld9/kveld-extra-morphe-patches/issues/6)
+* **capcut:** stop the security notice from appearing after startup ([94e76a4](https://codeberg.org/kveld9/kveld-extra-morphe-patches/commit/94e76a4fe52bb86b7f5ab9f57ee2df8feaee5273)), closes [#6](https://codeberg.org/kveld9/kveld-extra-morphe-patches/issues/6)
+* **capcut:** update supported version to 20.3.0 ([4e0f550](https://codeberg.org/kveld9/kveld-extra-morphe-patches/commit/4e0f5503049f4e2a60d30aa17093e4607c4b3cda)), closes [#95](https://codeberg.org/kveld9/kveld-extra-morphe-patches/issues/95)
+* **ci:** close resolved update issues and sync bumped versions ([4b6e8d3](https://codeberg.org/kveld9/kveld-extra-morphe-patches/commit/4b6e8d3fc388101a20bae60085359d064c378515))
+* **hevy:** remove the location permissions that survived patching ([aeff459](https://codeberg.org/kveld9/kveld-extra-morphe-patches/commit/aeff45945ded5148f94b84100a224f92a5912829))
+* **hevy:** update supported version to 3.2.7.1 ([37740a5](https://codeberg.org/kveld9/kveld-extra-morphe-patches/commit/37740a5ff2d6ca399a47c8eacc88a3bcf6a61a9d)), closes [#81](https://codeberg.org/kveld9/kveld-extra-morphe-patches/issues/81)
+* **instagram:** support Instagram 456.0.0.53.78 ([51dbe9e](https://codeberg.org/kveld9/kveld-extra-morphe-patches/commit/51dbe9ea6d2a245e695739dcf971b99d7a43038d)), closes [#91](https://codeberg.org/kveld9/kveld-extra-morphe-patches/issues/91)
+* **moovit:** update supported version to 5.204.1.1814 ([f340788](https://codeberg.org/kveld9/kveld-extra-morphe-patches/commit/f340788823361235da9bc92e977a48bc521587cc)), closes [#77](https://codeberg.org/kveld9/kveld-extra-morphe-patches/issues/77)
+* **nokoprint:** stop Firebase from starting and fetching configuration ([c1a2bab](https://codeberg.org/kveld9/kveld-extra-morphe-patches/commit/c1a2bab88ca59b29953b165532fc677907f83944))
+* **nokoprint:** track updates from APKCube ([29e8232](https://codeberg.org/kveld9/kveld-extra-morphe-patches/commit/29e823206b0b60abc14d60cefea9e1fdacba67db))
+* **nokoprint:** update supported version to 5.30.0 ([0f49b95](https://codeberg.org/kveld9/kveld-extra-morphe-patches/commit/0f49b953bc1061bb774c4b84797415d3c332f9df))
+* **scripts:** add retry with backoff to fetch_html ([37f6b04](https://codeberg.org/kveld9/kveld-extra-morphe-patches/commit/37f6b04c9b9a507fa137dae0e317d797b36db6ab))
+* **sdmse:** explain which SD Maid SE build to patch instead of a fingerprint error ([8e7b8ed](https://codeberg.org/kveld9/kveld-extra-morphe-patches/commit/8e7b8ed5dbd1b98e975ea9edecd66854b1837f88)), closes [#88](https://codeberg.org/kveld9/kveld-extra-morphe-patches/issues/88)
+* **sdmse:** update supported version to 2.2.3-rc0 ([4772212](https://codeberg.org/kveld9/kveld-extra-morphe-patches/commit/4772212345979303b5edc3cd1753ea54ba757701))
+* **test:** merge split bundles for targets with split native libs ([aaa2ed3](https://codeberg.org/kveld9/kveld-extra-morphe-patches/commit/aaa2ed35529c8b1eb2fa57093022449143171aee))
+* **twitter:** update supported version to 12.44.0-prod.01 ([f3af449](https://codeberg.org/kveld9/kveld-extra-morphe-patches/commit/f3af449381002e239b2a3d55777680a0e3c9adf1)), closes [#94](https://codeberg.org/kveld9/kveld-extra-morphe-patches/issues/94)
+* **xiaomi:** track updates and downloads from APKCube ([8cd7d0e](https://codeberg.org/kveld9/kveld-extra-morphe-patches/commit/8cd7d0eccfef74b9c8a1c6160e96d0c378e07449))
+* **xiaomi:** update supported version to 1.39.0i ([fdeb199](https://codeberg.org/kveld9/kveld-extra-morphe-patches/commit/fdeb199532a18bdae1fe59ff9740c5f41720b8f1)), closes [#85](https://codeberg.org/kveld9/kveld-extra-morphe-patches/issues/85)
+
+### New Features
+
+* **capcut:** keep effects working behind a VPN or proxy ([6efbf6a](https://codeberg.org/kveld9/kveld-extra-morphe-patches/commit/6efbf6ac0308e41473774b97a7ec6a2ef3210ee6)), closes [#6](https://codeberg.org/kveld9/kveld-extra-morphe-patches/issues/6)
+* **ibispaint:** track the APKCube build of ibis Paint X 14.1.6 ([6965b19](https://codeberg.org/kveld9/kveld-extra-morphe-patches/commit/6965b193e325c1b639f09790fcef3d9ee0616c64))
+* **sube:** take the target from APKMirror ([73d56b1](https://codeberg.org/kveld9/kveld-extra-morphe-patches/commit/73d56b15dc58b6de01c2378b953ca793dffe0433))
+* **sube:** track the newest kept SUBE release on APKMirror ([6309e47](https://codeberg.org/kveld9/kveld-extra-morphe-patches/commit/6309e478a06edc1e774015a0c7d4ba24b0bfbdb0))
+
+### Code Refactoring
+
+* **sube:** modernize firebase host redirect with replaceStrings ([96405b3](https://codeberg.org/kveld9/kveld-extra-morphe-patches/commit/96405b3f86a8f61976b7c5bf744712fa0bffa826))
+* **twitter:** modernize telemetry redirect with replaceStrings ([d58058b](https://codeberg.org/kveld9/kveld-extra-morphe-patches/commit/d58058b69a3817436c5b9214431d679d09b569fe))
+
 ## [1.33.0](https://github.com/kveld9/kveld-extra-morphe-patches/compare/v1.32.1...v1.33.0) (2026-11-24)
 
 ### Bug Fixes

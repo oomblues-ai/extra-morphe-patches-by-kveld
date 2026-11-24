@@ -245,7 +245,7 @@ To use them, add `kveld9/kveld-morphe-patches` as a second source in Morphe Mana
 
 | 1.39.0i |
 | :---: |
-| Download com.mi.earphone v1.39.0i (XAPK bundle) from APKPure |
+| Download com.mi.earphone v1.39.0i (XAPK bundle) from APKCube |
 
 | Patch | Description | Options |
 |----------|----------------|-----------|
@@ -285,9 +285,9 @@ To use them, add `kveld9/kveld-morphe-patches` as a second source in Morphe Mana
 
 **Supported versions:**
 
-| 2.2.2-rc0 |
+| 2.2.3-rc0 |
 | :---: |
-| Download eu.darken.sdmse v2.2.2-rc0 (APK) FOSS-RELEASE versionCode 20202000 |
+| Download eu.darken.sdmse v2.2.3-rc0 (APK) FOSS-RELEASE versionCode 20203000 |
 
 | Patch | Description | Options |
 |----------|----------------|-----------|
