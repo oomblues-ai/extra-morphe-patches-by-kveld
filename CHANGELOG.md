@@ -1,3 +1,21 @@
+## [1.33.1](https://git.kvkdns.org/[secure]/kveld-extra-morphe-patches/compare/v1.33.0...v1.33.1) (2026-11-24)
+
+### Bug Fixes
+
+* **instagram:** support Instagram 457.0.0.55.73 ([b93aed8](https://git.kvkdns.org/[secure]/kveld-extra-morphe-patches/commit/b93aed8728c8fa8c730f915cb132fe06c763cad6))
+* **moovit:** update supported version to 5.205.0.1815 ([261e6b3](https://git.kvkdns.org/[secure]/kveld-extra-morphe-patches/commit/261e6b3f1cec25d1beaef85c358e27ec46273cc7)), closes [#3](https://git.kvkdns.org/[secure]/kveld-extra-morphe-patches/issues/3)
+* **nokoprint:** update supported version to 5.30.2 ([937a600](https://git.kvkdns.org/[secure]/kveld-extra-morphe-patches/commit/937a600b611747108ca523c8a3959850b4c10ea0))
+* **source:** show the project logo as the source icon ([65a68f2](https://git.kvkdns.org/[secure]/kveld-extra-morphe-patches/commit/65a68f24df345e74b4180a425a07e00176d6d441))
+* **test:** forward apkDigestEnforce and harden zip and digest helpers ([160a332](https://git.kvkdns.org/[secure]/kveld-extra-morphe-patches/commit/160a332b73f419e41fa34dbac6e8ba2ac8ffb0ea))
+* **test:** support .apks split containers and nested base entries ([da996d4](https://git.kvkdns.org/[secure]/kveld-extra-morphe-patches/commit/da996d4e9206be70789ea6ea921955e299e633d0))
+* **twitter:** update supported version to 12.45.1-prod.01 ([f660b63](https://git.kvkdns.org/[secure]/kveld-extra-morphe-patches/commit/f660b63d4f6f67ad4b6a81246173254005051977))
+
+### Code Refactoring
+
+* **constants:** interpolate package name constants in descriptions ([72df7f0](https://git.kvkdns.org/[secure]/kveld-extra-morphe-patches/commit/72df7f09f4873b4c83b656b02809b240d3283d6c))
+* **test:** extract runner helpers and drop stale Chromium check ([3e61b2a](https://git.kvkdns.org/[secure]/kveld-extra-morphe-patches/commit/3e61b2a534619b1e5fc5d3c9018e17242e3dc416))
+* **tooling:** publish through the Forgejo release credentials ([546340e](https://git.kvkdns.org/[secure]/kveld-extra-morphe-patches/commit/546340edd7f6c11142d9f74abcb0e85faa7cfa56))
+
 ## [1.33.0](https://codeberg.org/kveld9/kveld-extra-morphe-patches/compare/v1.32.1...v1.33.0) (2026-11-24)
 
 ### Bug Fixes

@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.33.0",
+  "version": "1.33.1",
   "patches": [
     {
       "name": "AR Effects Slimmer",
@@ -17,11 +17,11 @@
           "signatures": null,
           "targets": [
             {
-              "version": "456.0.0.53.78",
+              "version": "457.0.0.55.73",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
-              "description": "Download com.instagram.android v456.0.0.53.78 (APKM) arm64-v8a 480-640dpi versionCode 386214574 from APKMirror"
+              "description": "Download com.instagram.android v457.0.0.55.73 (APKM) arm64-v8a 480-640dpi versionCode 386314341 from APKMirror"
             }
           ]
         }
@@ -43,11 +43,11 @@
           "signatures": null,
           "targets": [
             {
-              "version": "12.44.0-prod.01",
+              "version": "12.45.1-prod.01",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
-              "description": "Download com.twitter.android v12.44.0-prod.01 (APKM) arm64-v8a 480-640dpi versionCode 312440001 (BUNDLE 28 S) from APKMirror"
+              "description": "Download com.twitter.android v12.45.1-prod.01 (APKM) arm64-v8a 480-640dpi versionCode 312451001 (BUNDLE 28 S) from APKMirror"
             }
           ]
         }
@@ -99,11 +99,11 @@
           "signatures": null,
           "targets": [
             {
-              "version": "5.30.0",
+              "version": "5.30.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
-              "description": "Download com.nokoprint v5.30.0 (APKS bundle) from APKCube"
+              "description": "Download com.nokoprint v5.30.2 (APKS bundle) from APKCube"
             }
           ]
         }
@@ -127,11 +127,11 @@
           "signatures": null,
           "targets": [
             {
-              "version": "456.0.0.53.78",
+              "version": "457.0.0.55.73",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
-              "description": "Download com.instagram.android v456.0.0.53.78 (APKM) arm64-v8a 480-640dpi versionCode 386214574 from APKMirror"
+              "description": "Download com.instagram.android v457.0.0.55.73 (APKM) arm64-v8a 480-640dpi versionCode 386314341 from APKMirror"
             }
           ]
         }
@@ -183,11 +183,11 @@
           "signatures": null,
           "targets": [
             {
-              "version": "456.0.0.53.78",
+              "version": "457.0.0.55.73",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
-              "description": "Download com.instagram.android v456.0.0.53.78 (APKM) arm64-v8a 480-640dpi versionCode 386214574 from APKMirror"
+              "description": "Download com.instagram.android v457.0.0.55.73 (APKM) arm64-v8a 480-640dpi versionCode 386314341 from APKMirror"
             }
           ]
         }
@@ -211,11 +211,11 @@
           "signatures": null,
           "targets": [
             {
-              "version": "5.204.1.1814",
+              "version": "5.205.0.1815",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
-              "description": "Download com.tranzmate v5.204.1.1814 (APKM) arm64-v8a 160-640dpi versionCode 1814 (BUNDLE) from APKMirror"
+              "description": "Download com.tranzmate v5.205.0.1815 (APKM) arm64-v8a 160-640dpi versionCode 1815 (BUNDLE) from APKMirror"
             }
           ]
         }
@@ -267,11 +267,11 @@
           "signatures": null,
           "targets": [
             {
-              "version": "12.44.0-prod.01",
+              "version": "12.45.1-prod.01",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
-              "description": "Download com.twitter.android v12.44.0-prod.01 (APKM) arm64-v8a 480-640dpi versionCode 312440001 (BUNDLE 28 S) from APKMirror"
+              "description": "Download com.twitter.android v12.45.1-prod.01 (APKM) arm64-v8a 480-640dpi versionCode 312451001 (BUNDLE 28 S) from APKMirror"
             }
           ]
         }
@@ -333,11 +333,11 @@
           "signatures": null,
           "targets": [
             {
-              "version": "5.30.0",
+              "version": "5.30.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
-              "description": "Download com.nokoprint v5.30.0 (APKS bundle) from APKCube"
+              "description": "Download com.nokoprint v5.30.2 (APKS bundle) from APKCube"
             }
           ]
         }
@@ -630,11 +630,11 @@
           "signatures": null,
           "targets": [
             {
-              "version": "5.204.1.1814",
+              "version": "5.205.0.1815",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
-              "description": "Download com.tranzmate v5.204.1.1814 (APKM) arm64-v8a 160-640dpi versionCode 1814 (BUNDLE) from APKMirror"
+              "description": "Download com.tranzmate v5.205.0.1815 (APKM) arm64-v8a 160-640dpi versionCode 1815 (BUNDLE) from APKMirror"
             }
           ]
         }
@@ -803,11 +803,11 @@
           "signatures": null,
           "targets": [
             {
-              "version": "5.30.0",
+              "version": "5.30.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
-              "description": "Download com.nokoprint v5.30.0 (APKS bundle) from APKCube"
+              "description": "Download com.nokoprint v5.30.2 (APKS bundle) from APKCube"
             }
           ]
         }
@@ -855,11 +855,11 @@
           "signatures": null,
           "targets": [
             {
-              "version": "5.204.1.1814",
+              "version": "5.205.0.1815",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
-              "description": "Download com.tranzmate v5.204.1.1814 (APKM) arm64-v8a 160-640dpi versionCode 1814 (BUNDLE) from APKMirror"
+              "description": "Download com.tranzmate v5.205.0.1815 (APKM) arm64-v8a 160-640dpi versionCode 1815 (BUNDLE) from APKMirror"
             }
           ]
         }
@@ -907,11 +907,11 @@
           "signatures": null,
           "targets": [
             {
-              "version": "5.30.0",
+              "version": "5.30.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
-              "description": "Download com.nokoprint v5.30.0 (APKS bundle) from APKCube"
+              "description": "Download com.nokoprint v5.30.2 (APKS bundle) from APKCube"
             }
           ]
         }
@@ -933,11 +933,11 @@
           "signatures": null,
           "targets": [
             {
-              "version": "5.30.0",
+              "version": "5.30.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
-              "description": "Download com.nokoprint v5.30.0 (APKS bundle) from APKCube"
+              "description": "Download com.nokoprint v5.30.2 (APKS bundle) from APKCube"
             }
           ]
         }
@@ -1117,11 +1117,11 @@
           "signatures": null,
           "targets": [
             {
-              "version": "5.30.0",
+              "version": "5.30.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
-              "description": "Download com.nokoprint v5.30.0 (APKS bundle) from APKCube"
+              "description": "Download com.nokoprint v5.30.2 (APKS bundle) from APKCube"
             }
           ]
         }
@@ -1201,11 +1201,11 @@
           "signatures": null,
           "targets": [
             {
-              "version": "5.30.0",
+              "version": "5.30.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
-              "description": "Download com.nokoprint v5.30.0 (APKS bundle) from APKCube"
+              "description": "Download com.nokoprint v5.30.2 (APKS bundle) from APKCube"
             }
           ]
         }
@@ -1227,11 +1227,11 @@
           "signatures": null,
           "targets": [
             {
-              "version": "5.204.1.1814",
+              "version": "5.205.0.1815",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
-              "description": "Download com.tranzmate v5.204.1.1814 (APKM) arm64-v8a 160-640dpi versionCode 1814 (BUNDLE) from APKMirror"
+              "description": "Download com.tranzmate v5.205.0.1815 (APKM) arm64-v8a 160-640dpi versionCode 1815 (BUNDLE) from APKMirror"
             }
           ]
         }
@@ -1253,11 +1253,11 @@
           "signatures": null,
           "targets": [
             {
-              "version": "5.204.1.1814",
+              "version": "5.205.0.1815",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
-              "description": "Download com.tranzmate v5.204.1.1814 (APKM) arm64-v8a 160-640dpi versionCode 1814 (BUNDLE) from APKMirror"
+              "description": "Download com.tranzmate v5.205.0.1815 (APKM) arm64-v8a 160-640dpi versionCode 1815 (BUNDLE) from APKMirror"
             }
           ]
         }
@@ -1489,11 +1489,11 @@
           "signatures": null,
           "targets": [
             {
-              "version": "5.204.1.1814",
+              "version": "5.205.0.1815",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
-              "description": "Download com.tranzmate v5.204.1.1814 (APKM) arm64-v8a 160-640dpi versionCode 1814 (BUNDLE) from APKMirror"
+              "description": "Download com.tranzmate v5.205.0.1815 (APKM) arm64-v8a 160-640dpi versionCode 1815 (BUNDLE) from APKMirror"
             }
           ]
         }
