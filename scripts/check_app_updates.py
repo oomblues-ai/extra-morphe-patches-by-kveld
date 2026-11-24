@@ -13,15 +13,19 @@ import os
 import re
 import sys
 import tempfile
+import time
 import unittest
 import urllib.error
 import urllib.request
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
+from unittest.mock import MagicMock, patch
 
 USER_AGENT = "Discordbot/2.0; +https://discordapp.com"
 
-HTTP_TIMEOUT_SECONDS = 15
+HTTP_TIMEOUT_SECONDS = 25
+HTTP_MAX_RETRIES = 3
+HTTP_RETRY_BACKOFF_FACTOR = 1.5
 
 APP_SPECS: List[Dict[str, Any]] = [
     # ==============================================================================
@@ -331,8 +335,12 @@ def is_version_ignored(version: str, patterns: Optional[List[str]]) -> bool:
     return any(re.search(pat, version) for pat in patterns)
 
 
-def fetch_html(url: str) -> Optional[str]:
-    """Fetch HTML content from a public URL using standard urllib."""
+def fetch_html(
+    url: str,
+    retries: int = HTTP_MAX_RETRIES,
+    backoff_factor: float = HTTP_RETRY_BACKOFF_FACTOR,
+) -> Optional[str]:
+    """Fetch HTML content from a public URL using standard urllib with retries."""
     headers = {
         "User-Agent": USER_AGENT,
         "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
@@ -345,15 +353,40 @@ def fetch_html(url: str) -> Optional[str]:
             headers["Accept"] = "application/vnd.github+json"
 
     req = urllib.request.Request(url, headers=headers)
-    try:
-        with urllib.request.urlopen(req, timeout=HTTP_TIMEOUT_SECONDS) as resp:
-            return resp.read().decode("utf-8", errors="ignore")
-    except (urllib.error.URLError, urllib.error.HTTPError, OSError) as exc:
-        print(f"[WARN] HTTP error fetching {url}: {exc}", file=sys.stderr)
-        return None
-    except Exception as exc:
-        print(f"[WARN] Unexpected error fetching {url}: {exc}", file=sys.stderr)
-        return None
+    for attempt in range(1, retries + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=HTTP_TIMEOUT_SECONDS) as resp:
+                return resp.read().decode("utf-8", errors="ignore")
+        except urllib.error.HTTPError as exc:
+            # Permanent errors (404 Not Found, 410 Gone) should not be retried
+            if exc.code in (404, 410):
+                print(f"[WARN] HTTP error fetching {url}: {exc}", file=sys.stderr)
+                return None
+            if attempt < retries:
+                delay = backoff_factor ** attempt
+                print(
+                    f"[WARN] HTTP {exc.code} fetching {url} (attempt {attempt}/{retries}), retrying in {delay:.1f}s: {exc}",
+                    file=sys.stderr,
+                )
+                time.sleep(delay)
+            else:
+                print(f"[WARN] HTTP error fetching {url} after {retries} attempts: {exc}", file=sys.stderr)
+                return None
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            if attempt < retries:
+                delay = backoff_factor ** attempt
+                print(
+                    f"[WARN] Network error fetching {url} (attempt {attempt}/{retries}), retrying in {delay:.1f}s: {exc}",
+                    file=sys.stderr,
+                )
+                time.sleep(delay)
+            else:
+                print(f"[WARN] Network error fetching {url} after {retries} attempts: {exc}", file=sys.stderr)
+                return None
+        except Exception as exc:
+            print(f"[WARN] Unexpected error fetching {url}: {exc}", file=sys.stderr)
+            return None
+    return None
 
 
 def extract_apkmirror_releases(
@@ -1645,6 +1678,48 @@ class TestUpdateChecker(unittest.TestCase):
                 sube_entry["download_url"],
                 "https://www.apkmirror.com/apk/nacion-servicios/sube/sube-2-7-25-release/sube-2-7-25-android-apk-download/",
             )
+
+    @patch("time.sleep", return_value=None)
+    @patch("urllib.request.urlopen")
+    def test_fetch_html_retries_transient_error_and_succeeds(
+        self,
+        mock_urlopen: MagicMock,
+        mock_sleep: MagicMock,
+    ) -> None:
+        """Verify fetch_html retries transient network errors and succeeds."""
+        mock_resp = MagicMock()
+        mock_resp.read.return_value = b"<html>ok</html>"
+        mock_resp.__enter__.return_value = mock_resp
+        mock_urlopen.side_effect = [
+            urllib.error.URLError("The read operation timed out"),
+            mock_resp,
+        ]
+
+        result = fetch_html("https://example.com/test", retries=3)
+        self.assertEqual(result, "<html>ok</html>")
+        self.assertEqual(mock_urlopen.call_count, 2)
+        mock_sleep.assert_called_once()
+
+    @patch("time.sleep", return_value=None)
+    @patch("urllib.request.urlopen")
+    def test_fetch_html_no_retry_on_404(
+        self,
+        mock_urlopen: MagicMock,
+        mock_sleep: MagicMock,
+    ) -> None:
+        """Verify fetch_html does not retry permanent HTTP 404 client errors."""
+        mock_urlopen.side_effect = urllib.error.HTTPError(
+            url="https://example.com/test",
+            code=404,
+            msg="Not Found",
+            hdrs=MagicMock(),
+            fp=None,
+        )
+
+        result = fetch_html("https://example.com/test", retries=3)
+        self.assertIsNone(result)
+        self.assertEqual(mock_urlopen.call_count, 1)
+        mock_sleep.assert_not_called()
 
 
 
