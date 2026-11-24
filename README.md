@@ -350,8 +350,7 @@ Before proposing new features, review the [Project Scope](docs/out-of-scope.md).
 ./gradlew check
 ```
 
-For bug reports, patch inquiries, or feature proposals, open an issue using the templates:
-- [the issue tracker](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/issues/new/choose)
+For bug reports, patch inquiries, or feature proposals, use the [Telegram support group](https://t.me/kveldmorphe): the public issue tracker is read-only for visitors (see [Community & Support](#community--support)).
 
 <p align="center"><a href="#top"><b>&uarr; Back to top</b></a></p>
 
@@ -363,9 +362,12 @@ For bug reports, patch inquiries, or feature proposals, open an issue using the 
 | Channel / Resource | Link | Description |
 | :--- | :--- | :--- |
 | **Telegram Support** | [t.me/kveldmorphe](https://t.me/kveldmorphe) | Official community discussion, updates, and support group. |
-| **Issue Tracker** | [the issue tracker](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/issues/new/choose) | Bug reports and feature proposals using structured templates. |
+| **Issue Tracker** | [the issue tracker](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/issues) | Read-only for visitors. Bug reports and feature requests go to the Telegram group. |
 | **Security Policy** | [SECURITY.md](SECURITY.md) | Reporting security vulnerabilities and disclosure guidelines. |
 | **Release Notes** | [Changelog](CHANGELOG.md) / [Releases](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/releases) | Detailed history of releases and patch changes. |
+
+> [!IMPORTANT]
+> **The public issue tracker is read-only for visitors.** Account registration is disabled on this server, so nobody outside can create an issue. Send bug reports and feature requests to the Telegram group instead, including the exact app version, the APK variant, the patch options you enabled and the full patching log.
 
 > [!NOTE]
 > This repository is a companion collection for standalone applications. For Brave, Gboard Lite, TikTok, and other primary targets, visit the main patch repository: **[kveld-morphe-patches](https://git.kvkdns.org/kveld9/kveld-morphe-patches)**.
