@@ -25,7 +25,6 @@
 ![](images/divider-purple.svg)
 
 - [Quick Start](#quick-start)
-- [Key Advantages](#key-advantages)
 - [Supported Targets & Downloads](#supported-targets--downloads)
 - [Universal Patches (Companion Source)](#universal-patches-companion-source)
 - [Patch Catalog](#patch-catalog)
@@ -57,18 +56,6 @@
 
 > [!NOTE]
 > Root access is not required. Morphe modifies application packages directly in userland. Always use the exact target version specified in the app's guide to satisfy compile-time fingerprint assertions.
-
-<p align="center"><a href="#top"><b>&uarr; Back to top</b></a></p>
-
-<a name="key-advantages"></a>
-## Key Advantages
-
-![](images/divider-purple.svg)
-
-- **Zero Runtime Overhead**: compile-time Dalvik bytecode manipulation and XML transformation without background daemons, proxy servers, or Xposed frameworks.
-- **Client-Side Telemetry Neutralization**: disables tracking, analytics, and crash reporting at method call sites and manifest components instead of fragile network-level blackholing.
-- **Rootless & Standalone**: operates directly on userland APKs and APKM split bundles; no Magisk, KernelSU, or root privileges required.
-- **Strict Upstream Parity**: each app targets exactly one version, the latest supported release, with exact fingerprint assertions.
 
 <p align="center"><a href="#top"><b>&uarr; Back to top</b></a></p>
 
