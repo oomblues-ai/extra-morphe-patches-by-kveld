@@ -66,8 +66,8 @@ object Constants {
     )
 
     const val MOOVIT_PACKAGE_NAME = "com.tranzmate"
-    const val MOOVIT_TARGET_VERSION = "5.204.1.1814"
-    const val MOOVIT_INPUT_SHA256 = "a8e7151e457730f58f193f6a277801642a66b25c46b3626873a3fb099e295509"
+    const val MOOVIT_TARGET_VERSION = "5.205.0.1815"
+    const val MOOVIT_INPUT_SHA256 = "5e02792547e77b5bf9d9dbe0c4f5540177d540a539e9124991a8603dfe12fc27"
 
     val COMPATIBILITY_MOOVIT = Compatibility(
         name = "Moovit",
@@ -77,7 +77,7 @@ object Constants {
         targets = listOf(
             AppTarget(
                 version = MOOVIT_TARGET_VERSION,
-                description = "Download com.tranzmate v$MOOVIT_TARGET_VERSION (APKM) arm64-v8a 160-640dpi versionCode 1814 (BUNDLE) from APKMirror",
+                description = "Download com.tranzmate v$MOOVIT_TARGET_VERSION (APKM) arm64-v8a 160-640dpi versionCode 1815 (BUNDLE) from APKMirror",
             )
         )
     )
