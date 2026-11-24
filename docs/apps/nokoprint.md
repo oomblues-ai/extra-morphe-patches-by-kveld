@@ -37,7 +37,8 @@ The authoritative patch catalog with descriptions and options is generated in RE
 ### B. Telemetry & Background Sync
 - **Block Trackers**:
   - *Objective*: Prevent analytics tracking and advertising identifier data collection.
-  - *How*: Strips advertising identifier permissions and stubs Firebase, Google Analytics, and ad attribution tracking methods.
+  - *How*: Strips advertising identifier permissions, disables the Firebase auto-initialization provider, and stubs Firebase, Google Analytics, and ad attribution tracking methods.
+  - *Scope*: With Firebase auto-initialization and component discovery disabled, Analytics, Crashlytics, Installations and Remote Config never start; the app falls back to its built-in defaults instead of fetching them from Google.
 - **Stop Background Sync**:
   - *Objective*: Stop background tasks and wake locks from consuming system resources and battery.
   - *How*: Disables periodic worker jobs, alarm schedulers, and update check services in the manifest and runtime schedulers.
