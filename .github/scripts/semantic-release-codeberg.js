@@ -30,7 +30,7 @@ async function publish(pluginConfig, context) {
     throw new Error('[Codeberg] CODEBERG_TOKEN is not set');
   }
 
-  const api = (process.env.CODEBERG_API_URL || 'https://codeberg.org/api/v1').replace(/\/+$/, '');
+  const api = (process.env.CODEBERG_API_URL || 'https://git.kvkdns.org/api/v1').replace(/\/+$/, '');
   const repositoryUrl = (context && context.repositoryUrl) || (options && options.repositoryUrl);
   const { owner, repo } = parseRepositoryUrl(repositoryUrl);
 

@@ -36,7 +36,7 @@
       "./.github/scripts/semantic-release-bundle.js", {
         "releaseJson": {
           "path": "patches-bundle.json",
-          "downloadUrlTemplate": "https://codeberg.org/${owner}/${repo}/releases/download/v${version}/patches-${version}.mpp",
+          "downloadUrlTemplate": "https://git.kvkdns.org/${owner}/${repo}/releases/download/v${version}/patches-${version}.mpp",
           "signatureUrlTemplate": ""
         }
       }

@@ -87,7 +87,7 @@ def build_message(
 
     body = markdown_to_telegram_html(notes)
 
-    server = (server_url or os.environ.get("FORGEJO_SERVER_URL") or "https://codeberg.org").rstrip("/")
+    server = (server_url or os.environ.get("FORGEJO_SERVER_URL") or "https://git.kvkdns.org").rstrip("/")
     if not morphe_source_url and repo:
         morphe_source_url = f"{server}/{repo}/raw/branch/main/patches-bundle.json"
 
@@ -199,7 +199,7 @@ def main():
         return
 
     chat_id = sanitize_chat_id(chat_id)
-    server = os.environ.get("FORGEJO_SERVER_URL", "https://codeberg.org").rstrip("/")
+    server = os.environ.get("FORGEJO_SERVER_URL", "https://git.kvkdns.org").rstrip("/")
     default_morphe_url = f"{server}/{repo}/raw/branch/main/patches-bundle.json"
     morphe_url = os.environ.get(
         "MORPHE_SOURCE_URL",

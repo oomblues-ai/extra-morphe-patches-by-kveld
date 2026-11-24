@@ -8,9 +8,9 @@ const path = require('node:path');
 const { parseRepositoryUrl } = require('./repo-url.js');
 
 const DEFAULT_DOWNLOAD_URL_TEMPLATE =
-  'https://codeberg.org/${owner}/${repo}/releases/download/v${version}/app-release-${version}.apk';
+  'https://git.kvkdns.org/${owner}/${repo}/releases/download/v${version}/app-release-${version}.apk';
 const DEFAULT_SIGNATURE_URL_TEMPLATE =
-  'https://codeberg.org/${owner}/${repo}/releases/download/v${version}/app-release-${version}.apk.asc';
+  'https://git.kvkdns.org/${owner}/${repo}/releases/download/v${version}/app-release-${version}.apk.asc';
 
 function isNonEmptyString(value) {
   return typeof value === 'string' && value.trim().length > 0;

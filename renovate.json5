@@ -1,4 +1,4 @@
-// Codeberg has no hosted Renovate; the scheduled Forgejo Action runs it.
+// This Forgejo instance has no hosted Renovate; the scheduled workflow runs the CLI.
 {
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
   extends: ["config:recommended"],

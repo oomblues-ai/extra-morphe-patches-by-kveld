@@ -18,7 +18,7 @@ def server_url_from_env(server_url: Optional[str] = None) -> str:
         val = os.environ.get(key)
         if val:
             return val.rstrip("/")
-    return "https://codeberg.org"
+    return "https://git.kvkdns.org"
 
 
 def api_base(url: Optional[str] = None) -> str:
@@ -32,7 +32,7 @@ def api_base(url: Optional[str] = None) -> str:
     server = os.environ.get("FORGEJO_SERVER_URL")
     if server:
         return f"{server.rstrip('/')}/api/v1"
-    return "https://codeberg.org/api/v1"
+    return "https://git.kvkdns.org/api/v1"
 
 
 def token_from_env(token: Optional[str] = None) -> str:

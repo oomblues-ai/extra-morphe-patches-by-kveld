@@ -4,10 +4,10 @@ patches {
     about {
         name = "kveld9 Extra Patches"
         description = "Standalone, app-specific patches for use with Morphe."
-        source = "https://codeberg.org/kveld9/kveld-extra-morphe-patches"
+        source = "https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches"
         author = "kveld9"
-        contact = "https://codeberg.org/kveld9/kveld-extra-morphe-patches/issues"
-        website = "https://codeberg.org/kveld9/kveld-extra-morphe-patches"
+        contact = "https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/issues"
+        website = "https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches"
         license = "GPLv3"
     }
 }

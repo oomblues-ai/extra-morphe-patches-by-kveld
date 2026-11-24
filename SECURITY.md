@@ -12,7 +12,7 @@ Only the latest stable release (on the `main` branch) receives security fixes. T
 
 ## Reporting a Vulnerability
 
-Do not open public issues, discussions, or pull requests for suspected vulnerabilities. Contact the maintainer privately through the Telegram support group (https://t.me/kveldmorphe) and ask for a private channel, or use the Codeberg profile contact.
+Do not open public issues, discussions, or pull requests for suspected vulnerabilities. Contact the maintainer privately through the Telegram support group (https://t.me/kveldmorphe) and ask for a private channel, or use the maintainer's profile on the instance (https://git.kvkdns.org/kveld9).
 
 ### What to Include in Your Report
 
