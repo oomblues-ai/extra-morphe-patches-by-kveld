@@ -1,0 +1,30 @@
+// Codeberg has no hosted Renovate; the scheduled Forgejo Action runs it.
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  extends: ["config:recommended"],
+  schedule: ["before 6am on the first day of the month"],
+  dependencyDashboard: true,
+  prConcurrentLimit: 3,
+  separateMajorMinor: true,
+  packageRules: [
+    {
+      matchManagers: ["github-actions"],
+      groupName: "github-actions",
+      matchUpdateTypes: ["minor", "patch"],
+    },
+    {
+      matchManagers: ["npm"],
+      groupName: "npm",
+      matchUpdateTypes: ["minor", "patch"],
+    },
+    {
+      matchManagers: ["gradle"],
+      groupName: "gradle",
+      matchUpdateTypes: ["minor", "patch"],
+    },
+    {
+      matchPackageNames: ["conventional-changelog-conventionalcommits"],
+      enabled: false,
+    },
+  ],
+}
