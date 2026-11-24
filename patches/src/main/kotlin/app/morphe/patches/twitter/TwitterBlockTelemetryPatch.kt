@@ -5,7 +5,9 @@ import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.booleanOption
 import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.replaceStrings
 import app.morphe.patcher.patch.resourcePatch
+import app.morphe.patcher.string
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.shared.ANDROID_XML_NAMESPACE
 import app.morphe.patches.shared.Constants
@@ -26,7 +28,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
-import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
 private val twitterTelemetryResourcePatch = resourcePatch(
     name = "Block Telemetry & Trackers (Setup)",
@@ -327,41 +328,15 @@ private val traceIncrementMetricFingerprint = Fingerprint(
     returnType = "V",
 )
 
-private fun replaceStringLiteralsInMethod(
-    method: MutableMethod,
-    targetStrings: Set<String>,
-    replacementString: String = "http://0.0.0.0",
-): Int {
-    val instructions = method.implementation?.instructions?.toList() ?: return 0
-    var count = 0
-    for ((index, instruction) in instructions.withIndex().reversed()) {
-        val opcode = instruction.opcode
-        if (opcode != Opcode.CONST_STRING && opcode != Opcode.CONST_STRING_JUMBO) continue
-        val ref = (instruction as? ReferenceInstruction)?.reference as? StringReference ?: continue
-        if (ref.string in targetStrings) {
-            val register = (instruction as? OneRegisterInstruction)?.registerA ?: continue
-            method.replaceInstruction(index, "const-string v$register, \"${replacementString.replace("\"", "\\\"")}\"")
-            count++
-        }
-    }
-    return count
-}
+private const val SINK_URL = "http://0.0.0.0"
 
 private val brazeTargetUrls = setOf(
     "https://sdk.iad-01.braze.com/api/v3/",
     "https://sondheim.braze.com/api/v3/",
 )
 
-private val brazeBaseUrlFingerprint = Fingerprint(
-    strings = brazeTargetUrls.toList(),
-)
-
 private val sentryTargetUrls = setOf(
     "https://o438986.ingest.sentry.io/api/5405103/store/?sentry_key=524610463d1141a58e7f57053dc7ef87",
-)
-
-private val sentryEndpointFingerprint = Fingerprint(
-    strings = sentryTargetUrls.toList(),
 )
 
 private const val GOOGLE_ADS_URL = "https://googleads.g.doubleclick.net"
@@ -380,11 +355,6 @@ private val googleAdsTargetUrls = setOf(
     APP_MEASUREMENT_SD_URL,
 )
 
-private val googleAdsEndpointFingerprint = Fingerprint(strings = listOf(GOOGLE_ADS_URL))
-private val pubAdsEndpointFingerprint = Fingerprint(strings = listOf(PUB_ADS_URL))
-private val crashlyticsSettingsFingerprint = Fingerprint(strings = listOf(CRASHLYTICS_SETTINGS_URL))
-private val appMeasurementEndpointFingerprint = Fingerprint(strings = listOf(APP_MEASUREMENT_A_URL))
-
 private const val PLAID_ANALYTICS_URL = "https://analytics.plaid.com/sentry/api/"
 private const val SCRIBEUP_URL = "https://api.scribeup.io"
 
@@ -392,9 +362,6 @@ private val paymentsTargetUrls = setOf(
     PLAID_ANALYTICS_URL,
     SCRIBEUP_URL,
 )
-
-private val plaidAnalyticsFingerprint = Fingerprint(strings = listOf(PLAID_ANALYTICS_URL))
-private val scribeupEndpointFingerprint = Fingerprint(strings = listOf(SCRIBEUP_URL))
 
 @Suppress("unused")
 val twitterBlockTelemetryPatch = bytecodePatch(
@@ -455,64 +422,26 @@ val twitterBlockTelemetryPatch = bytecodePatch(
         )
 
         // Braze base URL redirection
-        val brazeMethods = (brazeBaseUrlFingerprint.matchAllOrNull() ?: emptyList()).map { it.method }.ifEmpty {
-            listOf(brazeBaseUrlFingerprint.method)
-        }
-        var brazeRewrites = 0
-        for (method in brazeMethods) {
-            brazeRewrites += replaceStringLiteralsInMethod(method, brazeTargetUrls, "http://0.0.0.0")
-        }
+        val brazeRewrites = replaceStrings(brazeTargetUrls.map { string(it) to SINK_URL })
         if (brazeRewrites == 0) {
             error("[Block Telemetry & Trackers] Failed to redirect Braze base URLs: no target const-string instructions found.")
         }
 
         // Sentry ingest endpoint redirection
-        val sentryMethods = (sentryEndpointFingerprint.matchAllOrNull() ?: emptyList()).map { it.method }.ifEmpty {
-            listOf(sentryEndpointFingerprint.method)
-        }
-        var sentryRewrites = 0
-        for (method in sentryMethods) {
-            sentryRewrites += replaceStringLiteralsInMethod(method, sentryTargetUrls, "http://0.0.0.0")
-        }
+        val sentryRewrites = replaceStrings(sentryTargetUrls.map { string(it) to SINK_URL })
         if (sentryRewrites == 0) {
             error("[Block Telemetry & Trackers] Failed to redirect Sentry ingest endpoints: no target const-string instructions found.")
         }
 
         // Google Ads, DoubleClick, Crashlytics settings, and AppMeasurement redirection
-        val googleAdsFingerprints = listOf(
-            googleAdsEndpointFingerprint,
-            pubAdsEndpointFingerprint,
-            crashlyticsSettingsFingerprint,
-            appMeasurementEndpointFingerprint,
-        )
-        val googleAdsMethods = googleAdsFingerprints.flatMap { fp ->
-            (fp.matchAllOrNull() ?: emptyList()).map { it.method }.ifEmpty {
-                listOf(fp.method)
-            }
-        }.distinct()
-        var googleAdsRewrites = 0
-        for (method in googleAdsMethods) {
-            googleAdsRewrites += replaceStringLiteralsInMethod(method, googleAdsTargetUrls, "http://0.0.0.0")
-        }
+        val googleAdsRewrites = replaceStrings(googleAdsTargetUrls.map { string(it) to SINK_URL })
         if (googleAdsRewrites == 0) {
             error("[Block Telemetry & Trackers] Failed to redirect Google Ads and Crashlytics endpoints: no target const-string instructions found.")
         }
 
         // Payments & Anti-Fraud Telemetry redirection
         if (blockPaymentsTelemetry == true) {
-            val paymentsFingerprints = listOf(
-                plaidAnalyticsFingerprint,
-                scribeupEndpointFingerprint,
-            )
-            val paymentsMethods = paymentsFingerprints.flatMap { fp ->
-                (fp.matchAllOrNull() ?: emptyList()).map { it.method }.ifEmpty {
-                    listOf(fp.method)
-                }
-            }.distinct()
-            var paymentsRewrites = 0
-            for (method in paymentsMethods) {
-                paymentsRewrites += replaceStringLiteralsInMethod(method, paymentsTargetUrls, "http://0.0.0.0")
-            }
+            val paymentsRewrites = replaceStrings(paymentsTargetUrls.map { string(it) to SINK_URL })
             if (paymentsRewrites == 0) {
                 error("[Block Telemetry & Trackers] Failed to redirect X Payments endpoints: no target const-string instructions found.")
             }
