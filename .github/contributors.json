@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "_comment": "Manual, historical credit record rendered by sync_contributors.py into the README table. Entries use customText and carry no links to the issue tracker.",
+  "_comment": "Manual, historical credit record rendered by sync_contributors.py as an avatar grid in the README. Entries keep the original contribution text and carry no links to the issue tracker.",
   "contributors": [
     {
       "username": "aeries0x",

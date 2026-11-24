@@ -2,9 +2,9 @@
 """Regenerate the Credits & Contributors table in README.md.
 
 The credits are a manual, historical record kept in .github/contributors.json.
-Each entry renders its avatar and an optional ``customText`` description; the
-table is never derived from the issue tracker. New contributors are credited by
-name in the release notes for the version that ships their request.
+This script only renders that file into README.md and never talks to the issue
+tracker: new contributors are credited by name in the release notes for the
+version that ships their request.
 
 Usage:
   python3 .github/scripts/sync_contributors.py          # rewrite the README table
@@ -20,6 +20,7 @@ from pathlib import Path
 
 START_MARKER = "<!-- CONTRIBUTORS_START -->"
 END_MARKER = "<!-- CONTRIBUTORS_END -->"
+COLUMNS_PER_ROW = 7
 
 
 def load_contributors_data(path: Path) -> dict:
@@ -32,24 +33,30 @@ def load_contributors_data(path: Path) -> dict:
 def format_avatar(username: str) -> str:
     return (
         f'<a href="https://github.com/{username}">'
-        f'<img src="https://github.com/{username}.png" alt="@{username}" width="48" height="48" style="border-radius: 50%;" />'
-        f"<br><b>@{username}</b></a>"
+        f'<img src="https://github.com/{username}.png" alt="" width="64" height="64" style="border-radius: 50%;" />'
+        f"<br /><sub><b>@{username}</b></sub></a>"
     )
 
 
-def format_contributor_row(entry: dict) -> str:
-    avatar = format_avatar(entry["username"])
-    return f"| {avatar} | {entry.get('customText', '')} |"
+def format_contributor_cell(username: str, col_width: str = "14.28%") -> str:
+    avatar = format_avatar(username)
+    return f'<td align="center" valign="top" width="{col_width}">{avatar}</td>'
 
 
-def generate_markdown_table(data: dict) -> str:
-    rows = [
-        "| Contributor | Role & Contributions |",
-        "| :--- | :--- |",
-    ]
-    for c in data.get("contributors", []):
-        rows.append(format_contributor_row(c))
-    return "\n".join(rows)
+def generate_markdown_table(data: dict, cols: int = COLUMNS_PER_ROW) -> str:
+    contributors = data.get("contributors", [])
+    if not contributors:
+        return ""
+
+    width_pct = f"{100 / cols:.2f}%" if cols and (100 % cols != 0) else f"{100 // cols}%"
+    cells = [format_contributor_cell(c["username"], width_pct) for c in contributors]
+
+    rows = []
+    for i in range(0, len(cells), cols):
+        row_cells = cells[i : i + cols]
+        rows.append("    <tr>\n      " + "\n      ".join(row_cells) + "\n    </tr>")
+
+    return '<table width="100%">\n  <tbody>\n' + "\n".join(rows) + "\n  </tbody>\n</table>"
 
 
 def inject_table_into_readme(readme_path: Path, table_content: str) -> bool:
@@ -69,16 +76,22 @@ def inject_table_into_readme(readme_path: Path, table_content: str) -> bool:
         replacement = f"{START_MARKER}\n{table_content}\n{END_MARKER}"
         new_content = pattern.sub(lambda _match: replacement, content)
     else:
-        # Fallback: locate ## Credits & Contributors and wrap existing table
+        # Bootstrap fallback: the markers are absent, so wrap the table that
+        # follows the Credits & Contributors heading instead of appending a
+        # second copy below it.
         credits_pattern = re.compile(
-            r"(##\s*[^\n]*Credits & Contributors[^\n]*\n\n)(\| Contributor \| Role & Contributions \|.*?\n\n)",
+            r"(##\s*[^\n]*Credits & Contributors[^\n]*\n)(.*?)"
+            r"(\| Contributor \| Role & Contributions \|.*?\n\n|<table.*?</table>\n)",
             re.DOTALL,
         )
-        if not credits_pattern.search(content):
-            print("[FAIL] Could not find Credits & Contributors section in README.md")
+        match = credits_pattern.search(content)
+        if not match:
+            print(f"[FAIL] Could not find a Credits & Contributors table in {readme_path.name}")
             return False
-        block = f"{START_MARKER}\n{table_content}\n{END_MARKER}\n\n"
-        new_content = credits_pattern.sub(lambda m: m.group(1) + block, content)
+        block = f"{START_MARKER}\n{table_content}\n{END_MARKER}\n"
+        new_content = (
+            content[: match.start()] + match.group(1) + match.group(2) + block + content[match.end() :]
+        )
 
     if content != new_content:
         readme_path.write_text(new_content, encoding="utf-8")
@@ -146,7 +159,8 @@ def main() -> None:
         print("[OK] Contributors table is in sync.")
         return
 
-    inject_table_into_readme(args.readme, expected_table)
+    if not inject_table_into_readme(args.readme, expected_table):
+        sys.exit(1)
 
 
 if __name__ == "__main__":

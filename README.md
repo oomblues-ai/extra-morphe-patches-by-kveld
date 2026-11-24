@@ -370,11 +370,15 @@ For bug reports, patch inquiries, or feature proposals, use the [Telegram suppor
 > This table is a manual record of past contributions. New contributors are credited by name in the release notes for the version that ships their request; the table is not generated from the issue tracker.
 
 <!-- CONTRIBUTORS_START -->
-| Contributor | Role & Contributions |
-| :--- | :--- |
-| <a href="https://github.com/aeries0x"><img src="https://github.com/aeries0x.png" alt="@aeries0x" width="48" height="48" style="border-radius: 50%;" /><br><b>@aeries0x</b></a> | Feature request: X - Default reply sorting (open replies sorted by Likes). |
-| <a href="https://github.com/TheJNXx"><img src="https://github.com/TheJNXx.png" alt="@TheJNXx" width="48" height="48" style="border-radius: 50%;" /><br><b>@TheJNXx</b></a> | Feature request: Microsoft Word patches (telemetry removal, premium unlock, login requirement removal). |
-| <a href="https://github.com/springfurst"><img src="https://github.com/springfurst.png" alt="@springfurst" width="48" height="48" style="border-radius: 50%;" /><br><b>@springfurst</b></a> | Contributed the Use Places API (New) Moovit search patch. |
+<table width="100%">
+  <tbody>
+    <tr>
+      <td align="center" valign="top" width="14.29%"><a href="https://github.com/aeries0x"><img src="https://github.com/aeries0x.png" alt="" width="64" height="64" style="border-radius: 50%;" /><br /><sub><b>@aeries0x</b></sub></a></td>
+      <td align="center" valign="top" width="14.29%"><a href="https://github.com/TheJNXx"><img src="https://github.com/TheJNXx.png" alt="" width="64" height="64" style="border-radius: 50%;" /><br /><sub><b>@TheJNXx</b></sub></a></td>
+      <td align="center" valign="top" width="14.29%"><a href="https://github.com/springfurst"><img src="https://github.com/springfurst.png" alt="" width="64" height="64" style="border-radius: 50%;" /><br /><sub><b>@springfurst</b></sub></a></td>
+    </tr>
+  </tbody>
+</table>
 <!-- CONTRIBUTORS_END -->
 
 <p align="center"><a href="#top"><b>&uarr; Back to top</b></a></p>
