@@ -40,7 +40,7 @@ The authoritative patch catalog with descriptions and options is generated in RE
 During target reconnaissance, other common patch families were systematically evaluated and classified as `NOT_APPLICABLE`:
 
 1. **Telemetry & Analytics Neutralization (`NOT_APPLICABLE`)**:
-   - Recon evidence: Static analysis of DEX classes (11,068 classes) and `AndroidManifest.xml` confirmed zero third-party telemetry, analytics, or attribution SDKs (no Firebase Analytics, Google AppMeasurement, Crashlytics, AppsFlyer, Adjust, Singular, Facebook SDK, or Mixpanel). Network string literals are limited to first-party documentation (`sdmse.darken.eu`), the GitHub API update checker (`api.github.com`), Crowdin, Discord, and a Play Store link.
+   - Recon evidence: Static analysis of DEX classes (11,085 classes) and `AndroidManifest.xml` confirmed zero third-party telemetry, analytics, or attribution SDKs (no Firebase Analytics, Google AppMeasurement, Crashlytics, AppsFlyer, Adjust, Singular, Facebook SDK, or Mixpanel). Network string literals are limited to first-party documentation (`sdmse.darken.eu`), the GitHub API update checker (`api.github.com`), Crowdin, Discord, and a Play Store link.
 2. **Compatibility & Device Bypasses (`NOT_APPLICABLE`)**:
    - Recon evidence: The application declares standard Android storage, accessibility, and Shizuku APIs without proprietary OEM hardware checks (no Knox, no Mifare antenna gates, no vendor lockouts).
 3. **Anti-Tamper & Sideload Integrity (`NOT_APPLICABLE`)**:

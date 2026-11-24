@@ -39,7 +39,7 @@ private const val PATCH_LOG_PREFIX = "[Unlock Pro]"
 
 // UpgradeRepoFoss$Info.<init>(Z, Instant, FossUpgrade$Type, Throwable)V [0x10001, classes.dex]
 //
-// Smali verified on 2.2.2-rc0 (versionCode 20202000, 5 registers total):
+// Smali verified on 2.2.3-rc0 (versionCode 20203000, 5 registers total):
 //   [0] invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 //   [1] iput-boolean v1, v0, Leu/darken/sdmse/common/upgrade/core/UpgradeRepoFoss$Info;->isPro:Z
 //   [2] iput-object v2, v0, Leu/darken/sdmse/common/upgrade/core/UpgradeRepoFoss$Info;->upgradedAt:Ljava/time/Instant;
@@ -49,7 +49,7 @@ private const val PATCH_LOG_PREFIX = "[Unlock Pro]"
 //   [6] iput-boolean v1, v0, Leu/darken/sdmse/common/upgrade/core/UpgradeRepoFoss$Info;->isSettled:Z
 //   [7] return-void
 //
-// In 2.2.2-rc0, .registers 5 maps p0..p4:
+// In 2.2.3-rc0, .registers 5 maps p0..p4:
 //   p0 = this
 //   v1 = scratch register / isPro:Z parameter
 // Injecting `const/4 v1, 0x1` and `iput-boolean v1, p0, ...->isPro:Z` immediately before
@@ -69,7 +69,7 @@ private val UpgradeInfoConstructorFingerprint = Fingerprint(
 
 // UpgradeRepoExtensionsKt.isPro(UpgradeRepoFoss, ContinuationImpl)Object [0x19, classes.dex]
 //
-// In 2.2.2-rc0, UpgradeRepoExtensionsKt.isPro() has .registers 6:
+// In 2.2.3-rc0, UpgradeRepoExtensionsKt.isPro() has .registers 6:
 // Static method with 2 parameters -> p0 is v4 (repo), p1 is v5 (continuation).
 // Registers v0..v3 are locals.
 // Injecting `sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean; return-object v0`

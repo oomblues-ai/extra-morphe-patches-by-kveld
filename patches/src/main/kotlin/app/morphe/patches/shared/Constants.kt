@@ -168,8 +168,8 @@ object Constants {
     )
 
     const val SDMSE_PACKAGE_NAME = "eu.darken.sdmse"
-    const val SDMSE_TARGET_VERSION = "2.2.2-rc0"
-    const val SDMSE_INPUT_SHA256 = "11b5b9084c27ab3b30db47c92f403129244c178e81e07c0bb0ffbb64a9bb1bb6"
+    const val SDMSE_TARGET_VERSION = "2.2.3-rc0"
+    const val SDMSE_INPUT_SHA256 = "29a98e6160cab1e0fe137e7b19210651122c6ea43791cddc66924ca12e103ac2"
 
     val COMPATIBILITY_SDMSE = Compatibility(
         name = "SD Maid SE",
@@ -179,7 +179,7 @@ object Constants {
         targets = listOf(
             AppTarget(
                 version = SDMSE_TARGET_VERSION,
-                description = "Download eu.darken.sdmse v$SDMSE_TARGET_VERSION (APK) FOSS-RELEASE versionCode 20202000",
+                description = "Download eu.darken.sdmse v$SDMSE_TARGET_VERSION (APK) FOSS-RELEASE versionCode 20203000",
             )
         )
     )
