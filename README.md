@@ -43,8 +43,16 @@
 
 1. **Install Morphe Manager**: Download and install the latest release of [Morphe Manager](https://github.com/morphe-app/morphe-manager) on your Android device.
 2. **Download Target APK**: Download the supported APK or APKM bundle for your target application, matching the exact version listed in its [Application Guide](#application-guides) (section 1, Target & Compatibility).
-3. **Add Patch Source**: Add this repository as a custom patch source in Morphe Manager:
-   - Paste the source URL `https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/raw/branch/main/patches-bundle.json` in Morphe Manager under **Settings > Sources**, or download the `.mpp` from the releases page and import it.
+3. **Add Patch Source**: In Morphe Manager, open **Settings > Sources** and paste this URL exactly:
+   ```text
+   https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/raw/branch/main/patches-bundle.json
+   ```
+   This URL is the update source for the extra patches: when a new release is published, Morphe Manager detects the new version automatically. You can also download the `.mpp` from the releases page and import it.
+
+   For the universal patches that apply to these apps, add the main collection as a second source:
+   ```text
+   https://git.kvkdns.org/kveld9/kveld-morphe-patches/raw/branch/main/patches-bundle.json
+   ```
 4. **Patch & Install**: Open Morphe Manager, select the downloaded target APK/APKM, select your desired patches, tap **Patch**, and install the resulting build.
 
 > [!NOTE]
