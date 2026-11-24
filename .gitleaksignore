@@ -1,0 +1,4 @@
+# Public client-side Sentry DSN used by the Twitter telemetry patch.
+# Sentry DSN keys ship inside client apps and are not credentials.
+bbfc560d3ed0e19724448d6fedd27f8e3eb61c6b:patches/src/main/kotlin/app/morphe/patches/twitter/TwitterBlockTelemetryPatch.kt:generic-api-key:363
+bbfc560d3ed0e19724448d6fedd27f8e3eb61c6b:patches/src/main/kotlin/app/morphe/patches/twitter/TwitterBlockTelemetryPatch.kt:generic-api-key:368

@@ -8,9 +8,12 @@ on:
 jobs:
   renovate:
     name: Renovate
+    # Skipped until maintainer sets RENOVATE_ENABLED=true repository variable and configures RENOVATE_TOKEN secret
+    if: ${{ vars.RENOVATE_ENABLED == 'true' }}
     runs-on: codeberg-medium-lazy
-    # Codeberg hosted runners enforce a maximum execution cap of 10 minutes.
-    timeout-minutes: 10
+    # This instance has no hosted Renovate service. The workstation runner executes the
+    # weekly pass; 30 minutes covers a single-repository lookup without blocking other jobs.
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: https://data.forgejo.org/actions/checkout@v7
