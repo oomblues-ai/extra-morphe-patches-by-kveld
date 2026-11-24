@@ -101,9 +101,9 @@ To use them, add `kveld9/kveld-morphe-patches` as a second source in Morphe Mana
 
 **Supported versions:**
 
-| 452.1.0.53.64 |
+| 456.0.0.53.78 |
 | :---: |
-| Download com.instagram.android v452.1.0.53.64 (APKM) arm64-v8a 480-640dpi versionCode 385811006 from APKMirror |
+| Download com.instagram.android v456.0.0.53.78 (APKM) arm64-v8a 480-640dpi versionCode 386214574 from APKMirror |
 
 | Patch | Description | Options |
 |----------|----------------|-----------|
@@ -119,9 +119,9 @@ To use them, add `kveld9/kveld-morphe-patches` as a second source in Morphe Mana
 
 **Supported versions:**
 
-| 12.41.0-prod.01 |
+| 12.44.0-prod.01 |
 | :---: |
-| Download com.twitter.android v12.41.0-prod.01 (APKM) arm64-v8a 120-640dpi versionCode 312410001 (BUNDLE 35 S) from APKMirror |
+| Download com.twitter.android v12.44.0-prod.01 (APKM) arm64-v8a 480-640dpi versionCode 312440001 (BUNDLE 28 S) from APKMirror |
 
 | Patch | Description | Options |
 |----------|----------------|-----------|
@@ -136,9 +136,9 @@ To use them, add `kveld9/kveld-morphe-patches` as a second source in Morphe Mana
 
 **Supported versions:**
 
-| 5.28.8 |
+| 5.30.0 |
 | :---: |
-| Download com.nokoprint v5.28.8 (XAPK bundle) from APKPure |
+| Download com.nokoprint v5.30.0 (APKS bundle) from APKCube |
 
 | Patch | Description | Options |
 |----------|----------------|-----------|
@@ -153,14 +153,14 @@ To use them, add `kveld9/kveld-morphe-patches` as a second source in Morphe Mana
 </details>
 
 <details>
-<summary>CapCut&nbsp;&nbsp;•&nbsp;&nbsp;<b>13 patches</b></summary>
+<summary>CapCut&nbsp;&nbsp;•&nbsp;&nbsp;<b>14 patches</b></summary>
 <br>
 
 **Supported versions:**
 
-| 20.1.0 |
+| 20.3.0 |
 | :---: |
-| Download com.lemon.lvoverseas v20.1.0 (APK) arm64-v8a nodpi versionCode 20101600 from APKMirror |
+| Download com.lemon.lvoverseas v20.3.0 (APK) arm64-v8a nodpi versionCode 20300002 from APKMirror |
 
 | Patch | Description | Options |
 |----------|----------------|-----------|
@@ -168,7 +168,7 @@ To use them, add `kveld9/kveld-morphe-patches` as a second source in Morphe Mana
 | **Bypass Effects Region Restriction** | Fixes effects, transitions, and templates failing to load (ByteDance Shark WAF block) by spoofing device_platform to 'windows' and resetting deviceId in effect requests. |  |
 | **Bypass GeoBlock Region Restriction** | Forces CapCut GeoBlock config lists (cert, dock, entrance, page, scheme) to empty so region-blocked surfaces stay enabled. Server-refused content may still fail to load. |  |
 | **Bypass Signature Check** | Spoofs the official APK signature (SHA-256) for tamper telemetry, drops the server-driven signature blacklist, silences the abnormal-source toast, and disables the Godzilla inject-detect gate so re-signed builds are not blocked. |  |
-| **Bypass Unsafe Package Modal** | Replaces the unsafe-package modal fallback URL in the Lynx schema defaults with the real template portal URL so region-blocked or untrusted-client fallbacks open templates instead of the blocking security notice. |  |
+| **Bypass Unsafe Package Modal** | Stops the blocking security notice: the unsafe-package fallback opens the template portal instead, and any page that would render that notice is redirected to templates. |  |
 | **Locale Assets Slimmer** | Strips unselected CapCut asset locale bundles (assets/locales/*.json) from the APK. English is always preserved. For res/values-* string tables use the canonical universal Remove Extra Languages patch. | • Locales to keep |
 | **Native Bloat Slimmer** | Strips non-essential companion native libraries by zeroing bytes in-situ. Always zeroes AppLovin ad crash reporter. WARNING: Stripping speech recognition and synthesis engines (libspeech*.so) disables voice recognition, voiceover captions, and speech-to-text features. | • Trim Speech Engines (Breaks Voice Features) |
 | **Neutralize Play Billing** | Stubs Google Play Billing client calls and disables billing manifest components for graceful degradation on devices without GMS. |  |
@@ -177,6 +177,7 @@ To use them, add `kveld9/kveld-morphe-patches` as a second source in Morphe Mana
 | **Unlock Premium** | Forces CapCut VIP gates to return true (SubscribeImpl, PayVipImpl, UserVipInfo, UserDetailInfo, VipUserServiceImpl, SubscribeCloudImpl) plus central account status flags (BusinessManager). Cloud-gated assets may still fail. |  |
 | **Unlock Premium Templates** | Marks premium template styles as available so locked template features stay usable. |  |
 | **Unlock Ultra HD Export** | Forces CapCut Ultra HD / high-resolution export gates to unlocked so 4K export options stay available. |  |
+| **VPN & Proxy Compatibility** | Keeps region-restricted effects and tools working when the device connects through a VPN or an HTTP proxy. |  |
 
 </details>
 
@@ -186,9 +187,9 @@ To use them, add `kveld9/kveld-morphe-patches` as a second source in Morphe Mana
 
 **Supported versions:**
 
-| 5.204.0.1813 |
+| 5.204.1.1814 |
 | :---: |
-| Download com.tranzmate v5.204.0.1813 (APKM) arm64-v8a 160-640dpi versionCode 1813 (BUNDLE 31 S) from APKMirror |
+| Download com.tranzmate v5.204.1.1814 (APKM) arm64-v8a 160-640dpi versionCode 1814 (BUNDLE) from APKMirror |
 
 | Patch | Description | Options |
 |----------|----------------|-----------|
@@ -209,7 +210,7 @@ To use them, add `kveld9/kveld-morphe-patches` as a second source in Morphe Mana
 
 | 2.7.25 |
 | :---: |
-| Download com.sube.app v2.7.25 (XAPK bundle) from APKPure |
+| Download com.sube.app v2.7.25 (APKM) universal 120-640dpi versionCode 212 from APKMirror |
 
 | Patch | Description | Options |
 |----------|----------------|-----------|
@@ -227,9 +228,9 @@ To use them, add `kveld9/kveld-morphe-patches` as a second source in Morphe Mana
 
 **Supported versions:**
 
-| 3.2.5 |
+| 3.2.7.1 |
 | :---: |
-| Download com.hevy v3.2.5 (APKM) arm64-v8a 120-640dpi versionCode 3431793 (BUNDLE) from APKMirror |
+| Download com.hevy v3.2.7.1 (APKM) arm64-v8a 120-640dpi versionCode 3449157 (BUNDLE) from APKMirror |
 
 | Patch | Description | Options |
 |----------|----------------|-----------|
@@ -246,9 +247,9 @@ To use them, add `kveld9/kveld-morphe-patches` as a second source in Morphe Mana
 
 **Supported versions:**
 
-| 1.38.0i |
+| 1.39.0i |
 | :---: |
-| Download com.mi.earphone v1.38.0i (XAPK bundle) from APKPure |
+| Download com.mi.earphone v1.39.0i (XAPK bundle) from APKPure |
 
 | Patch | Description | Options |
 |----------|----------------|-----------|
@@ -272,9 +273,9 @@ To use them, add `kveld9/kveld-morphe-patches` as a second source in Morphe Mana
 
 **Supported versions:**
 
-| 14.1.2 |
+| 14.1.6 |
 | :---: |
-| Download jp.ne.ibis.ibispaintx.app v14.1.2 (XAPK bundle) from APKPure |
+| Download jp.ne.ibis.ibispaintx.app v14.1.6 (APKS bundle) from APKCube |
 
 | Patch | Description | Options |
 |----------|----------------|-----------|
