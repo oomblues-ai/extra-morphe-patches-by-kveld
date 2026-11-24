@@ -1,0 +1,89 @@
+name: Release
+
+on:
+  push:
+    branches: [main, dev]
+  workflow_dispatch:
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Release
+    runs-on: codeberg-medium
+    timeout-minutes: 10
+    if: ${{ vars.GPR_ENABLED == 'true' }}
+    steps:
+      - name: Checkout
+        uses: https://data.forgejo.org/actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Setup Java
+        uses: https://data.forgejo.org/actions/setup-java@v6.3.0
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'gradle'
+
+      - name: Setup Node.js
+        uses: https://data.forgejo.org/actions/setup-node@v7.1.0
+        with:
+          node-version: 'lts/*'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Release
+        id: release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GPR_KEY }}
+          GITHUB_ACTOR: ${{ secrets.GPR_USER }}
+          CODEBERG_TOKEN: ${{ github.token }}
+          FORGEJO_SERVER_URL: ${{ github.server_url }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GIT_AUTHOR_NAME: ${{ github.actor }}
+          GIT_AUTHOR_EMAIL: ${{ github.actor }}@noreply.codeberg.org
+          GIT_COMMITTER_NAME: ${{ github.actor }}
+          GIT_COMMITTER_EMAIL: ${{ github.actor }}@noreply.codeberg.org
+        run: |
+          OUT="${GITHUB_OUTPUT:-${FORGEJO_OUTPUT:?no output file}}"
+          OLD_HEAD=$(git rev-parse HEAD)
+          npx semantic-release --noCi
+          NEW_HEAD=$(git rev-parse HEAD)
+          if [ "$OLD_HEAD" != "$NEW_HEAD" ]; then
+            echo "released=true" >> "$OUT"
+          else
+            echo "released=false" >> "$OUT"
+          fi
+
+      - name: Notify Telegram
+        if: steps.release.outputs.released == 'true' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FORGEJO_SERVER_URL: ${{ github.server_url }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          TAG=$(git describe --tags --abbrev=0)
+          RELEASE_TAG="$TAG" RELEASE_VERSION="${TAG#v}" RELEASE_NOTES="$(git tag -l --format='%(contents)' "$TAG")" RELEASE_PROJECT_NAME="kveld9 Extra Patches" GITHUB_REPOSITORY="$GITHUB_REPOSITORY" FORGEJO_SERVER_URL="$FORGEJO_SERVER_URL" python3 .github/scripts/notify_telegram.py
+
+      - name: Verify project compiles
+        if: steps.release.outputs.released != 'true'
+        env:
+          GITHUB_ACTOR: ${{ secrets.GPR_USER }}
+          GITHUB_TOKEN: ${{ secrets.GPR_KEY }}
+        run: ./gradlew :patches:buildAndroid --no-daemon
+
+  release-status:
+    name: Release status
+    runs-on: codeberg-tiny
+    if: ${{ vars.GPR_ENABLED != 'true' }}
+    steps:
+      - name: Print skip status
+        run: |
+          echo '[SKIP] Release disabled: set repository variable GPR_ENABLED=true and secrets GPR_USER/GPR_KEY. Publish locally with: CODEBERG_TOKEN="$(cat ~/.config/codeberg/token)" npx semantic-release --noCi'

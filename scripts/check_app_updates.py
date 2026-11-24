@@ -328,6 +328,25 @@ def compare_versions(local_ver: str, remote_ver: str) -> str:
     return "current"
 
 
+def format_issue_title(app_name: str, local_ver: str, remote_ver: str) -> str:
+    """Format standard issue title for app update reports."""
+    return f"Update: {app_name} {local_ver} -> {remote_ver}"
+
+
+def format_issue_body(
+    local_ver: str, remote_ver: str, source_url: str, download_url: str = ""
+) -> str:
+    """Format standard issue body for app update reports."""
+    body_lines = [
+        f"Current supported version: {local_ver}",
+        f"Latest upstream version: {remote_ver}",
+        f"Source link: {source_url}",
+    ]
+    if download_url:
+        body_lines.append(f"Direct download: {download_url}")
+    return "\n".join(body_lines) + "\n"
+
+
 def is_version_ignored(version: str, patterns: Optional[List[str]]) -> bool:
     """Check if version matches any ignore regex pattern."""
     if not version or not patterns:
@@ -1539,17 +1558,7 @@ class TestUpdateChecker(unittest.TestCase):
 
     def test_issue_body_formatting(self) -> None:
         """Verify issue body includes Direct download only when download_url is present and non-empty."""
-        def format_body(local_ver: str, remote_ver: str, source_url: str, download_url: str) -> str:
-            body_lines = [
-                f"Current supported version: {local_ver}",
-                f"Latest upstream version: {remote_ver}",
-                f"Source link: {source_url}",
-            ]
-            if download_url:
-                body_lines.append(f"Direct download: {download_url}")
-            return "\n".join(body_lines) + "\n"
-
-        body_with_dl = format_body(
+        body_with_dl = format_issue_body(
             "12.35.0-prod.01",
             "12.36.1-prod.01",
             "https://www.apkmirror.com/apk/x-corp/twitter/",
@@ -1557,7 +1566,7 @@ class TestUpdateChecker(unittest.TestCase):
         )
         self.assertIn("Direct download: https://www.apkmirror.com/apk/x-corp/twitter/x-12-36-1-prod-01-release/variant-download/", body_with_dl)
 
-        body_without_dl = format_body(
+        body_without_dl = format_issue_body(
             "2.7.25",
             "2.8.0",
             "https://apkpure.com/sube/com.sube.app",

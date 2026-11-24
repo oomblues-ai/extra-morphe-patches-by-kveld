@@ -1,0 +1,43 @@
+name: Update check
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: update-check
+  cancel-in-progress: false
+
+jobs:
+  check-updates:
+    name: Check updates
+    runs-on: codeberg-small
+    steps:
+      - name: Checkout
+        uses: https://data.forgejo.org/actions/checkout@v7
+        with:
+          ref: dev
+
+      - name: Run update check
+        id: update_check
+        continue-on-error: true
+        env:
+          # Optional GitHub token for upstream release lookups and rate limits.
+          GITHUB_TOKEN: ${{ secrets.GH_API_TOKEN }}
+        run: python3 scripts/check_app_updates.py --check --json updates.json
+
+      - name: Sync update issues
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          FORGEJO_SERVER_URL: ${{ github.server_url }}
+          GITEA_API_URL: ${{ github.server_url }}/api/v1
+        run: python3 scripts/sync_update_issues.py
+
+      - name: Fail when an upstream version could not be determined
+        if: steps.update_check.outcome == 'failure'
+        run: |
+          echo "[ERROR] One or more upstream versions could not be determined; see the 'Run update check' step."
+          echo "A silent 'unknown' hides real updates, so this run is reported as failed."
+          exit 1

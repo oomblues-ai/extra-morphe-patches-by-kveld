@@ -45,7 +45,7 @@ def truncate_telegram_html(body: str, max_len: int) -> str:
     if len(body) <= max_len:
         return body
 
-    notice = "\n\n<i>(Changelog truncated, see GitHub release)</i>"
+    notice = "\n\n<i>(Changelog truncated, see the Codeberg release)</i>"
     budget = max_len - len(notice)
     if budget <= 0:
         return notice.strip()
@@ -79,6 +79,7 @@ def build_message(
     repo: str,
     morphe_source_url: Optional[str] = None,
     project_title: Optional[str] = None,
+    server_url: Optional[str] = None,
 ) -> str:
     display_tag = tag if tag else f"v{version}"
     title = project_title or ("kveld9 Extra Patches" if "extra" in repo else "Morphe Patches")
@@ -86,13 +87,14 @@ def build_message(
 
     body = markdown_to_telegram_html(notes)
 
+    server = (server_url or os.environ.get("FORGEJO_SERVER_URL") or "https://codeberg.org").rstrip("/")
     if not morphe_source_url and repo:
-        morphe_source_url = f"https://morphe.software/add-source?github={repo}"
+        morphe_source_url = f"{server}/{repo}/raw/branch/main/patches-bundle.json"
 
     links = []
     if repo:
-        release_url = f"https://github.com/{repo}/releases/tag/{display_tag}"
-        links.append(f'<a href="{release_url}">View on GitHub</a>')
+        release_url = f"{server}/{repo}/releases/tag/{display_tag}"
+        links.append(f'<a href="{release_url}">View on Codeberg</a>')
     if morphe_source_url:
         links.append(f'<a href="{morphe_source_url}">Add to Morphe Manager</a>')
 
@@ -159,7 +161,8 @@ def get_repo_from_git() -> str:
         cmd = ["git", "remote", "get-url", "origin"]
         res = subprocess.run(cmd, capture_output=True, text=True, check=True)
         url = res.stdout.strip()
-        m = re.search(r"github\.com(?::\d+)?[:/]([a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+?)(?:\.git)?$", url)
+        clean = re.sub(r"\.git$", "", url.rstrip("/"))
+        m = re.search(r"[:/]([a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+)$", clean)
         if m:
             return m.group(1)
     except Exception:
@@ -196,12 +199,21 @@ def main():
         return
 
     chat_id = sanitize_chat_id(chat_id)
-    default_morphe_url = f"https://morphe.software/add-source?github={repo}"
+    server = os.environ.get("FORGEJO_SERVER_URL", "https://codeberg.org").rstrip("/")
+    default_morphe_url = f"{server}/{repo}/raw/branch/main/patches-bundle.json"
     morphe_url = os.environ.get(
         "MORPHE_SOURCE_URL",
         default_morphe_url,
     )
-    message = build_message(version, tag, notes, repo, morphe_source_url=morphe_url, project_title=project_title)
+    message = build_message(
+        version,
+        tag,
+        notes,
+        repo,
+        morphe_source_url=morphe_url,
+        project_title=project_title,
+        server_url=server,
+    )
 
     if dry_run:
         print("=== DRY RUN: TELEGRAM MESSAGE ===")

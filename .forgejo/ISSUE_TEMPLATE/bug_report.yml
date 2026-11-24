@@ -11,7 +11,7 @@ body:
         Before creating a new bug report, please keep the following in mind:
 
         - **Title format**: bug(<app>): <short user-visible symptom>, e.g. bug(capcut): canvas export fails on share.
-        - **Do not submit a duplicate bug report**: Search for existing bug reports [here](https://github.com/kveld9/kveld-extra-morphe-patches/issues?q=label%3A%22Bug+report%22).
+        - **Do not submit a duplicate bug report**: Search for existing bug reports [here](https://codeberg.org/kveld9/kveld-extra-morphe-patches/issues?q=label%3A%22Bug+report%22).
         - **Review existing issues**: Make sure your bug report includes all requested information.
   - type: dropdown
     id: app
