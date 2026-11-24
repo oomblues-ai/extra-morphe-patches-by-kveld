@@ -2,6 +2,7 @@ package util
 
 import app.morphe.patcher.Patcher
 import app.morphe.patcher.PatcherConfig
+import app.morphe.patcher.PatcherResult
 import app.morphe.patcher.dex.BytecodeMode
 import app.morphe.patcher.dex.NoOpDexVerifier
 import app.morphe.patcher.patch.Patch
@@ -32,6 +33,8 @@ enum class SplitMergeMode {
     FULL_BUNDLE,
 }
 
+private const val APK_OR_SPLIT_EXT = "(?:apk|apkm|xapk|apks)"
+
 enum class TargetApp(
     val id: String,
     val appName: String,
@@ -48,7 +51,7 @@ enum class TargetApp(
     //     appName = "Example",
     //     packageName = Constants.EXAMPLE_PACKAGE_NAME,
     //     candidateFilenames = listOf("example_${Constants.EXAMPLE_TARGET_VERSION}.apk"),
-    //     filePattern = Regex("(?i).*example.*\\.(?:apk|apkm|xapk)$"),
+    //     filePattern = Regex("(?i).*example.*\\.$APK_OR_SPLIT_EXT$"),
     //     patchDirectoryPart = "example",
     //     referenceSha256 = Constants.EXAMPLE_INPUT_SHA256,
     // ),
@@ -60,7 +63,7 @@ enum class TargetApp(
             "com.instagram.android_${Constants.INSTAGRAM_TARGET_VERSION}.apkm",
             "instagram_${Constants.INSTAGRAM_TARGET_VERSION}.apkm",
         ),
-        filePattern = Regex("(?i).*instagram.*\\.(?:apk|apkm|xapk)$"),
+        filePattern = Regex("(?i).*instagram.*\\.$APK_OR_SPLIT_EXT$"),
         patchDirectoryPart = "instagram",
         referenceSha256 = Constants.INSTAGRAM_INPUT_SHA256,
     ),
@@ -71,7 +74,7 @@ enum class TargetApp(
         candidateFilenames = listOf(
             "twitter_${Constants.TWITTER_TARGET_VERSION}.apkm"
         ),
-        filePattern = Regex("(?i).*twitter.*\\.(?:apk|apkm|xapk)$"),
+        filePattern = Regex("(?i).*twitter.*\\.$APK_OR_SPLIT_EXT$"),
         patchDirectoryPart = "twitter",
         referenceSha256 = Constants.TWITTER_INPUT_SHA256,
     ),
@@ -82,7 +85,7 @@ enum class TargetApp(
         candidateFilenames = listOf(
             "moovit_${Constants.MOOVIT_TARGET_VERSION}.apkm"
         ),
-        filePattern = Regex("(?i).*(?:moovit|tranzmate).*\\.(?:apk|apkm|xapk)$"),
+        filePattern = Regex("(?i).*(?:moovit|tranzmate).*\\.$APK_OR_SPLIT_EXT$"),
         patchDirectoryPart = "moovit",
         referenceSha256 = Constants.MOOVIT_INPUT_SHA256,
     ),
@@ -94,7 +97,7 @@ enum class TargetApp(
             "com.lemon.lvoverseas_${Constants.CAPCUT_TARGET_VERSION}.apk",
             "capcut_${Constants.CAPCUT_TARGET_VERSION}.apk",
         ),
-        filePattern = Regex("(?i).*(?:capcut|lemon\\.lvoverseas).*\\.(?:apk|apkm|xapk)$"),
+        filePattern = Regex("(?i).*(?:capcut|lemon\\.lvoverseas).*\\.$APK_OR_SPLIT_EXT$"),
         patchDirectoryPart = "capcut",
         referenceSha256 = Constants.CAPCUT_INPUT_SHA256,
     ),
@@ -106,7 +109,7 @@ enum class TargetApp(
             "com.hevy_${Constants.HEVY_TARGET_VERSION}.apk",
             "com.hevy_${Constants.HEVY_TARGET_VERSION}.apkm",
         ),
-        filePattern = Regex("(?i).*hevy.*\\.(?:apk|apkm)$"),
+        filePattern = Regex("(?i).*hevy.*\\.$APK_OR_SPLIT_EXT$"),
         patchDirectoryPart = "hevy",
         referenceSha256 = Constants.HEVY_INPUT_SHA256,
     ),
@@ -128,7 +131,7 @@ enum class TargetApp(
             "nokoprint.xapk",
             "nokoprint.apk",
         ),
-        filePattern = Regex("(?i).*nokoprint.*\\.(?:apk|apkm|xapk|apks)$"),
+        filePattern = Regex("(?i).*nokoprint.*\\.$APK_OR_SPLIT_EXT$"),
         patchDirectoryPart = "nokoprint",
         referenceSha256 = Constants.NOKOPRINT_INPUT_SHA256,
     ),
@@ -149,7 +152,7 @@ enum class TargetApp(
             "earphone.apkm",
             "earphone.apk",
         ),
-        filePattern = Regex("(?i).*(?:earphone|earbuds).*\\.(?:apk|apkm|xapk)$"),
+        filePattern = Regex("(?i).*(?:earphone|earbuds).*\\.$APK_OR_SPLIT_EXT$"),
         patchDirectoryPart = "xiaomi",
         referenceSha256 = Constants.XIAOMI_EARBUDS_INPUT_SHA256,
     ),
@@ -161,7 +164,7 @@ enum class TargetApp(
             "com.sube.app_${Constants.SUBE_TARGET_VERSION}.apkm",
             "sube_${Constants.SUBE_TARGET_VERSION}.apkm",
         ),
-        filePattern = Regex("(?i).*(?:sube).*\\.(?:apk|apkm|xapk)$"),
+        filePattern = Regex("(?i).*(?:sube).*\\.$APK_OR_SPLIT_EXT$"),
         patchDirectoryPart = "sube",
         referenceSha256 = Constants.SUBE_INPUT_SHA256,
     ),
@@ -173,7 +176,7 @@ enum class TargetApp(
             "eu.darken.sdmse_${Constants.SDMSE_TARGET_VERSION}.apk",
             "sdmse_${Constants.SDMSE_TARGET_VERSION}.apk",
         ),
-        filePattern = Regex("(?i).*(?:sdmse|sdmaid).*\\.(?:apk|apkm|xapk)$"),
+        filePattern = Regex("(?i).*(?:sdmse|sdmaid).*\\.$APK_OR_SPLIT_EXT$"),
         patchDirectoryPart = "sdmse",
         referenceSha256 = Constants.SDMSE_INPUT_SHA256,
     ),
@@ -194,7 +197,7 @@ enum class TargetApp(
             "ibispaint.xapk",
             "ibispaint.apk",
         ),
-        filePattern = Regex("(?i)^(?:jp\\.ne\\.ibis\\.ibispaintx\\.app|ibis[-_ ]paint(?:[-_ ]x)?|ibispaint)[-_a-z0-9. ()]*\\.(?:apk|apkm|xapk|apks)$"),
+        filePattern = Regex("(?i)^(?:jp\\.ne\\.ibis\\.ibispaintx\\.app|ibis[-_ ]paint(?:[-_ ]x)?|ibispaint)[-_a-z0-9. ()]*\\.$APK_OR_SPLIT_EXT$"),
         patchDirectoryPart = "ibispaint",
         referenceSha256 = Constants.IBIS_PAINT_INPUT_SHA256,
         splitMergeMode = SplitMergeMode.FULL_BUNDLE,
@@ -213,37 +216,48 @@ enum class TargetApp(
 
         fun fromFileName(fileName: String): TargetApp? {
             val lower = fileName.lowercase()
-            return when {
-                lower.contains("hevy") -> HEVY
-                lower.contains("nokoprint") -> NOKOPRINT
-                lower.contains("earphone") || lower.contains("earbuds") -> XIAOMI_EARBUDS
-                else -> entries.firstOrNull { lower.contains(it.id) || it.filePattern.containsMatchIn(fileName) }
-            }
+            return entries.firstOrNull { lower.contains(it.id) || it.filePattern.containsMatchIn(fileName) }
         }
     }
 }
 
 // Tuning default for the warning only.
 private const val DEFAULT_SLOW_PATCH_SECONDS = 15.0
+private const val DEV_KEYSTORE_TYPE = "PKCS12"
+private const val DEV_KEYSTORE_ALIAS = "morphe"
+private const val DEV_KEYSTORE_PASSWORD = "morphepassword"
+private const val DEV_KEYSTORE_SIGNER = "Morphe"
+private const val APKM_SOURCE_DIR = "build/tmp/patcher-apkm-source"
+private const val PATCHER_WORKSPACE_DIR = "build/tmp/patcher-test-workspace"
+
+private const val AXML_TYPE_STRING_POOL = 0x001c0001
+private const val AXML_TYPE_RESOURCE_MAP = 0x00080180
+private const val AXML_TYPE_START_TAG = 0x00100102
+private const val ANDROID_ATTR_VERSION_CODE = 0x0101021b
+
+private fun hasInvalidZipPathSyntax(raw: String): Boolean {
+    if (raw.isBlank() || raw.contains('\u0000')) return true
+    if (raw.startsWith('/') || raw.startsWith('\\')) return true
+    if (raw.endsWith('/') || raw.endsWith('\\')) return true
+    return raw.length >= 2 && raw[0].isLetter() && raw[1] == ':'
+}
+
+private fun isZipPrefixAllowed(normalized: String, allowedPrefixes: List<String>?): Boolean {
+    if (allowedPrefixes == null) return true
+    val cleanPrefixes = allowedPrefixes.map { it.replace('\\', '/').trimEnd('/') }.filter { it.isNotEmpty() }
+    return cleanPrefixes.any { prefix ->
+        normalized == prefix || normalized.startsWith("$prefix/")
+    }
+}
 
 private fun safeZipEntryName(raw: String, allowedPrefixes: List<String>? = null): String? {
-    if (raw.isBlank() || raw.contains('\u0000')) return null
-    if (raw.startsWith('/') || raw.startsWith('\\')) return null
-    if (raw.length >= 2 && ((raw[0] in 'A'..'Z') || (raw[0] in 'a'..'z')) && raw[1] == ':') return null
-    if (raw.endsWith('/') || raw.endsWith('\\')) return null
+    if (hasInvalidZipPathSyntax(raw)) return null
     val rawSegments = raw.split('/', '\\')
     if (rawSegments.any { it == ".." }) return null
     val segments = rawSegments.filter { it.isNotEmpty() && it != "." }
     if (segments.isEmpty()) return null
     val normalized = segments.joinToString("/")
-    if (allowedPrefixes != null) {
-        val normalizedPrefixes = allowedPrefixes.map { it.replace('\\', '/').trimEnd('/') }.filter { it.isNotEmpty() }
-        val allowed = normalizedPrefixes.any { prefix ->
-            normalized == prefix || normalized.startsWith("$prefix/")
-        }
-        if (!allowed) return null
-    }
-    return normalized
+    return if (isZipPrefixAllowed(normalized, allowedPrefixes)) normalized else null
 }
 
 private fun getDownloadDirectory(): File? {
@@ -257,159 +271,158 @@ private fun getDownloadDirectory(): File? {
 }
 
 private fun getSearchDirectories(userHome: String): List<File> {
-    val dirs = mutableListOf<File>()
-    dirs.add(File("candidate_apks"))
-    dirs.add(File("../candidate_apks"))
-    dirs.add(File("."))
-    dirs.add(File(".."))
-    getDownloadDirectory()?.let { dirs.add(it) }
-    dirs.add(File(userHome, "Downloads"))
-    dirs.add(File(userHome, "Descargas"))
-    dirs.add(File(userHome, "candidate_apks"))
+    val dirs = listOfNotNull(
+        File("candidate_apks"),
+        File("../candidate_apks"),
+        File("."),
+        File(".."),
+        getDownloadDirectory(),
+        File(userHome, "Downloads"),
+        File(userHome, "Descargas"),
+        File(userHome, "candidate_apks"),
+    )
     return dirs.distinctBy { it.absolutePath }.filter { it.isDirectory }
 }
 
-private fun findApkForTarget(target: TargetApp, searchDirs: List<File>): File? {
+private fun findNamedCandidateApk(target: TargetApp, searchDirs: List<File>): File? {
     for (dir in searchDirs) {
-        for (candidateName in target.candidateFilenames) {
-            val f = File(dir, candidateName)
-            if (f.exists() && f.isFile) return f
-        }
+        val hit = target.candidateFilenames
+            .map { File(dir, it) }
+            .firstOrNull { it.exists() && it.isFile }
+        if (hit != null) return hit
     }
+    return null
+}
+
+private fun findPatternMatchedApk(target: TargetApp, searchDirs: List<File>): File? {
     for (dir in searchDirs) {
         // Never fall back to an output of a previous run: re-patching a patched APK hides fingerprint drift.
         val matched = dir.listFiles { f ->
             f.isFile && target.filePattern.containsMatchIn(f.name) && !f.name.contains("patched", ignoreCase = true)
-        }
-            ?.maxByOrNull { it.lastModified() }
+        }?.maxByOrNull { it.lastModified() }
         if (matched != null) return matched
     }
     return null
 }
 
+private fun findApkForTarget(target: TargetApp, searchDirs: List<File>): File? =
+    findNamedCandidateApk(target, searchDirs) ?: findPatternMatchedApk(target, searchDirs)
+
 private fun detectTargetFromGit(): TargetApp? {
     return try {
         val process = ProcessBuilder("git", "status", "--porcelain").start()
-        val lines = process.inputStream.bufferedReader().readLines()
-        val modifiedPatches = lines.mapNotNull { line ->
-            val path = line.substring(3).trim()
-            if (path.contains("patches/src/main/kotlin/app/morphe/patches/")) path else null
+        val modifiedPatches = process.inputStream.bufferedReader().readLines()
+            .map { it.substring(3).trim() }
+            .filter { it.contains("patches/src/main/kotlin/app/morphe/patches/") }
+        TargetApp.entries.firstOrNull { target ->
+            modifiedPatches.any { it.contains("/${target.patchDirectoryPart}/") }
         }
-        for (target in TargetApp.entries) {
-            if (modifiedPatches.any { it.contains("/${target.patchDirectoryPart}/") }) {
-                return target
-            }
-        }
-        null
     } catch (_: Exception) {
         null
     }
 }
 
-private fun findAndroidBuildTool(toolName: String): File? {
-    System.getenv("PATH")?.split(File.pathSeparator)?.forEach { dir ->
-        val file = File(dir, toolName)
-        if (file.isFile && file.canExecute()) return file
-    }
+private fun findToolInPath(toolName: String): File? =
+    System.getenv("PATH")?.split(File.pathSeparator)
+        ?.map { File(it, toolName) }
+        ?.firstOrNull { it.isFile && it.canExecute() }
+
+private fun resolveAndroidSdkRoots(): List<String> {
     val userHome = System.getProperty("user.home") ?: "."
-    val sdkRoots = listOfNotNull(
+    return listOfNotNull(
         System.getenv("ANDROID_HOME"),
         System.getenv("ANDROID_SDK_ROOT"),
         File(userHome, "Android/Sdk").takeIf { it.exists() }?.absolutePath,
         File(userHome, "Library/Android/sdk").takeIf { it.exists() }?.absolutePath,
     )
-    for (sdk in sdkRoots) {
+}
+
+private fun parseBuildToolsVersionScore(dirName: String): Int {
+    val parts = dirName.split('.').mapNotNull { it.toIntOrNull() }
+    return parts.getOrElse(0) { 0 } * 10000 + parts.getOrElse(1) { 0 } * 100 + parts.getOrElse(2) { 0 }
+}
+
+private fun findAndroidBuildTool(toolName: String): File? {
+    findToolInPath(toolName)?.let { return it }
+    for (sdk in resolveAndroidSdkRoots()) {
         val buildToolsDir = File(sdk, "build-tools")
-        if (buildToolsDir.isDirectory) {
-            val latestTools = buildToolsDir.listFiles()?.filter { it.isDirectory }?.maxByOrNull { dir ->
-                val parts = dir.name.split('.').mapNotNull { it.toIntOrNull() }
-                parts.getOrElse(0) { 0 } * 10000 + parts.getOrElse(1) { 0 } * 100 + parts.getOrElse(2) { 0 }
-            }
-            if (latestTools != null) {
-                val tool = File(latestTools, toolName)
-                if (tool.isFile && tool.canExecute()) return tool
-            }
-        }
+        if (!buildToolsDir.isDirectory) continue
+        val latestTools = buildToolsDir.listFiles()?.filter { it.isDirectory }
+            ?.maxByOrNull { parseBuildToolsVersionScore(it.name) }
+            ?: continue
+        val tool = File(latestTools, toolName)
+        if (tool.isFile && tool.canExecute()) return tool
     }
     return null
 }
 
-private fun setBinaryXmlVersionCode(data: ByteArray, newVersionCode: Int): ByteArray {
-    if (data.size < 40) return data
-    val bb = java.nio.ByteBuffer.wrap(data).order(java.nio.ByteOrder.LITTLE_ENDIAN)
+private fun readAxmlUtf8String(data: ByteArray, sAddr: Int): String {
+    var p = sAddr
+    if (p >= data.size) return ""
+    p += if ((data[p].toInt() and 0x80) != 0) 2 else 1
+    if (p >= data.size) return ""
+    p += if ((data[p].toInt() and 0x80) != 0) 2 else 1
+    var end = p
+    while (end < data.size && data[end] != 0.toByte()) end++
+    return String(data, p, (end - p).coerceAtLeast(0), Charsets.UTF_8)
+}
 
-    // 1. Parse string pool to find the string pool index of "versionCode"
-    var pos = 8
-    val spType = bb.getInt(pos)
-    val spSize = bb.getInt(pos + 4)
-    if (spType != 0x001c0001 || spSize <= 0 || pos + spSize > data.size) return data
+private fun readAxmlUtf16String(data: ByteArray, bb: ByteBuffer, sAddr: Int): String {
+    if (sAddr + 2 > data.size) return ""
+    val u16len = bb.getShort(sAddr).toInt() and 0xFFFF
+    val p = if ((u16len and 0x8000) != 0) sAddr + 4 else sAddr + 2
+    val byteLen = (u16len and 0x7FFF) * 2
+    return if (p + byteLen <= data.size && byteLen >= 0) {
+        String(data, p, byteLen, Charsets.UTF_16LE)
+    } else {
+        ""
+    }
+}
 
+private fun findStringPoolVersionCodeIndex(data: ByteArray, bb: ByteBuffer, pos: Int, spSize: Int): Int {
     val stringCount = bb.getInt(pos + 8)
-    val flags = bb.getInt(pos + 16)
+    val isUtf8 = (bb.getInt(pos + 16) and (1 shl 8)) != 0
     val stringsStart = pos + bb.getInt(pos + 20)
-    val isUtf8 = (flags and (1 shl 8)) != 0
-
-    var versionCodeStringIdx = -1
     for (i in 0 until stringCount) {
-        if (pos + 28 + (i + 1) * 4 > data.size) break
-        val strOff = bb.getInt(pos + 28 + i * 4)
-        val sAddr = stringsStart + strOff
-        if (sAddr < 0 || sAddr >= data.size) continue
+        if (pos + 28 + (i + 1) * 4 > pos + spSize) break
+        val sAddr = stringsStart + bb.getInt(pos + 28 + i * 4)
+        if (sAddr !in 0 until data.size) continue
+        val str = if (isUtf8) readAxmlUtf8String(data, sAddr) else readAxmlUtf16String(data, bb, sAddr)
+        if (str == "versionCode") return i
+    }
+    return -1
+}
 
-        val str = if (isUtf8) {
-            var p = sAddr
-            if (p >= data.size) "" else {
-                val len1 = data[p].toInt() and 0xFF
-                p += if (len1 and 0x80 != 0) 2 else 1
-                if (p >= data.size) "" else {
-                    val len2 = data[p].toInt() and 0xFF
-                    p += if (len2 and 0x80 != 0) 2 else 1
-                    var end = p
-                    while (end < data.size && data[end] != 0.toByte()) end++
-                    String(data, p, (end - p).coerceAtLeast(0), Charsets.UTF_8)
-                }
-            }
-        } else {
-            if (sAddr + 2 > data.size) "" else {
-                val u16len = bb.getShort(sAddr).toInt() and 0xFFFF
-                val p = if (u16len and 0x8000 != 0) sAddr + 4 else sAddr + 2
-                val byteLen = (u16len and 0x7FFF) * 2
-                if (p + byteLen <= data.size && byteLen >= 0) {
-                    String(data, p, byteLen, Charsets.UTF_16LE)
-                } else ""
-            }
-        }
-
-        if (str == "versionCode") {
-            versionCodeStringIdx = i
+private fun findResourceMapVersionCodeIndex(data: ByteArray, bb: ByteBuffer, startPos: Int): Pair<Int, Int> {
+    if (startPos + 8 > data.size) return -1 to startPos
+    val resMapType = bb.getInt(startPos)
+    val resMapSize = bb.getInt(startPos + 4)
+    if (resMapType != AXML_TYPE_RESOURCE_MAP || resMapSize <= 8) return -1 to startPos
+    val resCount = (resMapSize - 8) / 4
+    var foundIdx = -1
+    for (i in 0 until resCount) {
+        if (startPos + 8 + i * 4 + 4 > data.size) break
+        if (bb.getInt(startPos + 8 + i * 4) == ANDROID_ATTR_VERSION_CODE) {
+            foundIdx = i
             break
         }
     }
+    return foundIdx to (startPos + resMapSize)
+}
 
-    // Check optional resource map chunk (0x00080180) following string pool
-    pos += spSize
-    var versionCodeResIdx = -1
-    if (pos + 8 <= data.size) {
-        val resMapType = bb.getInt(pos)
-        val resMapSize = bb.getInt(pos + 4)
-        if (resMapType == 0x00080180 && resMapSize > 8) {
-            val resCount = (resMapSize - 8) / 4
-            for (i in 0 until resCount) {
-                if (pos + 8 + i * 4 + 4 > data.size) break
-                if (bb.getInt(pos + 8 + i * 4) == 0x0101021b) { // android.R.attr.versionCode
-                    versionCodeResIdx = i
-                    break
-                }
-            }
-            pos += resMapSize
-        }
-    }
-
-    // 2. Scan START_TAG chunks for <manifest> and update the matching attribute
+private fun patchManifestStartTagVersionCode(
+    data: ByteArray,
+    bb: ByteBuffer,
+    startPos: Int,
+    versionCodeStringIdx: Int,
+    versionCodeResIdx: Int,
+    newVersionCode: Int,
+): ByteArray {
+    var pos = startPos
     while (pos + 36 <= data.size) {
         val chunkType = bb.getInt(pos)
         val chunkSize = bb.getInt(pos + 4)
-        if (chunkType == 0x00100102) { // START_TAG
+        if (chunkType == AXML_TYPE_START_TAG) {
             val attrStart = bb.getShort(pos + 24).toInt() and 0xFFFF
             val attrSize = (bb.getShort(pos + 26).toInt() and 0xFFFF).coerceAtLeast(20)
             val attrCount = bb.getShort(pos + 28).toInt() and 0xFFFF
@@ -418,22 +431,34 @@ private fun setBinaryXmlVersionCode(data: ByteArray, newVersionCode: Int): ByteA
                 if (attrOffset + 20 > data.size) break
                 val nameIdx = bb.getInt(attrOffset + 4)
                 val matchesName = (versionCodeStringIdx != -1 && nameIdx == versionCodeStringIdx) ||
-                        (versionCodeResIdx != -1 && nameIdx == versionCodeResIdx)
+                    (versionCodeResIdx != -1 && nameIdx == versionCodeResIdx)
                 val aType = bb.getInt(attrOffset + 12)
                 val isIntType = (aType and 0x10000000) != 0 || aType == 0x10000008
-
                 if (matchesName || (versionCodeStringIdx == -1 && versionCodeResIdx == -1 && isIntType)) {
                     bb.putInt(attrOffset + 16, newVersionCode)
                     return data
                 }
                 attrOffset += attrSize
             }
-            break
+            return data
         }
         if (chunkSize <= 0) break
         pos += chunkSize
     }
     return data
+}
+
+private fun setBinaryXmlVersionCode(data: ByteArray, newVersionCode: Int): ByteArray {
+    if (data.size < 40) return data
+    val bb = ByteBuffer.wrap(data).order(ByteOrder.LITTLE_ENDIAN)
+    val spPos = 8
+    val spType = bb.getInt(spPos)
+    val spSize = bb.getInt(spPos + 4)
+    if (spType != AXML_TYPE_STRING_POOL || spSize <= 0 || spPos + spSize > data.size) return data
+
+    val versionCodeStringIdx = findStringPoolVersionCodeIndex(data, bb, spPos, spSize)
+    val (versionCodeResIdx, nextPos) = findResourceMapVersionCodeIndex(data, bb, spPos + spSize)
+    return patchManifestStartTagVersionCode(data, bb, nextPos, versionCodeStringIdx, versionCodeResIdx, newVersionCode)
 }
 
 private fun persistentKeyStoreFile(): File {
@@ -446,26 +471,25 @@ private fun ensurePkcs12KeyStore(keystoreFile: File) {
     if (keystoreFile.exists() && keystoreFile.length() > 0L) return
     keystoreFile.parentFile?.mkdirs()
     val keytoolBin = File(System.getProperty("java.home"), "bin/keytool").takeIf { it.canExecute() }
-        ?: System.getenv("PATH")?.split(File.pathSeparator)?.map { File(it, "keytool") }?.firstOrNull { it.canExecute() }
+        ?: findToolInPath("keytool")
         ?: File("/usr/bin/keytool").takeIf { it.canExecute() }
-    if (keytoolBin != null) {
-        val proc = ProcessBuilder(
-            keytoolBin.absolutePath,
-            "-genkeypair",
-            "-keystore", keystoreFile.absolutePath,
-            "-storetype", "PKCS12",
-            "-alias", "morphe",
-            "-keyalg", "RSA",
-            "-keysize", "2048",
-            "-validity", "10000",
-            "-storepass", "morphepassword",
-            "-keypass", "morphepassword",
-            "-dname", "CN=Morphe",
-        ).start()
-        val exit = proc.waitFor()
-        if (exit != 0) {
-            println("[WARN] keytool failed with exit code $exit; keystore may not be valid.")
-        }
+        ?: return
+    val proc = ProcessBuilder(
+        keytoolBin.absolutePath,
+        "-genkeypair",
+        "-keystore", keystoreFile.absolutePath,
+        "-storetype", DEV_KEYSTORE_TYPE,
+        "-alias", DEV_KEYSTORE_ALIAS,
+        "-keyalg", "RSA",
+        "-keysize", "2048",
+        "-validity", "10000",
+        "-storepass", DEV_KEYSTORE_PASSWORD,
+        "-keypass", DEV_KEYSTORE_PASSWORD,
+        "-dname", "CN=Morphe",
+    ).start()
+    val exit = proc.waitFor()
+    if (exit != 0) {
+        println("[WARN] keytool failed with exit code $exit; keystore may not be valid.")
     }
 }
 
@@ -576,73 +600,141 @@ private fun resolveBaseApkEntry(
         ?: apkEntries.maxByOrNull { it.size }
 }
 
-fun main(args: Array<String>) {
-    val userHome = System.getProperty("user.home") ?: "."
-    val searchDirs = getSearchDirectories(userHome)
+private data class SigningContext(
+    val zipalignBin: File?,
+    val apksignerBin: File?,
+    val supports16k: Boolean,
+    val keystoreFile: File,
+) {
+    val canUseSdkTools: Boolean
+        get() = zipalignBin != null && apksignerBin != null && keystoreFile.exists() && keystoreFile.length() > 0L
+}
 
+private data class PatchRunSummary(
+    val totalPatches: Int,
+    val successfulPatches: Int,
+    val failedPatches: Int,
+    val failures: List<String>,
+    val patchTimings: List<Pair<String, Long>>,
+)
+
+private class InterceptingOutputStream(
+    private val delegate: OutputStream,
+    private val pendingSmaliErrors: MutableList<String>,
+    private val fingerprintErrors: MutableList<String>,
+    private val pendingSkipLines: MutableList<String>,
+) : OutputStream() {
+    private val buffer = ByteArrayOutputStream()
+    private val smaliErrorPattern = Regex("""^\[\d+,\d+] .+""")
+
+    override fun write(b: Int) {
+        delegate.write(b)
+        if (b == '\n'.code) {
+            flushLine()
+        } else if (b != '\r'.code) {
+            buffer.write(b)
+        }
+    }
+
+    override fun write(b: ByteArray, off: Int, len: Int) {
+        delegate.write(b, off, len)
+        for (i in off until off + len) {
+            val byte = b[i]
+            if (byte == '\n'.code.toByte()) {
+                flushLine()
+            } else if (byte != '\r'.code.toByte()) {
+                buffer.write(byte.toInt())
+            }
+        }
+    }
+
+    override fun flush() = delegate.flush()
+
+    override fun close() {
+        if (buffer.size() > 0) flushLine()
+        delegate.close()
+    }
+
+    private fun flushLine() {
+        checkLine(buffer.toString("UTF-8"))
+        buffer.reset()
+    }
+
+    private fun checkLine(line: String) {
+        val trimmed = line.trim()
+        if (smaliErrorPattern.matches(trimmed)) {
+            pendingSmaliErrors.add(trimmed)
+            return
+        }
+        if (isRunnerDiagnosticPrefix(line)) return
+        val lower = line.lowercase()
+        if (lower.contains("failed to match the fingerprint") || lower.contains("fingerprint mismatch")) {
+            fingerprintErrors.add(trimmed)
+        }
+        if (isPatchSkipLine(line)) {
+            pendingSkipLines.add(trimmed)
+        }
+    }
+
+    private fun isRunnerDiagnosticPrefix(line: String): Boolean =
+        line.startsWith("Detected Fingerprint Failures:") ||
+            line.startsWith("[ERROR]") ||
+            line.startsWith("FINAL PATCHING RESULT")
+}
+
+private fun resolveTargetAndApk(args: Array<String>, searchDirs: List<File>): Pair<TargetApp, File> {
     val explicitApkArg = args.firstOrNull {
         it.endsWith(".apk", ignoreCase = true) || isSplitContainerName(it) || File(it).isFile
-    }
-        ?: System.getenv("TARGET_APK_PATH")
-        ?: System.getProperty("targetApk")
-        ?: System.getProperty("apk")
+    } ?: System.getenv("TARGET_APK_PATH") ?: System.getProperty("targetApk") ?: System.getProperty("apk")
 
     val explicitTargetArg = args.firstOrNull { TargetApp.fromId(it) != null }
         ?: System.getenv("TARGET_APP")
         ?: System.getProperty("targetApp")
         ?: System.getProperty("app")
 
-    val explicitTarget = explicitTargetArg?.let { raw -> TargetApp.fromId(raw) ?: error("Unknown target app '$raw'. Valid values: ${TargetApp.entries.joinToString { it.id }}.") }
+    val explicitTarget = explicitTargetArg?.let { raw ->
+        TargetApp.fromId(raw) ?: error("Unknown target app '$raw'. Valid values: ${TargetApp.entries.joinToString { it.id }}.")
+    }
 
     val explicitApkFile = explicitApkArg?.let { raw ->
         val direct = File(raw)
-        if (direct.isFile) direct
-        else {
-            val fromParent = File("..", raw)
-            if (fromParent.isFile) fromParent else direct
-        }
+        if (direct.isFile) direct else File("..", raw).takeIf { it.isFile } ?: direct
     }
-
-    val apkFile: File
-    val targetApp: TargetApp
 
     if (explicitApkFile != null && explicitApkFile.isFile) {
-        apkFile = explicitApkFile
-        targetApp = explicitTarget
-            ?: TargetApp.fromFileName(apkFile.name)
-            ?: error("Could not infer target app for APK: ${apkFile.name}. Specify app via -Papp=<target> or args.")
-    } else {
-        targetApp = explicitTarget
-            ?: detectTargetFromGit()
-            ?: TargetApp.entries.firstOrNull { findApkForTarget(it, searchDirs) != null }
-            ?: error("No target app resolved. Register it in TargetApp and pass -Papp=<id> or -Papk=<path>.")
-
-        apkFile = findApkForTarget(targetApp, searchDirs)
-            ?: error("Target APK not found for ${targetApp.appName} in search dirs: ${searchDirs.joinToString { it.absolutePath }}. Set TARGET_APK_PATH or -Papk=...")
+        val resolvedTarget = explicitTarget
+            ?: TargetApp.fromFileName(explicitApkFile.name)
+            ?: error("Could not infer target app for APK: ${explicitApkFile.name}. Specify app via -Papp=<target> or args.")
+        return resolvedTarget to explicitApkFile
     }
 
-    require(apkFile.exists()) { "Target APK not found at: ${apkFile.absolutePath}" }
+    val resolvedTarget = explicitTarget
+        ?: detectTargetFromGit()
+        ?: TargetApp.entries.firstOrNull { findApkForTarget(it, searchDirs) != null }
+        ?: error("No target app resolved. Register it in TargetApp and pass -Papp=<id> or -Papk=<path>.")
+    val resolvedApk = findApkForTarget(resolvedTarget, searchDirs)
+        ?: error("Target APK not found for ${resolvedTarget.appName} in search dirs: ${searchDirs.joinToString { it.absolutePath }}. Set TARGET_APK_PATH or -Papk=...")
+    return resolvedTarget to resolvedApk
+}
 
-    fun resolvePatchBundle(): File {
-        val libsDir = File("build/libs/")
-        if (!libsDir.isDirectory) {
-            error("No patch bundle (.mpp) found in build/libs/. Run ./gradlew buildAndroid first, then retry.")
-        }
-        val candidates = libsDir.listFiles { file ->
-            val fileName = file.name
-            !fileName.contains("javadoc") &&
-                    !fileName.contains("sources") &&
-                    fileName.endsWith(".mpp")
-        } ?: error("No patch bundle (.mpp) found in build/libs/. Run ./gradlew buildAndroid first, then retry.")
-
-        return candidates.maxByOrNull { it.lastModified() }
-            ?: error("No patch bundle (.mpp) found in build/libs/. Run ./gradlew buildAndroid first, then retry.")
+private fun resolvePatchBundle(): File {
+    val libsDir = File("build/libs/")
+    if (!libsDir.isDirectory) {
+        error("No patch bundle (.mpp) found in build/libs/. Run ./gradlew buildAndroid first, then retry.")
     }
+    val candidates = libsDir.listFiles { file ->
+        !file.name.contains("javadoc") && !file.name.contains("sources") && file.name.endsWith(".mpp")
+    } ?: error("No patch bundle (.mpp) found in build/libs/. Run ./gradlew buildAndroid first, then retry.")
+    return candidates.maxByOrNull { it.lastModified() }
+        ?: error("No patch bundle (.mpp) found in build/libs/. Run ./gradlew buildAndroid first, then retry.")
+}
 
-    val patchFiles = setOf(resolvePatchBundle())
-    val allPatches = loadPatchesFromJar(patchFiles)
-
-    val patchNameFilter = System.getProperty("patchName")?.trim()
+private fun selectTargetPatches(
+    patchFile: File,
+    targetApp: TargetApp,
+    patchNameFilter: String?,
+): Set<Patch> {
+    val allPatches = loadPatchesFromJar(setOf(patchFile))
     val targetPatches = allPatches.filter { patch ->
         val cp = patch.compatibility
         val matchesApp = if (cp == null) {
@@ -655,312 +747,477 @@ fun main(args: Array<String>) {
     }.toSet()
 
     require(targetPatches.isNotEmpty()) {
-        "No patches found in ${patchFiles.first().name} for target ${targetApp.appName} (${targetApp.packageName})" +
+        "No patches found in ${patchFile.name} for target ${targetApp.appName} (${targetApp.packageName})" +
             if (!patchNameFilter.isNullOrEmpty()) " matching '$patchNameFilter'" else ""
     }
+    return targetPatches
+}
 
-    if (System.getProperty("allOptions").toBoolean()) {
-        var forced = 0
-        targetPatches.forEach { patch ->
-            patch.options.values.filter { it.default is Boolean }.forEach { option ->
-                patch.options[option.name] = true
-                forced++
-            }
+private fun forceBooleanPatchOptions(targetPatches: Set<Patch>) {
+    if (!System.getProperty("allOptions").toBoolean()) return
+    var forced = 0
+    for (patch in targetPatches) {
+        patch.options.values.filter { it.default is Boolean }.forEach { option ->
+            patch.options[option.name] = true
+            forced++
         }
-        println("[INFO] allOptions: forced $forced boolean patch option(s) to true.")
     }
+    println("[INFO] allOptions: forced $forced boolean patch option(s) to true.")
+}
 
+private fun unquoteOptionValue(rawValue: String): String {
+    val hasDoubleQuotes = rawValue.startsWith("\"") && rawValue.endsWith("\"") && rawValue.length >= 2
+    val hasSingleQuotes = rawValue.startsWith("'") && rawValue.endsWith("'") && rawValue.length >= 2
+    return if (hasDoubleQuotes || hasSingleQuotes) rawValue.substring(1, rawValue.length - 1) else rawValue
+}
+
+private fun applyStringPatchOptions(targetPatches: Set<Patch>) {
     val patchOptionsProperty = System.getProperty("patchOptions")?.trim()
-    if (!patchOptionsProperty.isNullOrEmpty()) {
-        var applied = 0
-        patchOptionsProperty.split(",").forEach { entry ->
-            val separatorIndex = entry.indexOf('=')
-            if (separatorIndex <= 0) return@forEach
-            val optKey = entry.substring(0, separatorIndex).trim()
-            if (optKey.isEmpty()) return@forEach
-            val rawValue = entry.substring(separatorIndex + 1)
-            val optValue = if ((rawValue.startsWith("\"") && rawValue.endsWith("\"") && rawValue.length >= 2) ||
-                (rawValue.startsWith("'") && rawValue.endsWith("'") && rawValue.length >= 2)
-            ) {
-                rawValue.substring(1, rawValue.length - 1)
-            } else {
-                rawValue
-            }
-            targetPatches.forEach { patch ->
-                patch.options.values
-                    .filter { it.default !is Boolean && (it.default is String || it.type.toString().contains("String")) }
-                    .filter { it.name == optKey || it.key == optKey }
-                    .forEach { option ->
-                        try {
-                            patch.options[option.name] = optValue
-                            applied++
-                        } catch (_: Exception) {
-                        }
+    if (patchOptionsProperty.isNullOrEmpty()) return
+    var applied = 0
+    for (entry in patchOptionsProperty.split(",")) {
+        val sep = entry.indexOf('=')
+        if (sep <= 0) continue
+        val optKey = entry.substring(0, sep).trim()
+        if (optKey.isEmpty()) continue
+        val optValue = unquoteOptionValue(entry.substring(sep + 1))
+        targetPatches.forEach { patch ->
+            patch.options.values
+                .filter { it.default !is Boolean && (it.default is String || it.type.toString().contains("String")) }
+                .filter { it.name == optKey || it.key == optKey }
+                .forEach { option ->
+                    try {
+                        patch.options[option.name] = optValue
+                        applied++
+                    } catch (_: Exception) {
                     }
+                }
+        }
+    }
+    println("[INFO] patchOptions: applied $applied string patch option(s).")
+}
+
+private fun collectSplitDexes(apkmZip: java.util.zip.ZipFile, baseEntryName: String): List<ByteArray> {
+    val splitApkEntries = apkmZip.entries().asSequence()
+        .filter { !it.isDirectory && it.name.endsWith(".apk", ignoreCase = true) && it.name != baseEntryName }
+        .sortedBy { it.name }
+        .toList()
+    val dexPattern = Regex("^classes\\d*\\.dex$")
+    val splitDexes = mutableListOf<ByteArray>()
+    for (splitEntry in splitApkEntries) {
+        apkmZip.getInputStream(splitEntry).use { splitStream ->
+            java.util.zip.ZipInputStream(splitStream).use { splitZip ->
+                val currentSplitDexes = mutableListOf<Pair<String, ByteArray>>()
+                var entry = splitZip.nextEntry
+                while (entry != null) {
+                    val safeName = if (!entry.isDirectory) safeZipEntryName(entry.name) else null
+                    if (safeName != null && dexPattern.matches(safeName)) {
+                        currentSplitDexes.add(safeName to splitZip.readBytes())
+                    }
+                    entry = splitZip.nextEntry
+                }
+                currentSplitDexes.sortBy { it.first }
+                splitDexes.addAll(currentSplitDexes.map { it.second })
             }
         }
-        println("[INFO] patchOptions: applied $applied string patch option(s).")
+    }
+    return splitDexes
+}
+
+private fun appendSplitDexesToBaseApk(extractedBase: File, splitDexes: List<ByteArray>) {
+    if (splitDexes.isEmpty()) return
+    var maxDexIndex = 1
+    val dexPattern = Regex("^classes(\\d*)\\.dex$")
+    java.util.zip.ZipFile(extractedBase).use { baseZip ->
+        baseZip.entries().asSequence().forEach { entry ->
+            val match = dexPattern.matchEntire(entry.name) ?: return@forEach
+            val idx = if (match.groupValues[1].isEmpty()) 1 else match.groupValues[1].toInt()
+            if (idx > maxDexIndex) maxDexIndex = idx
+        }
+    }
+    val uri = java.net.URI.create("jar:" + extractedBase.toURI())
+    java.nio.file.FileSystems.newFileSystem(uri, mapOf("create" to "false")).use { fs ->
+        for (dexBytes in splitDexes) {
+            maxDexIndex++
+            java.nio.file.Files.write(fs.getPath("classes$maxDexIndex.dex"), dexBytes)
+        }
+    }
+    println("[CONTAINER] Merged ${splitDexes.size} DEX file(s) from split APK(s) into base.apk (total DEX files: $maxDexIndex)")
+}
+
+private fun prepareWorkspaceApk(apkFile: File, targetApp: TargetApp): File {
+    if (!isSplitContainerName(apkFile.name)) return apkFile
+    val apkmExtractDir = File(APKM_SOURCE_DIR).absoluteFile
+    apkmExtractDir.deleteRecursively()
+    apkmExtractDir.mkdirs()
+
+    if (targetApp.splitMergeMode == SplitMergeMode.FULL_BUNDLE) {
+        val mergedApk = File(apkmExtractDir, "merged-base.apk")
+        println("[CONTAINER] Merging every split of ${apkFile.name} into a single APK via ApkMerger...")
+        ApkMerger().merge(apkFile, mergedApk)
+        if (!mergedApk.isFile || mergedApk.length() == 0L) {
+            error("[CONTAINER] ApkMerger produced no output for ${apkFile.name}")
+        }
+        println("[CONTAINER] Merged bundle APK: ${mergedApk.name} (${mergedApk.length()} bytes)")
+        return mergedApk
     }
 
-    println("Loaded ${targetPatches.size} patch(es) for ${targetApp.appName} from ${patchFiles.first().name}:")
+    val extractedBase = File(apkmExtractDir, "base.apk")
+    java.util.zip.ZipFile(apkFile).use { apkmZip ->
+        val baseEntry = resolveBaseApkEntry(apkmZip, targetApp.packageName)
+            ?: error("No base APK found in bundle: ${apkFile.name}")
+        val splitDexes = collectSplitDexes(apkmZip, baseEntry.name)
+        apkmZip.getInputStream(baseEntry).use { input ->
+            extractedBase.outputStream().buffered().use { output -> input.copyTo(output) }
+        }
+        appendSplitDexesToBaseApk(extractedBase, splitDexes)
+    }
+    return extractedBase
+}
+
+private fun buildSigningContext(): SigningContext {
+    val zipalignBin = findAndroidBuildTool("zipalign")
+    val apksignerBin = findAndroidBuildTool("apksigner")
+    val buildToolsMajor = zipalignBin?.parentFile?.name?.split('.')?.firstOrNull()?.toIntOrNull() ?: 0
+    val keystoreFile = persistentKeyStoreFile()
+    ensurePkcs12KeyStore(keystoreFile)
+    return SigningContext(zipalignBin, apksignerBin, buildToolsMajor >= 35, keystoreFile)
+}
+
+private fun runProcessChecked(args: List<String>, failureMessage: String) {
+    val exit = ProcessBuilder(args).inheritIO().start().waitFor()
+    if (exit != 0) error("$failureMessage with exit code $exit")
+}
+
+private fun alignAndSignApk(
+    inputApk: File,
+    outputApk: File,
+    ctx: SigningContext,
+    splitLabel: String? = null,
+) {
+    val isSplit = splitLabel != null
+    if (ctx.canUseSdkTools) {
+        if (!isSplit) {
+            val alignMode = if (ctx.supports16k) "16 KB page alignment (-P 16 4)" else "4-byte alignment"
+            println("\n[ALIGN] Running $alignMode via zipalign...")
+        }
+        val alignArgs = if (ctx.supports16k) {
+            listOf(ctx.zipalignBin!!.absolutePath, "-f", "-P", "16", "4", inputApk.absolutePath, outputApk.absolutePath)
+        } else {
+            listOf(ctx.zipalignBin!!.absolutePath, "-f", "4", inputApk.absolutePath, outputApk.absolutePath)
+        }
+        val alignErr = if (isSplit) "zipalign failed for split $splitLabel" else "zipalign failed"
+        runProcessChecked(alignArgs, alignErr)
+
+        if (!isSplit) println("[SIGN] Signing APK via apksigner...")
+        val signArgs = mutableListOf(
+            ctx.apksignerBin!!.absolutePath,
+            "sign",
+            "--ks", ctx.keystoreFile.absolutePath,
+            "--ks-type", DEV_KEYSTORE_TYPE,
+            "--ks-pass", "pass:$DEV_KEYSTORE_PASSWORD",
+        )
+        if (ctx.supports16k) signArgs.add("--alignment-preserved")
+        signArgs.add(outputApk.absolutePath)
+        val signErr = if (isSplit) "apksigner failed for split $splitLabel" else "apksigner failed"
+        runProcessChecked(signArgs, signErr)
+    } else {
+        if (!isSplit) println("\n[WARN] Android SDK zipalign/apksigner not found; falling back to ApkUtils.signApk...")
+        val ksDetails = ApkUtils.KeyStoreDetails(
+            keyStore = ctx.keystoreFile,
+            alias = DEV_KEYSTORE_ALIAS,
+            password = DEV_KEYSTORE_PASSWORD,
+        )
+        ApkUtils.signApk(
+            inputApkFile = inputApk,
+            outputApkFile = outputApk,
+            signer = DEV_KEYSTORE_SIGNER,
+            keyStoreDetails = ksDetails,
+        )
+    }
+
+    if (isSplit) {
+        println("[DONE] Signed companion split saved at: ${outputApk.absolutePath}")
+    } else if (ctx.canUseSdkTools) {
+        println("[DONE] Patched, aligned & signed APK saved at: ${outputApk.absolutePath}")
+    } else {
+        println("[DONE] Patched & signed APK saved at: ${outputApk.absolutePath}")
+    }
+}
+
+private fun overrideApkManifestVersionCode(apkFile: File, targetDescription: String): Boolean {
+    val uri = java.net.URI.create("jar:" + apkFile.toURI())
+    var updated = false
+    java.nio.file.FileSystems.newFileSystem(uri, mapOf("create" to "false")).use { fs ->
+        val targetManifest = fs.getPath("AndroidManifest.xml")
+        if (java.nio.file.Files.exists(targetManifest)) {
+            val patchedBytes = setBinaryXmlVersionCode(java.nio.file.Files.readAllBytes(targetManifest), Int.MAX_VALUE)
+            java.nio.file.Files.write(targetManifest, patchedBytes)
+            updated = true
+            println("[PACK] Overrode $targetDescription versionCode -> 2147483647 (Int.MAX_VALUE)")
+        }
+    }
+    return updated
+}
+
+private fun syncPatchedManifest(unsignedApk: File, patcherResult: PatcherResult, maxVersionCode: Boolean): Boolean {
+    val resApk = patcherResult.resources.resourcesApk ?: return false
+    var synced = false
+    java.util.zip.ZipFile(resApk).use { resZip ->
+        val manifestEntry = resZip.getEntry("AndroidManifest.xml") ?: return false
+        val rawManifestBytes = resZip.getInputStream(manifestEntry).readBytes()
+        // Apply the versionCode override in the same pass so the APK zip is rewritten only once.
+        val manifestBytes = if (maxVersionCode) setBinaryXmlVersionCode(rawManifestBytes, Int.MAX_VALUE) else rawManifestBytes
+        val uri = java.net.URI.create("jar:" + unsignedApk.toURI())
+        java.nio.file.FileSystems.newFileSystem(uri, mapOf("create" to "false")).use { fs ->
+            java.nio.file.Files.write(fs.getPath("AndroidManifest.xml"), manifestBytes)
+        }
+        synced = true
+        println("[PACK] Synchronized patched AndroidManifest.xml from resources.apk (${manifestBytes.size} bytes)")
+        if (maxVersionCode) println("[PACK] Overrode AndroidManifest.xml versionCode -> 2147483647 (Int.MAX_VALUE)")
+    }
+    return synced
+}
+
+private fun signCompanionSplits(
+    containerFile: File,
+    targetApp: TargetApp,
+    outFile: File,
+    tempDir: File,
+    maxVersionCode: Boolean,
+    signingCtx: SigningContext,
+) {
+    if (!isSplitContainerName(containerFile.name) || targetApp.splitMergeMode == SplitMergeMode.FULL_BUNDLE) return
+    java.util.zip.ZipFile(containerFile).use { apkmZip ->
+        val baseEntry = resolveBaseApkEntry(apkmZip, targetApp.packageName)
+        val splitApkEntries = apkmZip.entries().asSequence()
+            .filter { !it.isDirectory && it.name.endsWith(".apk", ignoreCase = true) && it.name != baseEntry?.name }
+            .toList()
+        val safeSplitEntries = splitApkEntries.map { splitEntry ->
+            val safeSplitName = safeZipEntryName(splitEntry.name)
+                ?: error("Potential path traversal detected in split entry name: ${splitEntry.name}")
+            splitEntry to safeSplitName.substringAfterLast('/')
+        }
+        val seenBasenames = mutableSetOf<String>()
+        for ((splitEntry, splitBasename) in safeSplitEntries) {
+            if (!seenBasenames.add(splitBasename)) {
+                error("Duplicate split basename '$splitBasename' from entry: ${splitEntry.name}")
+            }
+        }
+        safeSplitEntries.parallelStream().forEach { (splitEntry, splitBasename) ->
+            val rawSplitFile = File(tempDir, splitBasename)
+            if (!rawSplitFile.canonicalPath.startsWith(tempDir.canonicalPath + File.separator)) {
+                error("Potential path traversal detected in split entry name: ${splitEntry.name}")
+            }
+            apkmZip.getInputStream(splitEntry).use { input ->
+                rawSplitFile.outputStream().buffered().use { output -> input.copyTo(output) }
+            }
+            if (maxVersionCode) {
+                try {
+                    overrideApkManifestVersionCode(rawSplitFile, "companion split ${splitEntry.name}")
+                } catch (e: Exception) {
+                    println("[WARN] Could not override split ${splitEntry.name} versionCode: ${e.message}")
+                }
+            }
+            // Prefix splits with the output name so bundles of different apps never overwrite
+            // each other and `adb install-multiple -r <out-stem>*.apk` installs the whole set.
+            val signedSplitFile = File(outFile.parentFile, "${outFile.nameWithoutExtension}.$splitBasename")
+            val outParent = outFile.parentFile
+            if (outParent == null || !signedSplitFile.canonicalPath.startsWith(outParent.canonicalPath + File.separator)) {
+                error("Potential path traversal detected in split entry name: ${splitEntry.name}")
+            }
+            println("[SIGN] Signing companion split -> ${signedSplitFile.name}...")
+            alignAndSignApk(rawSplitFile, signedSplitFile, signingCtx, splitEntry.name)
+        }
+    }
+}
+
+private fun normalizeOutputApkFile(outPath: String): File {
+    val resolved = resolveOutputPath(outPath)
+    if (resolved.name.endsWith(".apk", ignoreCase = true)) return resolved
+    val normalized = File("${resolved.path}.apk")
+    println("[PACK] Output path missing .apk extension; normalized to: ${normalized.name}")
+    return normalized
+}
+
+private fun packageOutputApk(
+    outPath: String,
+    actualApkFile: File,
+    patcherResult: PatcherResult,
+    tempDir: File,
+    targetApp: TargetApp,
+    effectiveApkFile: File,
+    dexDigestOption: String?,
+) {
+    val outFile = normalizeOutputApkFile(outPath)
+    outFile.parentFile?.mkdirs()
+    val unsignedApk = File(tempDir, "unsigned-work.apk")
+    actualApkFile.copyTo(unsignedApk, overwrite = true)
+    println("\n[PACK] Applying patcher result to APK (source: ${unsignedApk.length()} bytes)...")
+    val maxVersionCode = System.getProperty("maxVersionCode") == "true" || System.getenv("MAX_VERSION_CODE") == "true"
+    patcherResult.applyTo(unsignedApk)
+    val manifestSynced = syncPatchedManifest(unsignedApk, patcherResult, maxVersionCode)
+    if (maxVersionCode && !manifestSynced) {
+        overrideApkManifestVersionCode(unsignedApk, "AndroidManifest.xml")
+    }
+    println("[PACK] After applyTo: unsignedApk exists=${unsignedApk.exists()}, size=${unsignedApk.length()} bytes")
+    dexDigestOption?.let { printDexDigest(unsignedApk, it) }
+
+    val signingCtx = buildSigningContext()
+    try {
+        alignAndSignApk(unsignedApk, outFile, signingCtx)
+    } finally {
+        unsignedApk.delete()
+    }
+    signCompanionSplits(effectiveApkFile, targetApp, outFile, tempDir, maxVersionCode, signingCtx)
+}
+
+private fun runPatchesAndCollectSummary(
+    patcher: Patcher,
+    pendingSmaliErrors: MutableList<String>,
+    pendingSkipLines: MutableList<String>,
+    smaliCompileErrors: MutableList<String>,
+    skipWarnings: MutableList<String>,
+): PatchRunSummary {
+    var totalPatches = 0
+    var successfulPatches = 0
+    var failedPatches = 0
+    val failures = mutableListOf<String>()
+    val patchTimings = mutableListOf<Pair<String, Long>>()
+    var lastResultNanos = System.nanoTime()
+
+    runBlocking {
+        patcher().collect { result ->
+            totalPatches++
+            val patchName = result.patch.name ?: "Unknown"
+            val now = System.nanoTime()
+            // The patcher runs patches sequentially and emits one result per patch,
+            // so the gap between results is that patch's execution time (the first entry also includes pipeline startup,
+            // and an entry also includes any dependency patch that runs for the first time right before it).
+            patchTimings.add(patchName to ((now - lastResultNanos) / 1_000_000))
+            lastResultNanos = now
+            if (pendingSmaliErrors.isNotEmpty()) {
+                pendingSmaliErrors.forEach { smaliCompileErrors.add("$patchName: $it") }
+                pendingSmaliErrors.clear()
+            }
+            if (result.exception == null) {
+                successfulPatches++
+                println("[PASS] $patchName")
+                if (pendingSkipLines.isNotEmpty()) {
+                    println("[WARN] $patchName passed with skipped steps:")
+                    val snapshot = pendingSkipLines.toList()
+                    snapshot.forEach { println("    $it") }
+                    val suffix = if (snapshot.size > 1) " (+${snapshot.size - 1} more)" else ""
+                    skipWarnings.add("$patchName: ${snapshot.first()}$suffix")
+                }
+            } else {
+                failedPatches++
+                val err = result.exception?.message ?: "Unknown error"
+                println("[FAIL] $patchName -> $err")
+                result.exception?.printStackTrace()
+                failures.add("$patchName: $err")
+            }
+            pendingSkipLines.clear()
+        }
+    }
+    return PatchRunSummary(totalPatches, successfulPatches, failedPatches, failures, patchTimings)
+}
+
+private fun assertCleanExecution(
+    targetApp: TargetApp,
+    fingerprintErrors: List<String>,
+    smaliCompileErrors: List<String>,
+    malformedDexHeaders: List<String>,
+    failures: List<String>,
+) {
+    if (fingerprintErrors.isNotEmpty()) {
+        println("\n[ERROR] Unresolved fingerprint mismatches detected during patch execution (${fingerprintErrors.size}):")
+        fingerprintErrors.forEach { println("  • $it") }
+        error("Patcher execution failed: ${fingerprintErrors.size} fingerprint mismatch(es) detected! A patch update or creation is NEVER complete until 100% of fingerprints resolve cleanly.")
+    }
+    if (smaliCompileErrors.isNotEmpty()) {
+        println("\n[ERROR] Inline smali compile errors detected; the offending instructions were dropped (${smaliCompileErrors.size}):")
+        smaliCompileErrors.forEach { println("  • $it") }
+        error("Patcher execution failed: ${smaliCompileErrors.size} inline smali compile error(s) detected! Non-range invokes cannot address registers above v15; use the /range form or move values into low registers.")
+    }
+    if (malformedDexHeaders.isNotEmpty()) {
+        println("\n[ERROR] Malformed DEX headers detected (${malformedDexHeaders.size}):")
+        malformedDexHeaders.forEach { println("  - $it") }
+        error("Patcher execution failed: ${malformedDexHeaders.size} malformed DEX header(s). ART rejects a DEX with zero class_defs and a non-zero class_defs_off; a patch probably mutated every class of an original DEX (call mutableClassDefBy only on classes that need edits).")
+    }
+    if (failures.isNotEmpty()) {
+        println("\nFailure details:")
+        failures.forEach { println("  - $it") }
+        error("Patcher finished with ${failures.size} failure(s)")
+    }
+    println("\n100% OF ${targetApp.appName.uppercase()} PATCHES APPLIED WITH ZERO ERRORS AND ZERO FINGERPRINT MISMATCHES!")
+}
+
+fun main(args: Array<String>) {
+    val userHome = System.getProperty("user.home") ?: "."
+    val searchDirs = getSearchDirectories(userHome)
+    val (targetApp, apkFile) = resolveTargetAndApk(args, searchDirs)
+    require(apkFile.exists()) { "Target APK not found at: ${apkFile.absolutePath}" }
+
+    val patchBundle = resolvePatchBundle()
+    val targetPatches = selectTargetPatches(patchBundle, targetApp, System.getProperty("patchName")?.trim())
+    forceBooleanPatchOptions(targetPatches)
+    applyStringPatchOptions(targetPatches)
+
+    println("Loaded ${targetPatches.size} patch(es) for ${targetApp.appName} from ${patchBundle.name}:")
     targetPatches.sortedBy { it.name }.forEach { println("  • ${it.name}") }
 
-    val tempDir = File("build/tmp/patcher-test-workspace").absoluteFile
+    val tempDir = File(PATCHER_WORKSPACE_DIR).absoluteFile
     tempDir.deleteRecursively()
     tempDir.mkdirs()
 
-    val effectiveApkFile = if (apkFile.name.endsWith(".apk", ignoreCase = true)) {
-        val companionApkm = File("${apkFile.absolutePath}m")
-            .takeIf { it.exists() && it.isFile }
-            ?: File(apkFile.parentFile, "${apkFile.nameWithoutExtension}.apkm")
-                .takeIf { it.exists() && it.isFile }
-        if (companionApkm != null) {
-            val isPartialSplit = try {
-                java.util.zip.ZipFile(apkFile).use { zip ->
-                    zip.getEntry("classes2.dex") == null && zip.getEntry("lib/arm64-v8a/libchrome.so") != null
-                }
-            } catch (_: Exception) {
-                false
-            }
-            if (isPartialSplit) {
-                println("[CONTAINER] Detected partial base APK without split DEX. Redirecting to bundle: ${companionApkm.name}")
-                companionApkm
-            } else {
-                apkFile
-            }
-        } else {
-            apkFile
-        }
-    } else {
-        apkFile
-    }
-
-    val actualApkFile = if (isSplitContainerName(effectiveApkFile.name)) {
-        val apkmExtractDir = File("build/tmp/patcher-apkm-source").absoluteFile
-        apkmExtractDir.deleteRecursively()
-        apkmExtractDir.mkdirs()
-        if (targetApp.splitMergeMode == SplitMergeMode.FULL_BUNDLE) {
-            val mergedApk = File(apkmExtractDir, "merged-base.apk")
-            println("[CONTAINER] Merging every split of ${effectiveApkFile.name} into a single APK via ApkMerger...")
-            ApkMerger().merge(effectiveApkFile, mergedApk)
-            if (!mergedApk.isFile || mergedApk.length() == 0L) {
-                error("[CONTAINER] ApkMerger produced no output for ${effectiveApkFile.name}")
-            }
-            println("[CONTAINER] Merged bundle APK: ${mergedApk.name} (${mergedApk.length()} bytes)")
-            mergedApk
-        } else {
-            val extractedBase = File(apkmExtractDir, "base.apk")
-            java.util.zip.ZipFile(effectiveApkFile).use { apkmZip ->
-                val baseEntry = resolveBaseApkEntry(apkmZip, targetApp.packageName)
-                    ?: error("No base APK found in bundle: ${effectiveApkFile.name}")
-                val splitApkEntries = apkmZip.entries().asSequence()
-                    .filter { !it.isDirectory && it.name.endsWith(".apk", ignoreCase = true) && it.name != baseEntry.name }
-                    .sortedBy { it.name }
-                    .toList()
-
-                val splitDexes = mutableListOf<ByteArray>()
-                for (splitEntry in splitApkEntries) {
-                    apkmZip.getInputStream(splitEntry).use { splitStream ->
-                        java.util.zip.ZipInputStream(splitStream).use { splitZip ->
-                            val currentSplitDexes = mutableListOf<Pair<String, ByteArray>>()
-                            var entry = splitZip.nextEntry
-                            while (entry != null) {
-                                val safeName = if (!entry.isDirectory) safeZipEntryName(entry.name) else null
-                                if (safeName != null && Regex("^classes\\d*\\.dex$").matches(safeName)) {
-                                    currentSplitDexes.add(safeName to splitZip.readBytes())
-                                }
-                                entry = splitZip.nextEntry
-                            }
-                            currentSplitDexes.sortBy { it.first }
-                            splitDexes.addAll(currentSplitDexes.map { it.second })
-                        }
-                    }
-                }
-
-                apkmZip.getInputStream(baseEntry).use { input ->
-                    extractedBase.outputStream().buffered().use { output ->
-                        input.copyTo(output)
-                    }
-                }
-
-                if (splitDexes.isNotEmpty()) {
-                    var maxDexIndex = 1
-                    java.util.zip.ZipFile(extractedBase).use { baseZip ->
-                        baseZip.entries().asSequence().forEach { entry ->
-                            val m = Regex("^classes(\\d*)\\.dex$").matchEntire(entry.name)
-                            if (m != null) {
-                                val num = m.groupValues[1]
-                                val idx = if (num.isEmpty()) 1 else num.toInt()
-                                if (idx > maxDexIndex) maxDexIndex = idx
-                            }
-                        }
-                    }
-
-                    val uri = java.net.URI.create("jar:" + extractedBase.toURI())
-                    val env = mapOf("create" to "false")
-                    java.nio.file.FileSystems.newFileSystem(uri, env).use { fs ->
-                        for (dexBytes in splitDexes) {
-                            maxDexIndex++
-                            val entryPath = fs.getPath("classes$maxDexIndex.dex")
-                            java.nio.file.Files.write(entryPath, dexBytes)
-                        }
-                    }
-                    println("[CONTAINER] Merged ${splitDexes.size} DEX file(s) from split APK(s) into base.apk (total DEX files: $maxDexIndex)")
-                }
-            }
-            extractedBase
-        }
-    } else {
-        effectiveApkFile
-    }
-
+    val actualApkFile = prepareWorkspaceApk(apkFile, targetApp)
     val config = PatcherConfig(
         apkFile = actualApkFile,
         temporaryFilesPath = tempDir,
         keepArchitectures = setOf(CpuArchitecture.ARM64_V8A, CpuArchitecture.ARMEABI_V7A),
         useBytecodeMode = BytecodeMode.STRIP_FAST,
-        verifier = NoOpDexVerifier
+        verifier = NoOpDexVerifier,
     )
 
     println("\n[INIT] Initializing Morphe Patcher engine...")
     val patcher = Patcher(config)
-    verifyInputVersion(patcher, targetPatches, targetApp, effectiveApkFile)
-    verifyInputDigest(patcher, targetApp, effectiveApkFile)
+    verifyInputVersion(patcher, targetPatches, targetApp, apkFile)
+    verifyInputDigest(patcher, targetApp, apkFile)
     patcher += targetPatches
 
-    println("[EXEC] Executing patch pipeline on ${effectiveApkFile.name} (target: ${targetApp.appName})...")
-    var totalPatches = 0
-    var successfulPatches = 0
-    var failedPatches = 0
-    val failures = mutableListOf<String>()
-
+    println("[EXEC] Executing patch pipeline on ${apkFile.name} (target: ${targetApp.appName})...")
     val originalOut = System.out
     val originalErr = System.err
     val fingerprintErrors = java.util.concurrent.CopyOnWriteArrayList<String>()
-    // The inline smali tree walker only reports semantic errors (e.g. "[6,8] Invalid register: v22")
-    // to stderr and silently drops the offending instruction, so they must be caught here.
-    val smaliErrorPattern = Regex("""^\[\d+,\d+] .+""")
     val pendingSmaliErrors = java.util.concurrent.CopyOnWriteArrayList<String>()
     val pendingSkipLines = java.util.concurrent.CopyOnWriteArrayList<String>()
     val smaliCompileErrors = mutableListOf<String>()
     val malformedDexHeaders = mutableListOf<String>()
     val skipWarnings = mutableListOf<String>()
 
-    class InterceptingOutputStream(val delegate: OutputStream) : OutputStream() {
-        private val buffer = ByteArrayOutputStream()
+    System.setOut(PrintStream(InterceptingOutputStream(originalOut, pendingSmaliErrors, fingerprintErrors, pendingSkipLines), true, "UTF-8"))
+    System.setErr(PrintStream(InterceptingOutputStream(originalErr, pendingSmaliErrors, fingerprintErrors, pendingSkipLines), true, "UTF-8"))
 
-        override fun write(b: Int) {
-            delegate.write(b)
-            if (b == '\n'.code) {
-                checkLine(buffer.toString("UTF-8"))
-                buffer.reset()
-            } else if (b != '\r'.code) {
-                buffer.write(b)
-            }
-        }
-
-        override fun write(b: ByteArray, off: Int, len: Int) {
-            delegate.write(b, off, len)
-            for (i in off until off + len) {
-                val byte = b[i]
-                if (byte == '\n'.code.toByte()) {
-                    checkLine(buffer.toString("UTF-8"))
-                    buffer.reset()
-                } else if (byte != '\r'.code.toByte()) {
-                    buffer.write(byte.toInt())
-                }
-            }
-        }
-
-        private fun checkLine(line: String) {
-            if (smaliErrorPattern.matches(line.trim())) {
-                pendingSmaliErrors.add(line.trim())
-                return
-            }
-            val lower = line.lowercase()
-            if (line.startsWith("Detected Fingerprint Failures:") || line.startsWith("[ERROR]") || line.startsWith("FINAL PATCHING RESULT")) return
-            if (lower.contains("failed to match the fingerprint") || (lower.contains("fingerprint mismatch") && !line.startsWith("Detected Fingerprint Failures:"))) {
-                fingerprintErrors.add(line.trim())
-            }
-            if (isPatchSkipLine(line)) {
-                pendingSkipLines.add(line.trim())
-            }
-        }
-
-        override fun flush() {
-            delegate.flush()
-        }
-
-        override fun close() {
-            if (buffer.size() > 0) {
-                checkLine(buffer.toString("UTF-8"))
-                buffer.reset()
-            }
-            delegate.close()
-        }
-    }
-
-    val interceptingOut = PrintStream(InterceptingOutputStream(originalOut), true, "UTF-8")
-    val interceptingErr = PrintStream(InterceptingOutputStream(originalErr), true, "UTF-8")
-    System.setOut(interceptingOut)
-    System.setErr(interceptingErr)
-
+    val summary: PatchRunSummary
     try {
-        val patchTimings = mutableListOf<Pair<String, Long>>()
-        var lastResultNanos = System.nanoTime()
-        runBlocking {
-            patcher().collect { result ->
-                totalPatches++
-                val patchName = result.patch.name ?: "Unknown"
-                val now = System.nanoTime()
-                // The patcher runs patches sequentially and emits one result per patch,
-                // so the gap between results is that patch's execution time (the first entry also includes pipeline startup,
-                // and an entry also includes any dependency patch that runs for the first time right before it).
-                val elapsedMs = (now - lastResultNanos) / 1_000_000
-                lastResultNanos = now
-                patchTimings.add(patchName to elapsedMs)
-                if (pendingSmaliErrors.isNotEmpty()) {
-                    pendingSmaliErrors.forEach { smaliCompileErrors.add("$patchName: $it") }
-                    pendingSmaliErrors.clear()
-                }
-                if (result.exception == null) {
-                    successfulPatches++
-                    println("[PASS] $patchName")
-                    if (pendingSkipLines.isNotEmpty()) {
-                        println("[WARN] $patchName passed with skipped steps:")
-                        val snapshot = pendingSkipLines.toList()
-                        snapshot.forEach { println("    $it") }
-                        val suffix = if (snapshot.size > 1) " (+${snapshot.size - 1} more)" else ""
-                        skipWarnings.add("$patchName: ${snapshot.first()}$suffix")
-                    }
-                } else {
-                    failedPatches++
-                    val err = result.exception?.message ?: "Unknown error"
-                    println("[FAIL] $patchName -> $err")
-                    result.exception?.printStackTrace()
-                    failures.add("$patchName: $err")
-                }
-                pendingSkipLines.clear()
-            }
-        }
+        summary = runPatchesAndCollectSummary(patcher, pendingSmaliErrors, pendingSkipLines, smaliCompileErrors, skipWarnings)
 
         println("\n========================================")
         println("FINAL PATCHING RESULT")
         println("========================================")
         println("Target App:    ${targetApp.appName} (${targetApp.packageName})")
-        println("APK File:      ${effectiveApkFile.name}")
-        println("Total patches: $totalPatches")
-        println("Successful:    $successfulPatches")
-        println("Failed:        $failedPatches")
+        println("APK File:      ${apkFile.name}")
+        println("Total patches: ${summary.totalPatches}")
+        println("Successful:    ${summary.successfulPatches}")
+        println("Failed:        ${summary.failedPatches}")
         println("Detected Fingerprint Failures: ${fingerprintErrors.size}")
         println("Detected Smali Compile Errors: ${smaliCompileErrors.size}")
         println("Patches with skipped steps: ${skipWarnings.size}")
-        if (skipWarnings.isNotEmpty()) {
-            skipWarnings.forEach { println("  - $it") }
-        }
-        printPatchTimings(patchTimings, resolveSlowPatchThreshold(), patchTimings.firstOrNull()?.first)
+        skipWarnings.forEach { println("  - $it") }
+        printPatchTimings(summary.patchTimings, resolveSlowPatchThreshold(), summary.patchTimings.firstOrNull()?.first)
 
-        if (failedPatches == 0 && fingerprintErrors.isEmpty() && smaliCompileErrors.isEmpty()) {
+        if (summary.failedPatches == 0 && fingerprintErrors.isEmpty() && smaliCompileErrors.isEmpty()) {
             println("\n[BUILD] Compiling modified bytecode & assets via patcher.get()...")
             File(tempDir, "patched/dex").mkdirs()
             File(tempDir, "patched/originalDex").mkdirs()
@@ -971,215 +1228,7 @@ fun main(args: Array<String>) {
             val outPath = System.getProperty("outputApk")
             val dexDigestOption = resolveDexDigestOption()
             if (outPath != null) {
-                var outFile = resolveOutputPath(outPath)
-                if (!outFile.name.endsWith(".apk", ignoreCase = true)) {
-                    val normalized = File("${outFile.path}.apk")
-                    println("[PACK] Output path missing .apk extension; normalized to: ${normalized.name}")
-                    outFile = normalized
-                }
-                outFile.parentFile?.mkdirs()
-                val unsignedApk = File(tempDir, "unsigned-work.apk")
-                actualApkFile.copyTo(unsignedApk, overwrite = true)
-                println("\n[PACK] Applying patcher result to APK (source: ${unsignedApk.length()} bytes)...")
-                val maxVersionCode = System.getProperty("maxVersionCode") == "true" || System.getenv("MAX_VERSION_CODE") == "true"
-                var manifestSynced = false
-                patcherResult.applyTo(unsignedApk)
-                patcherResult.resources.resourcesApk?.let { resApk ->
-                    java.util.zip.ZipFile(resApk).use { resZip ->
-                        val manifestEntry = resZip.getEntry("AndroidManifest.xml")
-                        if (manifestEntry != null) {
-                            val rawManifestBytes = resZip.getInputStream(manifestEntry).readBytes()
-                            // Apply the versionCode override in the same pass so the APK zip is rewritten only once.
-                            val manifestBytes = if (maxVersionCode) setBinaryXmlVersionCode(rawManifestBytes, Int.MAX_VALUE) else rawManifestBytes
-                            val uri = java.net.URI.create("jar:" + unsignedApk.toURI())
-                            val env = mapOf("create" to "false")
-                            java.nio.file.FileSystems.newFileSystem(uri, env).use { fs ->
-                                val targetManifest = fs.getPath("AndroidManifest.xml")
-                                java.nio.file.Files.write(targetManifest, manifestBytes)
-                            }
-                            manifestSynced = true
-                            println("[PACK] Synchronized patched AndroidManifest.xml from resources.apk (${manifestBytes.size} bytes)")
-                            if (maxVersionCode) println("[PACK] Overrode AndroidManifest.xml versionCode -> 2147483647 (Int.MAX_VALUE)")
-                        }
-                    }
-                }
-                if (maxVersionCode && !manifestSynced) {
-                    val uri = java.net.URI.create("jar:" + unsignedApk.toURI())
-                    val env = mapOf("create" to "false")
-                    java.nio.file.FileSystems.newFileSystem(uri, env).use { fs ->
-                        val targetManifest = fs.getPath("AndroidManifest.xml")
-                        if (java.nio.file.Files.exists(targetManifest)) {
-                            val rawBytes = java.nio.file.Files.readAllBytes(targetManifest)
-                            val patchedBytes = setBinaryXmlVersionCode(rawBytes, Int.MAX_VALUE)
-                            java.nio.file.Files.write(targetManifest, patchedBytes)
-                            println("[PACK] Overrode AndroidManifest.xml versionCode -> 2147483647 (Int.MAX_VALUE)")
-                        }
-                    }
-                }
-                println("[PACK] After applyTo: unsignedApk exists=${unsignedApk.exists()}, size=${unsignedApk.length()} bytes")
-                dexDigestOption?.let { printDexDigest(unsignedApk, it) }
-                val zipalignBin = findAndroidBuildTool("zipalign")
-                val apksignerBin = findAndroidBuildTool("apksigner")
-                val buildToolsMajor = zipalignBin?.parentFile?.name?.split('.')?.firstOrNull()?.toIntOrNull() ?: 0
-                val supports16k = buildToolsMajor >= 35
-
-                val keystoreFile = persistentKeyStoreFile()
-                ensurePkcs12KeyStore(keystoreFile)
-
-                if (zipalignBin != null && apksignerBin != null && keystoreFile.exists() && keystoreFile.length() > 0L) {
-                    try {
-                        val alignMode = if (supports16k) "16 KB page alignment (-P 16 4)" else "4-byte alignment"
-                        println("\n[ALIGN] Running $alignMode via zipalign...")
-                        val alignArgs = if (supports16k) {
-                            listOf(zipalignBin.absolutePath, "-f", "-P", "16", "4", unsignedApk.absolutePath, outFile.absolutePath)
-                        } else {
-                            listOf(zipalignBin.absolutePath, "-f", "4", unsignedApk.absolutePath, outFile.absolutePath)
-                        }
-                        val alignProc = ProcessBuilder(alignArgs).inheritIO().start()
-                        val alignExit = alignProc.waitFor()
-                        if (alignExit != 0) {
-                            error("zipalign failed with exit code $alignExit")
-                        }
-
-                        println("[SIGN] Signing APK via apksigner...")
-                        val signArgs = mutableListOf(
-                            apksignerBin.absolutePath,
-                            "sign",
-                            "--ks", keystoreFile.absolutePath,
-                            "--ks-type", "PKCS12",
-                            "--ks-pass", "pass:morphepassword",
-                        )
-                        if (supports16k) {
-                            signArgs.add("--alignment-preserved")
-                        }
-                        signArgs.add(outFile.absolutePath)
-
-                        val signProc = ProcessBuilder(signArgs).inheritIO().start()
-                        val signExit = signProc.waitFor()
-                        if (signExit != 0) {
-                            error("apksigner failed with exit code $signExit")
-                        }
-                        println("[DONE] Patched, aligned & signed APK saved at: ${outFile.absolutePath}")
-                    } finally {
-                        unsignedApk.delete()
-                    }
-                } else {
-                    println("\n[WARN] Android SDK zipalign/apksigner not found; falling back to ApkUtils.signApk...")
-                    val ksDetails = ApkUtils.KeyStoreDetails(
-                        keyStore = keystoreFile,
-                        alias = "morphe",
-                        password = "morphepassword",
-                    )
-                    try {
-                        ApkUtils.signApk(
-                            inputApkFile = unsignedApk,
-                            outputApkFile = outFile,
-                            signer = "Morphe",
-                            keyStoreDetails = ksDetails,
-                        )
-                        println("[DONE] Patched & signed APK saved at: ${outFile.absolutePath}")
-                    } finally {
-                        unsignedApk.delete()
-                    }
-                }
-
-                if (isSplitContainerName(effectiveApkFile.name) && targetApp.splitMergeMode != SplitMergeMode.FULL_BUNDLE) {
-                    java.util.zip.ZipFile(effectiveApkFile).use { apkmZip ->
-                        val baseEntry = resolveBaseApkEntry(apkmZip, targetApp.packageName)
-                        val splitApkEntries = apkmZip.entries().asSequence()
-                            .filter { !it.isDirectory && it.name.endsWith(".apk", ignoreCase = true) && it.name != baseEntry?.name }
-                            .toList()
-                        val safeSplitEntries = splitApkEntries.map { splitEntry ->
-                            val safeSplitName = safeZipEntryName(splitEntry.name)
-                                ?: error("Potential path traversal detected in split entry name: ${splitEntry.name}")
-                            splitEntry to safeSplitName.substringAfterLast('/')
-                        }
-                        val seenBasenames = mutableSetOf<String>()
-                        for ((splitEntry, splitBasename) in safeSplitEntries) {
-                            if (!seenBasenames.add(splitBasename)) {
-                                error("Duplicate split basename '$splitBasename' from entry: ${splitEntry.name}")
-                            }
-                        }
-                        safeSplitEntries.parallelStream().forEach { (splitEntry, splitBasename) ->
-                            val rawSplitFile = File(tempDir, splitBasename)
-                            if (!rawSplitFile.canonicalPath.startsWith(tempDir.canonicalPath + File.separator)) {
-                                error("Potential path traversal detected in split entry name: ${splitEntry.name}")
-                            }
-                            apkmZip.getInputStream(splitEntry).use { input ->
-                                rawSplitFile.outputStream().buffered().use { output -> input.copyTo(output) }
-                            }
-
-                            if (maxVersionCode) {
-                                try {
-                                    val uri = java.net.URI.create("jar:" + rawSplitFile.toURI())
-                                    java.nio.file.FileSystems.newFileSystem(uri, emptyMap<String, Any>()).use { fs ->
-                                        val splitManifest = fs.getPath("AndroidManifest.xml")
-                                        if (java.nio.file.Files.exists(splitManifest)) {
-                                            val rawBytes = java.nio.file.Files.readAllBytes(splitManifest)
-                                            val patchedBytes = setBinaryXmlVersionCode(rawBytes, Int.MAX_VALUE)
-                                            java.nio.file.Files.write(splitManifest, patchedBytes)
-                                            println("[PACK] Overrode companion split ${splitEntry.name} versionCode -> 2147483647 (Int.MAX_VALUE)")
-                                        }
-                                    }
-                                } catch (e: Exception) {
-                                    println("[WARN] Could not override split ${splitEntry.name} versionCode: ${e.message}")
-                                }
-                            }
-
-                            // Prefix splits with the output name so bundles of different apps never overwrite
-                            // each other and `adb install-multiple -r <out-stem>*.apk` installs the whole set.
-                            val signedSplitFile = File(outFile.parentFile, "${outFile.nameWithoutExtension}.$splitBasename")
-                            val outParent = outFile.parentFile
-                            if (outParent == null || !signedSplitFile.canonicalPath.startsWith(outParent.canonicalPath + File.separator)) {
-                                error("Potential path traversal detected in split entry name: ${splitEntry.name}")
-                            }
-                            println("[SIGN] Signing companion split -> ${signedSplitFile.name}...")
-                            if (zipalignBin != null && apksignerBin != null && keystoreFile.exists() && keystoreFile.length() > 0L) {
-                                val splitAlignArgs = if (supports16k) {
-                                    listOf(zipalignBin.absolutePath, "-f", "-P", "16", "4", rawSplitFile.absolutePath, signedSplitFile.absolutePath)
-                                } else {
-                                    listOf(zipalignBin.absolutePath, "-f", "4", rawSplitFile.absolutePath, signedSplitFile.absolutePath)
-                                }
-                                val splitAlignProc = ProcessBuilder(splitAlignArgs).inheritIO().start()
-                                val splitAlignExit = splitAlignProc.waitFor()
-                                if (splitAlignExit != 0) {
-                                    error("zipalign failed for split ${splitEntry.name} with exit code $splitAlignExit")
-                                }
-
-                                val splitSignArgs = mutableListOf(
-                                    apksignerBin.absolutePath,
-                                    "sign",
-                                    "--ks", keystoreFile.absolutePath,
-                                    "--ks-type", "PKCS12",
-                                    "--ks-pass", "pass:morphepassword",
-                                )
-                                if (supports16k) {
-                                    splitSignArgs.add("--alignment-preserved")
-                                }
-                                splitSignArgs.add(signedSplitFile.absolutePath)
-
-                                val splitSignProc = ProcessBuilder(splitSignArgs).inheritIO().start()
-                                val splitSignExit = splitSignProc.waitFor()
-                                if (splitSignExit != 0) {
-                                    error("apksigner failed for split ${splitEntry.name} with exit code $splitSignExit")
-                                }
-                            } else {
-                                val ksDetails = ApkUtils.KeyStoreDetails(
-                                    keyStore = keystoreFile,
-                                    alias = "morphe",
-                                    password = "morphepassword",
-                                )
-                                ApkUtils.signApk(
-                                    inputApkFile = rawSplitFile,
-                                    outputApkFile = signedSplitFile,
-                                    signer = "Morphe",
-                                    keyStoreDetails = ksDetails,
-                                )
-                            }
-                            println("[DONE] Signed companion split saved at: ${signedSplitFile.absolutePath}")
-                        }
-                    }
-                }
+                packageOutputApk(outPath, actualApkFile, patcherResult, tempDir, targetApp, apkFile, dexDigestOption)
             } else if (dexDigestOption != null) {
                 // Without -Pout an unsigned work APK is still assembled so the digest covers exactly what -Pout would ship.
                 val digestApk = File(tempDir, "digest-work.apk")
@@ -1194,34 +1243,10 @@ fun main(args: Array<String>) {
         System.setErr(originalErr)
         patcher.close()
         tempDir.deleteRecursively()
-        File("build/tmp/patcher-apkm-source").deleteRecursively()
+        File(APKM_SOURCE_DIR).deleteRecursively()
     }
 
-    if (fingerprintErrors.isNotEmpty()) {
-        println("\n[ERROR] Unresolved fingerprint mismatches detected during patch execution (${fingerprintErrors.size}):")
-        fingerprintErrors.forEach { println("  • $it") }
-        error("Patcher execution failed: ${fingerprintErrors.size} fingerprint mismatch(es) detected! A patch update or creation is NEVER complete until 100% of fingerprints resolve cleanly.")
-    }
-
-    if (smaliCompileErrors.isNotEmpty()) {
-        println("\n[ERROR] Inline smali compile errors detected; the offending instructions were dropped (${smaliCompileErrors.size}):")
-        smaliCompileErrors.forEach { println("  • $it") }
-        error("Patcher execution failed: ${smaliCompileErrors.size} inline smali compile error(s) detected! Non-range invokes cannot address registers above v15; use the /range form or move values into low registers.")
-    }
-
-    if (malformedDexHeaders.isNotEmpty()) {
-        println("\n[ERROR] Malformed DEX headers detected (${malformedDexHeaders.size}):")
-        malformedDexHeaders.forEach { println("  - $it") }
-        error("Patcher execution failed: ${malformedDexHeaders.size} malformed DEX header(s). ART rejects a DEX with zero class_defs and a non-zero class_defs_off; a patch probably mutated every class of an original DEX (call mutableClassDefBy only on classes that need edits).")
-    }
-
-    if (failedPatches > 0) {
-        println("\nFailure details:")
-        failures.forEach { println("  - $it") }
-        error("Patcher finished with $failedPatches failure(s)")
-    } else {
-        println("\n100% OF ${targetApp.appName.uppercase()} PATCHES APPLIED WITH ZERO ERRORS AND ZERO FINGERPRINT MISMATCHES!")
-    }
+    assertCleanExecution(targetApp, fingerprintErrors, smaliCompileErrors, malformedDexHeaders, summary.failures)
 }
 
 private fun resolveSlowPatchThreshold(): Double {
