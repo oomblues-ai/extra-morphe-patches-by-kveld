@@ -540,12 +540,46 @@ private fun isPatchSkipLine(line: String): Boolean {
     return PATCH_SKIP_PATTERN.containsMatchIn(line)
 }
 
+private val SPLIT_CONTAINER_EXTENSIONS = setOf("apkm", "xapk", "apks")
+
+private fun isSplitContainerName(name: String): Boolean {
+    val ext = name.substringAfterLast('.', "").lowercase()
+    return ext in SPLIT_CONTAINER_EXTENSIONS
+}
+
+private fun normalizedEntryBasename(entryName: String): String {
+    val safeName = safeZipEntryName(entryName) ?: entryName.replace('\\', '/')
+    return safeName.substringAfterLast('/')
+}
+
+private fun resolveBaseApkEntry(
+    zip: java.util.zip.ZipFile,
+    packageName: String,
+): java.util.zip.ZipEntry? {
+    val apkEntries = zip.entries().asSequence()
+        .filter { !it.isDirectory && it.name.endsWith(".apk", ignoreCase = true) }
+        .toList()
+    return apkEntries.firstOrNull { it.name.equals("base.apk", ignoreCase = true) }
+        ?: apkEntries.firstOrNull { normalizedEntryBasename(it.name).equals("base.apk", ignoreCase = true) }
+        ?: apkEntries.firstOrNull { entry ->
+            val base = normalizedEntryBasename(entry.name)
+            base.equals("base-master.apk", ignoreCase = true) ||
+                base.equals("$packageName.apk", ignoreCase = true)
+        }
+        ?: apkEntries.filter { entry ->
+            val base = normalizedEntryBasename(entry.name)
+            base.contains("base", ignoreCase = true) ||
+                base.startsWith(packageName, ignoreCase = true)
+        }.maxByOrNull { it.size }
+        ?: apkEntries.maxByOrNull { it.size }
+}
+
 fun main(args: Array<String>) {
     val userHome = System.getProperty("user.home") ?: "."
     val searchDirs = getSearchDirectories(userHome)
 
     val explicitApkArg = args.firstOrNull {
-        it.endsWith(".apk") || it.endsWith(".apkm") || it.endsWith(".xapk") || it.endsWith(".apks") || File(it).isFile
+        it.endsWith(".apk", ignoreCase = true) || isSplitContainerName(it) || File(it).isFile
     }
         ?: System.getenv("TARGET_APK_PATH")
         ?: System.getProperty("targetApk")
@@ -699,10 +733,7 @@ fun main(args: Array<String>) {
         apkFile
     }
 
-    val actualApkFile = if (effectiveApkFile.name.endsWith(".apkm", ignoreCase = true) ||
-        effectiveApkFile.name.endsWith(".xapk", ignoreCase = true) ||
-        effectiveApkFile.name.endsWith(".apks", ignoreCase = true)
-    ) {
+    val actualApkFile = if (isSplitContainerName(effectiveApkFile.name)) {
         val apkmExtractDir = File("build/tmp/patcher-apkm-source").absoluteFile
         apkmExtractDir.deleteRecursively()
         apkmExtractDir.mkdirs()
@@ -718,12 +749,10 @@ fun main(args: Array<String>) {
         } else {
             val extractedBase = File(apkmExtractDir, "base.apk")
             java.util.zip.ZipFile(effectiveApkFile).use { apkmZip ->
-                val baseEntry = apkmZip.getEntry("base.apk")
-                    ?: apkmZip.entries().asSequence().firstOrNull { it.name.endsWith(".apk") && (it.name.contains("base") || it.name.startsWith(targetApp.packageName)) }
-                    ?: apkmZip.entries().asSequence().filter { it.name.endsWith(".apk") }.maxByOrNull { it.size }
+                val baseEntry = resolveBaseApkEntry(apkmZip, targetApp.packageName)
                     ?: error("No base APK found in bundle: ${effectiveApkFile.name}")
                 val splitApkEntries = apkmZip.entries().asSequence()
-                    .filter { it.name.endsWith(".apk", ignoreCase = true) && it.name != baseEntry.name }
+                    .filter { !it.isDirectory && it.name.endsWith(".apk", ignoreCase = true) && it.name != baseEntry.name }
                     .sortedBy { it.name }
                     .toList()
 
@@ -1052,21 +1081,24 @@ fun main(args: Array<String>) {
                     }
                 }
 
-                if (effectiveApkFile.name.endsWith(".apkm", ignoreCase = true) || effectiveApkFile.name.endsWith(".xapk", ignoreCase = true)) {
+                if (isSplitContainerName(effectiveApkFile.name) && targetApp.splitMergeMode != SplitMergeMode.FULL_BUNDLE) {
                     java.util.zip.ZipFile(effectiveApkFile).use { apkmZip ->
-                        val baseEntry = apkmZip.getEntry("base.apk")
-                            ?: apkmZip.entries().asSequence().firstOrNull { it.name.endsWith(".apk") && (it.name.contains("base") || it.name.startsWith(targetApp.packageName)) }
-                            ?: apkmZip.entries().asSequence().filter { it.name.endsWith(".apk") }.maxByOrNull { it.size }
+                        val baseEntry = resolveBaseApkEntry(apkmZip, targetApp.packageName)
                         val splitApkEntries = apkmZip.entries().asSequence()
-                            .filter { it.name.endsWith(".apk", ignoreCase = true) && it.name != baseEntry?.name }
+                            .filter { !it.isDirectory && it.name.endsWith(".apk", ignoreCase = true) && it.name != baseEntry?.name }
                             .toList()
-                        splitApkEntries.parallelStream().forEach { splitEntry ->
+                        val safeSplitEntries = splitApkEntries.map { splitEntry ->
                             val safeSplitName = safeZipEntryName(splitEntry.name)
                                 ?: error("Potential path traversal detected in split entry name: ${splitEntry.name}")
-                            val splitBasename = File(safeSplitName).name
-                            if (splitEntry.name.contains("..") || splitEntry.name.startsWith("/") || splitEntry.name.startsWith("\\") || splitEntry.name != splitBasename) {
-                                error("Potential path traversal detected in split entry name: ${splitEntry.name}")
+                            splitEntry to safeSplitName.substringAfterLast('/')
+                        }
+                        val seenBasenames = mutableSetOf<String>()
+                        for ((splitEntry, splitBasename) in safeSplitEntries) {
+                            if (!seenBasenames.add(splitBasename)) {
+                                error("Duplicate split basename '$splitBasename' from entry: ${splitEntry.name}")
                             }
+                        }
+                        safeSplitEntries.parallelStream().forEach { (splitEntry, splitBasename) ->
                             val rawSplitFile = File(tempDir, splitBasename)
                             if (!rawSplitFile.canonicalPath.startsWith(tempDir.canonicalPath + File.separator)) {
                                 error("Potential path traversal detected in split entry name: ${splitEntry.name}")
@@ -1094,8 +1126,7 @@ fun main(args: Array<String>) {
 
                             // Prefix splits with the output name so bundles of different apps never overwrite
                             // each other and `adb install-multiple -r <out-stem>*.apk` installs the whole set.
-                            val signedSplitBasename = File(safeSplitName).name
-                            val signedSplitFile = File(outFile.parentFile, "${outFile.nameWithoutExtension}.$signedSplitBasename")
+                            val signedSplitFile = File(outFile.parentFile, "${outFile.nameWithoutExtension}.$splitBasename")
                             val outParent = outFile.parentFile
                             if (outParent == null || !signedSplitFile.canonicalPath.startsWith(outParent.canonicalPath + File.separator)) {
                                 error("Potential path traversal detected in split entry name: ${splitEntry.name}")
