@@ -9,7 +9,7 @@
 
 <p align="center">
   Standalone, app-specific patches for companion targets for use with the <b><a href="https://morphe.software">Morphe</a></b> patcher framework.<br>
-  Companion to the main collection: <a href="https://github.com/kveld9/kveld-morphe-patches">kveld-morphe-patches</a>.
+  Companion to the main collection: <a href="https://codeberg.org/kveld9/kveld-morphe-patches">kveld-morphe-patches</a>.
 </p>
 
 <p align="center">
@@ -78,7 +78,7 @@ Each app targets exactly one version, the latest supported release. See the [Pat
 
 ![](images/divider-purple.svg)
 
-This source ships app-specific patches only. Generic maintenance that works on any app (unused languages, screen sizes, packaging leftovers, background activity, common trackers) lives in the companion collection [kveld-morphe-patches](https://github.com/kveld9/kveld-morphe-patches) as universal patches, and applies to every app in this repo as well.
+This source ships app-specific patches only. Generic maintenance that works on any app (unused languages, screen sizes, packaging leftovers, background activity, common trackers) lives in the companion collection [kveld-morphe-patches](https://codeberg.org/kveld9/kveld-morphe-patches) as universal patches, and applies to every app in this repo as well.
 
 To use them, add `kveld9/kveld-morphe-patches` as a second source in Morphe Manager (or paste `https://codeberg.org/kveld9/kveld-morphe-patches/raw/branch/main/patches-bundle.json` under **Settings > Sources**) alongside this collection.
 
@@ -357,10 +357,10 @@ For bug reports, patch inquiries, or feature proposals, open an issue using the 
 | **Telegram Support** | [t.me/kveldmorphe](https://t.me/kveldmorphe) | Official community discussion, updates, and support group. |
 | **Issue Tracker** | [Codeberg Issues](https://codeberg.org/kveld9/kveld-extra-morphe-patches/issues/new/choose) | Bug reports and feature proposals using structured templates. |
 | **Security Policy** | [SECURITY.md](SECURITY.md) | Reporting security vulnerabilities and disclosure guidelines. |
-| **Release Notes** | [Changelog](CHANGELOG.md) / [Releases](https://github.com/kveld9/kveld-extra-morphe-patches/releases) | Detailed history of releases and patch changes. |
+| **Release Notes** | [Changelog](CHANGELOG.md) / [Releases](https://codeberg.org/kveld9/kveld-extra-morphe-patches/releases) | Detailed history of releases and patch changes. |
 
 > [!NOTE]
-> This repository is a companion collection for standalone applications. For Brave, Gboard Lite, TikTok, and other primary targets, visit the main patch repository: **[kveld-morphe-patches](https://github.com/kveld9/kveld-morphe-patches)**.
+> This repository is a companion collection for standalone applications. For Brave, Gboard Lite, TikTok, and other primary targets, visit the main patch repository: **[kveld-morphe-patches](https://codeberg.org/kveld9/kveld-morphe-patches)**.
 
 <p align="center"><a href="#top"><b>&uarr; Back to top</b></a></p>
 
@@ -402,7 +402,7 @@ All product names, logos, brands, and registered trademarks mentioned in this re
 
 ### AI-Assisted Development
 
-Work across both this repository and its companion ([kveld-morphe-patches](https://github.com/kveld9/kveld-morphe-patches)) is conducted with the assistance of autonomous LLM agents.
+Work across both this repository and its companion ([kveld-morphe-patches](https://codeberg.org/kveld9/kveld-morphe-patches)) is conducted with the assistance of autonomous LLM agents.
 
 <p align="center"><a href="#top"><b>&uarr; Back to top</b></a></p>
 
