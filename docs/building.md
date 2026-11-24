@@ -82,4 +82,23 @@ Run any subsequent `unzip` or `strings` inspection against `scratch/base.apk`.
 
 ## Release
 
-Releases trigger automatically on push to `main`, or manually through the `Release` workflow (`workflow_dispatch`). semantic-release derives the version from Conventional Commits since the last tag and publishes the `.mpp` to GitHub Releases.
+Releases are automated via Forgejo Actions workflows located in `.forgejo/workflows/`.
+
+Hosted runners use the labels `codeberg-tiny` (1 CPU/2 GB/2 min), `codeberg-small` (2 CPU/4 GB/5 min), `codeberg-medium` (4 CPU/8 GB/10 min), and `codeberg-medium-lazy` for non-urgent scheduled tasks. Hosted runners enforce a maximum execution cap of 10 minutes (`timeout-minutes: 10`).
+
+### Secrets and Repository Variables
+
+- `GPR_ENABLED`: Repository variable (`true` or `false`).
+- `GPR_USER` / `GPR_KEY`: GitHub Packages credentials for the Morphe Gradle plugin (`app.morphe.patches`). A cold Codeberg runner cannot resolve the Gradle plugin without these credentials.
+- `RENOVATE_TOKEN`: Personal access token for the scheduled Renovate workflow.
+- `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID`: Bot credentials for release announcements.
+
+Releases trigger automatically on push to `main` or `dev`, or manually through the `Release` workflow (`workflow_dispatch`). Semantic-release derives the version from Conventional Commits since the last tag and publishes the `.mpp` artifact to Codeberg Releases.
+
+### Local Fallback
+
+If running in an environment without hosted CI/CD credentials:
+
+```bash
+CODEBERG_TOKEN="$(cat ~/.config/codeberg/token)" npx semantic-release --noCi
+```

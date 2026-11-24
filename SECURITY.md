@@ -12,11 +12,7 @@ Only the latest stable release (on the `main` branch) receives security fixes. T
 
 ## Reporting a Vulnerability
 
-Please report suspected security vulnerabilities using GitHub Private Vulnerability Reporting:
-- Navigate to the **Security** tab of the repository (`kveld9/kveld-extra-morphe-patches`).
-- Select **Report a vulnerability**.
-
-Do not open public issues, discussions, or pull requests for suspected vulnerabilities.
+Do not open public issues, discussions, or pull requests for suspected vulnerabilities. Contact the maintainer privately through the Telegram support group (https://t.me/kveldmorphe) and ask for a private channel, or use the Codeberg profile contact.
 
 ### What to Include in Your Report
 
