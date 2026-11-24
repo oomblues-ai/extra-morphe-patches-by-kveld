@@ -1,29 +1,18 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "_comment": "Credits for this repo's own issues. Structured contributions entries render links to this repo's issues via sync_contributors.py --repo.",
-  "ignoredIssues": [],
+  "_comment": "Manual, historical credit record rendered by sync_contributors.py into the README table. Entries use customText and carry no links to the issue tracker.",
   "contributors": [
     {
       "username": "aeries0x",
-      "contributions": [
-        {
-          "title": "X – Default reply sorting (open replies sorted by Likes)",
-          "issue": 12
-        }
-      ]
+      "customText": "Feature request: X - Default reply sorting (open replies sorted by Likes)."
     },
     {
       "username": "TheJNXx",
-      "contributions": [
-        {
-          "title": "Microsoft Word patches (telemetry removal, premium unlock, login requirement removal)",
-          "issue": 36
-        }
-      ]
+      "customText": "Feature request: Microsoft Word patches (telemetry removal, premium unlock, login requirement removal)."
     },
     {
       "username": "springfurst",
-      "customText": "Contributed the Use Places API (New) Moovit search patch ([#44](https://github.com/kveld9/kveld-extra-morphe-patches/pull/44))."
+      "customText": "Contributed the Use Places API (New) Moovit search patch."
     }
   ]
 }
