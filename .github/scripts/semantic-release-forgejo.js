@@ -1,6 +1,6 @@
 /**
- * Local semantic-release publish plugin for Codeberg.
- * Replaces @semantic-release/github because Codeberg is the canonical host.
+ * Local semantic-release publish plugin for the self-hosted Forgejo instance.
+ * Replaces @semantic-release/github because Forgejo is the canonical host.
  */
 
 const fs = require('node:fs');
@@ -21,16 +21,16 @@ async function publish(pluginConfig, context) {
   const tag = gitTag || (version ? `v${version}` : '');
 
   if (options && options.dryRun) {
-    log(context, `[Codeberg] Dry run: skipping publish for ${tag}`);
+    log(context, `[Forgejo] Dry run: skipping publish for ${tag}`);
     return;
   }
 
-  const token = process.env.CODEBERG_TOKEN;
+  const token = process.env.FORGEJO_TOKEN || process.env.CODEBERG_TOKEN;
   if (!token) {
-    throw new Error('[Codeberg] CODEBERG_TOKEN is not set');
+    throw new Error('[Forgejo] FORGEJO_TOKEN is not set');
   }
 
-  const api = (process.env.CODEBERG_API_URL || 'https://git.kvkdns.org/api/v1').replace(/\/+$/, '');
+  const api = (process.env.FORGEJO_API_URL || process.env.CODEBERG_API_URL || 'https://git.kvkdns.org/api/v1').replace(/\/+$/, '');
   const repositoryUrl = (context && context.repositoryUrl) || (options && options.repositoryUrl);
   const { owner, repo } = parseRepositoryUrl(repositoryUrl);
 
@@ -39,7 +39,7 @@ async function publish(pluginConfig, context) {
   const relativeArtifact = path.join('patches', 'build', 'libs', `patches-${version}.mpp`);
   const artifactPath = path.resolve((context && context.cwd) || process.cwd(), relativeArtifact);
   if (!fs.existsSync(artifactPath)) {
-    throw new Error(`[Codeberg] Missing release artifact: ${artifactPath}`);
+    throw new Error(`[Forgejo] Missing release artifact: ${artifactPath}`);
   }
 
   const stats = fs.statSync(artifactPath);
@@ -60,7 +60,7 @@ async function publish(pluginConfig, context) {
 
   if (getReleaseRes.status === 200) {
     release = await getReleaseRes.json();
-    log(context, `[Codeberg] Release ${tag} already exists (id ${release.id})`);
+    log(context, `[Forgejo] Release ${tag} already exists (id ${release.id})`);
   } else if (getReleaseRes.status === 404) {
     const createRes = await fetch(`${api}/repos/${owner}/${repo}/releases`, {
       method: 'POST',
@@ -79,13 +79,13 @@ async function publish(pluginConfig, context) {
 
     if (createRes.status !== 201 && createRes.status !== 200) {
       const errorText = await createRes.text();
-      throw new Error(`[Codeberg] Failed to create release ${tag}: HTTP ${createRes.status} ${errorText}`);
+      throw new Error(`[Forgejo] Failed to create release ${tag}: HTTP ${createRes.status} ${errorText}`);
     }
     release = await createRes.json();
-    log(context, `[Codeberg] Created release ${tag} (id ${release.id})`);
+    log(context, `[Forgejo] Created release ${tag} (id ${release.id})`);
   } else {
     const errorText = await getReleaseRes.text();
-    throw new Error(`[Codeberg] Failed to look up release ${tag}: HTTP ${getReleaseRes.status} ${errorText}`);
+    throw new Error(`[Forgejo] Failed to look up release ${tag}: HTTP ${getReleaseRes.status} ${errorText}`);
   }
 
   // 2. Read asset list and upload if missing
@@ -94,11 +94,11 @@ async function publish(pluginConfig, context) {
 
   if (existingAsset) {
     if (existingAsset.size === localSize) {
-      log(context, `[Codeberg] Asset ${artifactName} already uploaded (${localSize} bytes)`);
+      log(context, `[Forgejo] Asset ${artifactName} already uploaded (${localSize} bytes)`);
       return;
     }
     throw new Error(
-      `[Codeberg] Asset ${artifactName} exists with a different size (${existingAsset.size} != ${localSize})`
+      `[Forgejo] Asset ${artifactName} exists with a different size (${existingAsset.size} != ${localSize})`
     );
   }
 
@@ -118,18 +118,18 @@ async function publish(pluginConfig, context) {
 
   if (uploadRes.status !== 201 && uploadRes.status !== 200) {
     const errorText = await uploadRes.text();
-    throw new Error(`[Codeberg] Failed to upload asset ${artifactName}: HTTP ${uploadRes.status} ${errorText}`);
+    throw new Error(`[Forgejo] Failed to upload asset ${artifactName}: HTTP ${uploadRes.status} ${errorText}`);
   }
 
   const uploadedAsset = await uploadRes.json();
   if (uploadedAsset.size !== localSize) {
     throw new Error(
-      `[Codeberg] Uploaded asset ${artifactName} size mismatch (${uploadedAsset.size} != ${localSize})`
+      `[Forgejo] Uploaded asset ${artifactName} size mismatch (${uploadedAsset.size} != ${localSize})`
     );
   }
 
   // 3. Final log line
-  log(context, `[Codeberg] Published ${artifactName} (${localSize} bytes) to ${tag}`);
+  log(context, `[Forgejo] Published ${artifactName} (${localSize} bytes) to ${tag}`);
 }
 
 module.exports = { publish };

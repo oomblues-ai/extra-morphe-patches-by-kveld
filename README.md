@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/releases"><img src="https://img.shields.io/badge/Direct_Download-Get_.MPP_Bundle-0070F3?style=for-the-badge&logo=codeberg&logoColor=white" alt="Download Latest Release" /></a>
+  <a href="https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/releases"><img src="https://img.shields.io/badge/Direct_Download-Get_.MPP_Bundle-0070F3?style=for-the-badge&logo=forgejo&logoColor=white" alt="Download Latest Release" /></a>
   &nbsp;&nbsp;
   <a href="https://t.me/kveldmorphe"><img src="https://img.shields.io/badge/Telegram-Official_Support-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white" alt="Official Telegram Support Group" /></a>
 </p>

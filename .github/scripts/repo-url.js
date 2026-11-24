@@ -1,10 +1,10 @@
 /**
- * Shared helper for parsing repository URLs across hosts (Codeberg, GitHub, GitLab, etc.).
+ * Shared helper for parsing repository URLs across hosts (Forgejo, GitHub, GitLab, etc.).
  */
 
 function parseRepositoryUrl(repositoryUrl) {
   if (typeof repositoryUrl !== 'string' || !repositoryUrl.trim()) {
-    throw new Error(`[Codeberg] Cannot derive owner/repo from repositoryUrl: ${repositoryUrl}`);
+    throw new Error(`[Forgejo] Cannot derive owner/repo from repositoryUrl: ${repositoryUrl}`);
   }
   const clean = repositoryUrl.trim().replace(/\/+$/, '').replace(/\.git$/, '');
 
@@ -20,7 +20,7 @@ function parseRepositoryUrl(repositoryUrl) {
     return { owner: urlMatch[1], repo: urlMatch[2] };
   }
 
-  throw new Error(`[Codeberg] Cannot derive owner/repo from repositoryUrl: ${repositoryUrl}`);
+  throw new Error(`[Forgejo] Cannot derive owner/repo from repositoryUrl: ${repositoryUrl}`);
 }
 
 module.exports = { parseRepositoryUrl };

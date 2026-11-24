@@ -42,8 +42,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GPR_KEY }}
           GITHUB_ACTOR: ${{ secrets.GPR_USER }}
-          CODEBERG_TOKEN: ${{ github.token }}
-          CODEBERG_API_URL: ${{ github.server_url }}/api/v1
+          FORGEJO_TOKEN: ${{ github.token }}
+          FORGEJO_API_URL: ${{ github.server_url }}/api/v1
+          GIT_CREDENTIALS: ${{ github.token }}
           FORGEJO_SERVER_URL: ${{ github.server_url }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           GIT_AUTHOR_NAME: ${{ github.actor }}
@@ -75,4 +76,4 @@ jobs:
     steps:
       - name: Print skip status
         run: |
-          echo '[SKIP] Release disabled: set repository variable GPR_ENABLED=true and secrets GPR_USER/GPR_KEY. Publish locally with: CODEBERG_API_URL=https://git.kvkdns.org/api/v1 CODEBERG_TOKEN="$(cat ~/.config/forgejo/token)" npx semantic-release --noCi'
+          echo '[SKIP] Release disabled: set repository variable GPR_ENABLED=true and secrets GPR_USER/GPR_KEY. Publish locally with: FORGEJO_API_URL=https://git.kvkdns.org/api/v1 FORGEJO_TOKEN="$(cat ~/.config/forgejo/token)" npx semantic-release --noCi'
