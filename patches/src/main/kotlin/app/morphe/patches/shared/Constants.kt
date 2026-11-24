@@ -43,7 +43,7 @@ object Constants {
         targets = listOf(
             AppTarget(
                 version = INSTAGRAM_TARGET_VERSION,
-                description = "Download com.instagram.android v$INSTAGRAM_TARGET_VERSION (APKM) arm64-v8a 480-640dpi versionCode 386314341 from APKMirror",
+                description = "Download $INSTAGRAM_PACKAGE_NAME v$INSTAGRAM_TARGET_VERSION (APKM) arm64-v8a 480-640dpi versionCode 386314341 from APKMirror",
             )
         )
     )
@@ -60,7 +60,7 @@ object Constants {
         targets = listOf(
             AppTarget(
                 version = TWITTER_TARGET_VERSION,
-                description = "Download com.twitter.android v$TWITTER_TARGET_VERSION (APKM) arm64-v8a 480-640dpi versionCode 312440001 (BUNDLE 28 S) from APKMirror",
+                description = "Download $TWITTER_PACKAGE_NAME v$TWITTER_TARGET_VERSION (APKM) arm64-v8a 480-640dpi versionCode 312440001 (BUNDLE 28 S) from APKMirror",
             )
         )
     )
@@ -77,7 +77,7 @@ object Constants {
         targets = listOf(
             AppTarget(
                 version = MOOVIT_TARGET_VERSION,
-                description = "Download com.tranzmate v$MOOVIT_TARGET_VERSION (APKM) arm64-v8a 160-640dpi versionCode 1815 (BUNDLE) from APKMirror",
+                description = "Download $MOOVIT_PACKAGE_NAME v$MOOVIT_TARGET_VERSION (APKM) arm64-v8a 160-640dpi versionCode 1815 (BUNDLE) from APKMirror",
             )
         )
     )
@@ -94,7 +94,7 @@ object Constants {
         targets = listOf(
             AppTarget(
                 version = CAPCUT_TARGET_VERSION,
-                description = "Download com.lemon.lvoverseas v$CAPCUT_TARGET_VERSION (APK) arm64-v8a nodpi versionCode 20300002 from APKMirror",
+                description = "Download $CAPCUT_PACKAGE_NAME v$CAPCUT_TARGET_VERSION (APK) arm64-v8a nodpi versionCode 20300002 from APKMirror",
             )
         )
     )
@@ -111,7 +111,7 @@ object Constants {
         targets = listOf(
             AppTarget(
                 version = HEVY_TARGET_VERSION,
-                description = "Download com.hevy v$HEVY_TARGET_VERSION (APKM) arm64-v8a 120-640dpi versionCode 3449157 (BUNDLE) from APKMirror",
+                description = "Download $HEVY_PACKAGE_NAME v$HEVY_TARGET_VERSION (APKM) arm64-v8a 120-640dpi versionCode 3449157 (BUNDLE) from APKMirror",
             )
         )
     )
@@ -128,7 +128,7 @@ object Constants {
         targets = listOf(
             AppTarget(
                 version = NOKOPRINT_TARGET_VERSION,
-                description = "Download com.nokoprint v$NOKOPRINT_TARGET_VERSION (APKS bundle) from APKCube",
+                description = "Download $NOKOPRINT_PACKAGE_NAME v$NOKOPRINT_TARGET_VERSION (APKS bundle) from APKCube",
             )
         )
     )
@@ -145,7 +145,7 @@ object Constants {
         targets = listOf(
             AppTarget(
                 version = XIAOMI_EARBUDS_TARGET_VERSION,
-                description = "Download com.mi.earphone v$XIAOMI_EARBUDS_TARGET_VERSION (XAPK bundle) from APKCube",
+                description = "Download $XIAOMI_EARBUDS_PACKAGE_NAME v$XIAOMI_EARBUDS_TARGET_VERSION (XAPK bundle) from APKCube",
             )
         )
     )
@@ -162,7 +162,7 @@ object Constants {
         targets = listOf(
             AppTarget(
                 version = SUBE_TARGET_VERSION,
-                description = "Download com.sube.app v$SUBE_TARGET_VERSION (APKM) universal 120-640dpi versionCode 212 from APKMirror",
+                description = "Download $SUBE_PACKAGE_NAME v$SUBE_TARGET_VERSION (APKM) universal 120-640dpi versionCode 212 from APKMirror",
             )
         )
     )
@@ -179,7 +179,7 @@ object Constants {
         targets = listOf(
             AppTarget(
                 version = SDMSE_TARGET_VERSION,
-                description = "Download eu.darken.sdmse v$SDMSE_TARGET_VERSION (APK) FOSS-RELEASE versionCode 20203000",
+                description = "Download $SDMSE_PACKAGE_NAME v$SDMSE_TARGET_VERSION (APK) FOSS-RELEASE versionCode 20203000",
             )
         )
     )
@@ -196,7 +196,7 @@ object Constants {
         targets = listOf(
             AppTarget(
                 version = IBIS_PAINT_TARGET_VERSION,
-                description = "Download jp.ne.ibis.ibispaintx.app v$IBIS_PAINT_TARGET_VERSION (APKS bundle) from APKCube",
+                description = "Download $IBIS_PAINT_PACKAGE_NAME v$IBIS_PAINT_TARGET_VERSION (APKS bundle) from APKCube",
             )
         )
     )
