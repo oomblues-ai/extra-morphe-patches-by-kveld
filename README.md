@@ -1,8 +1,6 @@
 <a name="top"></a>
 <p align="center">
-  <a href="https://github.com/kveld9/kveld-extra-morphe-patches/releases/latest"><img src="https://img.shields.io/github/v/release/kveld9/kveld-extra-morphe-patches?color=8A2BE2&label=Release&logo=github&style=flat-square" alt="Latest Release" /></a>
-  <a href="https://github.com/kveld9/kveld-extra-morphe-patches/stargazers"><img src="https://img.shields.io/github/stars/kveld9/kveld-extra-morphe-patches?color=8A2BE2&style=flat-square&logo=github" alt="GitHub stars" /></a>
-  <a href="https://github.com/kveld9/kveld-extra-morphe-patches/releases"><img src="https://img.shields.io/github/downloads/kveld9/kveld-extra-morphe-patches/total?color=8A2BE2&style=flat-square&logo=github" alt="Total Downloads" /></a>
+  <a href="https://codeberg.org/kveld9/kveld-extra-morphe-patches"><img src="https://img.shields.io/badge/Source-Codeberg-2185D0?style=flat-square&logo=codeberg&logoColor=white" alt="Source repository" /></a>
   <img src="https://img.shields.io/badge/Build_Engine-Morphe_Patcher-8A2BE2?style=flat-square" alt="Build engine: Morphe patcher" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-8A2BE2?style=flat-square" alt="License: GNU GPLv3" /></a>
 </p>
@@ -15,9 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://morphe.software/add-source?github=kveld9/kveld-extra-morphe-patches"><img src="https://img.shields.io/badge/Morphe_Manager-Add_Patch_Source-8A2BE2?style=for-the-badge&logo=android&logoColor=white" alt="Add Source to Morphe Manager" /></a>
-  &nbsp;&nbsp;
-  <a href="https://github.com/kveld9/kveld-extra-morphe-patches/releases/latest"><img src="https://img.shields.io/badge/Direct_Download-Get_.MPP_Bundle-0070F3?style=for-the-badge&logo=github&logoColor=white" alt="Download Latest Release" /></a>
+  <a href="https://codeberg.org/kveld9/kveld-extra-morphe-patches/releases"><img src="https://img.shields.io/badge/Direct_Download-Get_.MPP_Bundle-0070F3?style=for-the-badge&logo=codeberg&logoColor=white" alt="Download Latest Release" /></a>
   &nbsp;&nbsp;
   <a href="https://t.me/kveldmorphe"><img src="https://img.shields.io/badge/Telegram-Official_Support-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white" alt="Official Telegram Support Group" /></a>
 </p>
@@ -48,7 +44,7 @@
 1. **Install Morphe Manager**: Download and install the latest release of [Morphe Manager](https://github.com/morphe-app/morphe-manager) on your Android device.
 2. **Download Target APK**: Download the supported APK or APKM bundle for your target application, matching the exact version listed in its [Application Guide](#application-guides) (section 1, Target & Compatibility).
 3. **Add Patch Source**: Add this repository as a custom patch source in Morphe Manager:
-   - Use the one-click [Add Patch Source](https://morphe.software/add-source?github=kveld9/kveld-extra-morphe-patches) action, or manually enter `kveld9/kveld-extra-morphe-patches` in Morphe Manager under **Settings > Sources**.
+   - Paste the source URL `https://codeberg.org/kveld9/kveld-extra-morphe-patches/raw/branch/main/patches-bundle.json` in Morphe Manager under **Settings > Sources**, or download the `.mpp` from the releases page and import it.
 4. **Patch & Install**: Open Morphe Manager, select the downloaded target APK/APKM, select your desired patches, tap **Patch**, and install the resulting build.
 
 > [!NOTE]
@@ -84,7 +80,7 @@ Each app targets exactly one version, the latest supported release. See the [Pat
 
 This source ships app-specific patches only. Generic maintenance that works on any app (unused languages, screen sizes, packaging leftovers, background activity, common trackers) lives in the companion collection [kveld-morphe-patches](https://github.com/kveld9/kveld-morphe-patches) as universal patches, and applies to every app in this repo as well.
 
-To use them, add `kveld9/kveld-morphe-patches` as a second source in Morphe Manager (or via [one-click](https://morphe.software/add-source?github=kveld9/kveld-morphe-patches)) alongside this collection.
+To use them, add `kveld9/kveld-morphe-patches` as a second source in Morphe Manager (or paste `https://codeberg.org/kveld9/kveld-morphe-patches/raw/branch/main/patches-bundle.json` under **Settings > Sources**) alongside this collection.
 
 <p align="center"><a href="#top"><b>&uarr; Back to top</b></a></p>
 
@@ -347,7 +343,7 @@ Before proposing new features, review the [Project Scope](docs/out-of-scope.md).
 ```
 
 For bug reports, patch inquiries, or feature proposals, open an issue using the templates:
-- [Submit an Issue or Feature Request](https://github.com/kveld9/kveld-extra-morphe-patches/issues/new/choose)
+- [Codeberg Issues](https://codeberg.org/kveld9/kveld-extra-morphe-patches/issues/new/choose)
 
 <p align="center"><a href="#top"><b>&uarr; Back to top</b></a></p>
 
@@ -359,7 +355,7 @@ For bug reports, patch inquiries, or feature proposals, open an issue using the 
 | Channel / Resource | Link | Description |
 | :--- | :--- | :--- |
 | **Telegram Support** | [t.me/kveldmorphe](https://t.me/kveldmorphe) | Official community discussion, updates, and support group. |
-| **Issue Tracker** | [GitHub Issues](https://github.com/kveld9/kveld-extra-morphe-patches/issues/new/choose) | Bug reports and feature proposals using structured templates. |
+| **Issue Tracker** | [Codeberg Issues](https://codeberg.org/kveld9/kveld-extra-morphe-patches/issues/new/choose) | Bug reports and feature proposals using structured templates. |
 | **Security Policy** | [SECURITY.md](SECURITY.md) | Reporting security vulnerabilities and disclosure guidelines. |
 | **Release Notes** | [Changelog](CHANGELOG.md) / [Releases](https://github.com/kveld9/kveld-extra-morphe-patches/releases) | Detailed history of releases and patch changes. |
 
@@ -402,7 +398,7 @@ All product names, logos, brands, and registered trademarks mentioned in this re
 > - **Security & Tampering Risks**: Installing precompiled APKs from unverified external sources poses severe privacy and security risks. Third-party redistributors may bundle adware, spyware, or malicious payloads. Always build your own patched APKs on-device using official Morphe tooling and verified base APKs.
 > - **No Support for External Builds**: Issue triage and support are strictly reserved for builds patched directly by the user via official Morphe tooling on clean, untampered base APKs. Bug reports or inquiries involving third-party precompiled packages will be closed immediately without triage.
 >
-> **The sole authoritative source of truth is this GitHub repository** ([kveld-extra-morphe-patches](https://github.com/kveld9/kveld-extra-morphe-patches)) and its official GitHub Releases.
+> **The sole authoritative source of truth is this Codeberg repository** ([kveld-extra-morphe-patches](https://codeberg.org/kveld9/kveld-extra-morphe-patches)) and its official Codeberg Releases.
 
 ### AI-Assisted Development
 

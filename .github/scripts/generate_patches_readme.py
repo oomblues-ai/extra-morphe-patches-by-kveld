@@ -7,7 +7,7 @@ Spoilers are expanded (open by default) if:
   1. Total patch count <= AUTO_EXPAND_THRESHOLD.
   2. The README marker explicitly says: <!-- PATCHES_START EXPANDED -->
 
-python3 generate_patches_readme.py <owner/repo> <branch> [patches-list.json] [README.md]
+python3 generate_patches_readme.py [owner/repo] [branch] [patches-list.json] [README.md]
 """
 
 import json
@@ -16,15 +16,20 @@ import sys
 import os
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from repo_slug import current_branch, git_remote_slug
+
 
 if len(sys.argv) < 3:
-    print("Usage: generate_patches_readme.py <owner/repo> <branch> [json] [readme]")
-    sys.exit(1)
-
-repo_full   = sys.argv[1]
-branch      = sys.argv[2]
-json_path   = Path(sys.argv[3]) if len(sys.argv) > 3 else Path("patches-list.json")
-readme_path = Path(sys.argv[4]) if len(sys.argv) > 4 else Path("README.md")
+    repo_full = git_remote_slug()
+    branch = current_branch()
+    json_path = Path("patches-list.json")
+    readme_path = Path("README.md")
+else:
+    repo_full = sys.argv[1]
+    branch = sys.argv[2]
+    json_path = Path(sys.argv[3]) if len(sys.argv) > 3 else Path("patches-list.json")
+    readme_path = Path(sys.argv[4]) if len(sys.argv) > 4 else Path("README.md")
 
 
 if "/" not in repo_full:

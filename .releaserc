@@ -33,10 +33,10 @@
         }
     ],
     [
-      "@MorpheApp/changelog", {
+      "./.github/scripts/semantic-release-bundle.js", {
         "releaseJson": {
           "path": "patches-bundle.json",
-          "downloadUrlTemplate": "https://github.com/${owner}/${repo}/releases/download/v${version}/patches-${version}.mpp",
+          "downloadUrlTemplate": "https://codeberg.org/${owner}/${repo}/releases/download/v${version}/patches-${version}.mpp",
           "signatureUrlTemplate": ""
         }
       }
@@ -46,9 +46,9 @@
       "@semantic-release/exec",
       {
         "prepareCmd": "./gradlew generatePatchesList \
-          && jq '.version=\"${nextRelease.version}\"' patches-list.json > patches-list.json.tmp && mv patches-list.json.tmp patches-list.json \
-          && python3 .github/scripts/generate_patches_readme.py $GITHUB_REPOSITORY $GITHUB_REF_NAME patches-list.json README.md \
-          && python3 .github/scripts/sync_contributors.py --repo $GITHUB_REPOSITORY"
+          && python3 .github/scripts/set_json_version.py patches-list.json ${nextRelease.version} \
+          && python3 .github/scripts/generate_patches_readme.py \
+          && python3 .github/scripts/sync_contributors.py"
       }
     ],
     [
@@ -65,16 +65,6 @@
         "message": "chore: Release v${nextRelease.version} [skip ci]\n\n${nextRelease.notes}"
       }
     ],
-    [
-      "@semantic-release/github",
-      {
-        "assets": [
-          {
-            "path": "patches/build/libs/patches-!(*sources*|*javadoc*).mpp?(.asc)"
-          }
-        ],
-        "successComment": false
-      }
-    ]
+    "./.github/scripts/semantic-release-codeberg.js"
   ]
 }

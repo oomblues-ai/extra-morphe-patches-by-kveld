@@ -27,28 +27,22 @@ import sys
 import urllib.request
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from repo_slug import git_remote_slug
+
 START_MARKER = "<!-- CONTRIBUTORS_START -->"
 END_MARKER = "<!-- CONTRIBUTORS_END -->"
 
 
-def get_default_repo() -> str:
+def get_default_repo(repo: str | None = None) -> str:
+    if repo:
+        return repo
+
     env_repo = os.environ.get("GITHUB_REPOSITORY")
     if env_repo and "/" in env_repo:
         return env_repo
 
-    try:
-        url = subprocess.check_output(
-            ["git", "config", "--get", "remote.origin.url"],
-            stderr=subprocess.DEVNULL,
-            text=True,
-        ).strip()
-        match = re.search(r"[:/]([a-zA-Z0-9_\-]+/[a-zA-Z0-9_\-]+?)(?:\.git)?$", url)
-        if match:
-            return match.group(1)
-    except Exception:
-        pass
-
-    return "kveld9/kveld-extra-morphe-patches"
+    return git_remote_slug()
 
 
 def fetch_github_json(endpoint: str, repo: str) -> object:
@@ -259,7 +253,7 @@ def main() -> None:
     default_readme = repo_root / "README.md"
 
     parser = argparse.ArgumentParser(description="Synchronize contributors and credits.")
-    parser.add_argument("--repo", default=get_default_repo(), help="GitHub repo (owner/name)")
+    parser.add_argument("--repo", default=None, help="Repository slug (owner/name); defaults to the git origin remote")
     parser.add_argument("--data", type=Path, default=default_json, help="Path to contributors.json")
     parser.add_argument("--readme", type=Path, default=default_readme, help="Path to README.md")
     parser.add_argument("--audit", action="store_true", help="Audit for uncredited feature requests")
@@ -272,7 +266,7 @@ def main() -> None:
     data = load_contributors_data(args.data)
 
     if args.add_issue:
-        issue = fetch_github_json(f"issues/{args.add_issue}", args.repo)
+        issue = fetch_github_json(f"issues/{args.add_issue}", args.repo or get_default_repo())
         username = issue["user"]["login"]
         title = args.title or sanitize_issue_title(issue["title"])
         add_or_update_contributor(data, username, title, args.add_issue)
@@ -280,7 +274,7 @@ def main() -> None:
         print(f"[ADD] Added #{args.add_issue} by @{username} to {args.data.name}")
 
     elif args.sync:
-        uncredited = run_audit(data, args.repo)
+        uncredited = run_audit(data, args.repo or get_default_repo())
         if uncredited:
             for u in uncredited:
                 user = u["user"]["login"]
@@ -290,13 +284,13 @@ def main() -> None:
             save_contributors_data(args.data, data)
 
     elif args.audit:
-        uncredited = run_audit(data, args.repo)
+        uncredited = run_audit(data, args.repo or get_default_repo())
         if uncredited:
             sys.exit(1)
         return
 
     elif args.check:
-        expected_table = generate_markdown_table(data, args.repo)
+        expected_table = generate_markdown_table(data, args.repo or get_default_repo())
         if not args.readme.exists():
             print(f"[FAIL] README file not found: {args.readme}")
             sys.exit(1)
@@ -329,7 +323,7 @@ def main() -> None:
         print("[OK] Contributors table is in sync.")
         return
 
-    table = generate_markdown_table(data, args.repo)
+    table = generate_markdown_table(data, args.repo or get_default_repo())
     inject_table_into_readme(args.readme, table)
 
 
