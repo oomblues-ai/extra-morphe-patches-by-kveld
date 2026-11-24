@@ -1,7 +1,7 @@
 {
   "repository": {
     "type": "git",
-    "url": "https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches"
+    "url": "https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches.git"
   },
   "devDependencies": {
     "@semantic-release/exec": "^7.1.0",

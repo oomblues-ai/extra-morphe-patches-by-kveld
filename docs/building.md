@@ -97,8 +97,8 @@ Releases trigger automatically on push to `main` or `dev`, or manually through t
 
 ### Local Fallback
 
-If running in an environment without hosted CI/CD credentials:
+If running in an environment without hosted CI/CD credentials, run `scripts/release.sh`. It reads the token from `~/.config/forgejo/token` (override with `FORGEJO_TOKEN_FILE` or `FORGEJO_TOKEN`), uses it for the release API and `.mpp` upload, and rewrites git to the LAN SSH `origin` so the public links come from `package.json` without pushing over the public endpoint:
 
 ```bash
-FORGEJO_API_URL=https://git.kvkdns.org/api/v1 FORGEJO_TOKEN="$(cat ~/.config/forgejo/token)" GIT_CREDENTIALS="$(cat ~/.config/forgejo/token)" npx semantic-release --noCi
+scripts/release.sh
 ```

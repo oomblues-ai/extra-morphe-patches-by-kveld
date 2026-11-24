@@ -76,4 +76,4 @@ jobs:
     steps:
       - name: Print skip status
         run: |
-          echo '[SKIP] Release disabled: set repository variable GPR_ENABLED=true and secrets GPR_USER/GPR_KEY. Publish locally with: FORGEJO_API_URL=https://git.kvkdns.org/api/v1 FORGEJO_TOKEN="$(cat ~/.config/forgejo/token)" npx semantic-release --noCi'
+          echo '[SKIP] Release disabled: set repository variable GPR_ENABLED=true and secrets GPR_USER/GPR_KEY. Publish locally with: scripts/release.sh'
