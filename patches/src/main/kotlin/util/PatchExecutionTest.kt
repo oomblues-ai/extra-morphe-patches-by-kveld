@@ -237,9 +237,11 @@ private fun safeZipEntryName(raw: String, allowedPrefixes: List<String>? = null)
     if (segments.isEmpty()) return null
     val normalized = segments.joinToString("/")
     if (allowedPrefixes != null) {
-        val matchedPrefix = allowedPrefixes.firstOrNull { normalized.startsWith(it) } ?: return null
-        val remainder = normalized.substring(matchedPrefix.length)
-        if (remainder.isEmpty() || remainder.startsWith('/')) return null
+        val normalizedPrefixes = allowedPrefixes.map { it.replace('\\', '/').trimEnd('/') }.filter { it.isNotEmpty() }
+        val allowed = normalizedPrefixes.any { prefix ->
+            normalized == prefix || normalized.startsWith("$prefix/")
+        }
+        if (!allowed) return null
     }
     return normalized
 }
@@ -510,7 +512,7 @@ private fun verifyInputDigest(
 ) {
     if (targetApp.referenceSha256.isEmpty()) return
 
-    val actualSha256 = sha256Hex(inputFile.readBytes())
+    val actualSha256 = sha256FileHex(inputFile)
     if (actualSha256.equals(targetApp.referenceSha256, ignoreCase = true)) {
         println("[INFO] Input digest matches reference.")
         return
@@ -547,8 +549,8 @@ private fun isSplitContainerName(name: String): Boolean {
     return ext in SPLIT_CONTAINER_EXTENSIONS
 }
 
-private fun normalizedEntryBasename(entryName: String): String {
-    val safeName = safeZipEntryName(entryName) ?: entryName.replace('\\', '/')
+private fun normalizedEntryBasename(entryName: String): String? {
+    val safeName = safeZipEntryName(entryName) ?: return null
     return safeName.substringAfterLast('/')
 }
 
@@ -557,17 +559,17 @@ private fun resolveBaseApkEntry(
     packageName: String,
 ): java.util.zip.ZipEntry? {
     val apkEntries = zip.entries().asSequence()
-        .filter { !it.isDirectory && it.name.endsWith(".apk", ignoreCase = true) }
+        .filter { !it.isDirectory && it.name.endsWith(".apk", ignoreCase = true) && safeZipEntryName(it.name) != null }
         .toList()
     return apkEntries.firstOrNull { it.name.equals("base.apk", ignoreCase = true) }
-        ?: apkEntries.firstOrNull { normalizedEntryBasename(it.name).equals("base.apk", ignoreCase = true) }
+        ?: apkEntries.firstOrNull { normalizedEntryBasename(it.name)?.equals("base.apk", ignoreCase = true) == true }
         ?: apkEntries.firstOrNull { entry ->
-            val base = normalizedEntryBasename(entry.name)
+            val base = normalizedEntryBasename(entry.name) ?: return@firstOrNull false
             base.equals("base-master.apk", ignoreCase = true) ||
                 base.equals("$packageName.apk", ignoreCase = true)
         }
         ?: apkEntries.filter { entry ->
-            val base = normalizedEntryBasename(entry.name)
+            val base = normalizedEntryBasename(entry.name) ?: return@filter false
             base.contains("base", ignoreCase = true) ||
                 base.startsWith(packageName, ignoreCase = true)
         }.maxByOrNull { it.size }
@@ -1277,6 +1279,19 @@ private fun resolveOutputPath(path: String): File {
 private fun sha256Hex(bytes: ByteArray): String {
     val digest = MessageDigest.getInstance("SHA-256").digest(bytes)
     return digest.joinToString("") { String.format(java.util.Locale.ROOT, "%02x", it) }
+}
+
+private fun sha256FileHex(file: File): String {
+    val md = MessageDigest.getInstance("SHA-256")
+    val buffer = ByteArray(8192)
+    file.inputStream().use { input ->
+        while (true) {
+            val read = input.read(buffer)
+            if (read <= 0) break
+            md.update(buffer, 0, read)
+        }
+    }
+    return md.digest().joinToString("") { String.format(java.util.Locale.ROOT, "%02x", it) }
 }
 
 private fun writeDexDigestFile(file: File, content: String) {

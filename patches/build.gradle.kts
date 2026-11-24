@@ -78,6 +78,9 @@ tasks {
         if (project.hasProperty("dexDigest")) {
             systemProperty("dexDigest", project.property("dexDigest").toString())
         }
+        if (project.hasProperty("apkDigestEnforce")) {
+            systemProperty("apkDigestEnforce", project.property("apkDigestEnforce").toString())
+        }
         if (project.hasProperty("patchOptions")) {
             systemProperty("patchOptions", project.property("patchOptions").toString())
         }
@@ -91,6 +94,7 @@ tasks {
         System.getProperty("allowVersionMismatch")?.let { systemProperty("allowVersionMismatch", it) }
         System.getProperty("slowPatchSeconds")?.let { systemProperty("slowPatchSeconds", it) }
         System.getProperty("dexDigest")?.let { systemProperty("dexDigest", it) }
+        System.getProperty("apkDigestEnforce")?.let { systemProperty("apkDigestEnforce", it) }
     }
 
     jar {
