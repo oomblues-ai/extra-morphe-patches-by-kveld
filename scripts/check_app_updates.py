@@ -1220,6 +1220,11 @@ class TestUpdateChecker(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmpdir:
             temp_constants = Path(tmpdir) / "Constants.kt"
             constants_content = resolve_default_constants_path().read_text(encoding="utf-8")
+            constants_content = re.sub(
+                r'const val XIAOMI_EARBUDS_TARGET_VERSION = "[^"]+"',
+                'const val XIAOMI_EARBUDS_TARGET_VERSION = "1.38.0i"',
+                constants_content,
+            )
             temp_constants.write_text(constants_content, encoding="utf-8")
 
             phantom_html = """
