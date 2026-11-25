@@ -35,9 +35,9 @@ jobs:
           GITEA_API_URL: ${{ github.server_url }}/api/v1
         run: python3 scripts/sync_update_issues.py
 
-      - name: Fail when an upstream version could not be determined
+      - name: Fail when the update check could not determine or mismatched a version
         if: steps.update_check.outcome == 'failure'
         run: |
-          echo "[ERROR] One or more upstream versions could not be determined; see the 'Run update check' step."
-          echo "A silent 'unknown' hides real updates, so this run is reported as failed."
+          echo "[ERROR] The update check did not pass; see the 'Run update check' step."
+          echo "An undetermined upstream version hides real updates, and a target newer than the version Piko supports drifts from the patch set this repository complements; both fail this run on purpose."
           exit 1

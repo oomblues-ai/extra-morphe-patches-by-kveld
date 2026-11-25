@@ -23,6 +23,8 @@ from unittest.mock import MagicMock, patch
 
 USER_AGENT = "Discordbot/2.0; +https://discordapp.com"
 
+STATUS_AHEAD_OF_AUTHORITY = "ahead-of-authority"
+
 HTTP_TIMEOUT_SECONDS = 25
 HTTP_MAX_RETRIES = 3
 HTTP_RETRY_BACKOFF_FACTOR = 1.5
@@ -893,6 +895,54 @@ def extract_github_version(
     return None
 
 
+def flag_authority_mismatch(
+    status: str,
+    source_type: str,
+    local_version: str,
+    remote_version: str,
+) -> str:
+    """Return `ahead-of-authority` when the target is newer than the supported version.
+
+    Only external version authorities (the `piko` source) support that verdict:
+    for every other source the newest upstream release is the target, so being
+    ahead of it cannot happen and the comparison result is returned unchanged.
+    """
+    if source_type != "piko" or status != "current":
+        return status
+    if compare_versions(remote_version, local_version) == "update-available":
+        return STATUS_AHEAD_OF_AUTHORITY
+    return status
+
+
+def report_authority_mismatch(
+    status: str,
+    app_name: str,
+    local_version: str,
+    source_name: str,
+    remote_version: str,
+) -> None:
+    """Warn loudly when the local target is newer than the version the authority supports."""
+    if status != STATUS_AHEAD_OF_AUTHORITY:
+        return
+    print(
+        f"[WARN] {app_name}: local {local_version} is ahead of the version "
+        f"{source_name} supports ({remote_version}); align the target with it",
+        file=sys.stderr,
+    )
+
+
+def collect_status_failures(
+    results: List[Dict[str, Any]],
+    status: str,
+    message: str,
+) -> List[str]:
+    """Return the app names in one failing status and report them when there are any."""
+    names = [entry["name"] for entry in results if entry["status"] == status]
+    if names:
+        print(f"[ERROR] {message}: {', '.join(names)}", file=sys.stderr)
+    return names
+
+
 def run_update_checks(
     constants_path: Path,
     fetch_fn: Optional[Callable[[str], Optional[str]]] = None,
@@ -974,6 +1024,9 @@ def run_update_checks(
             status = "unknown"
         else:
             status = compare_versions(local_version, remote_version)
+            status = flag_authority_mismatch(
+                status, source_type, local_version, remote_version
+            )
 
         download_url = ""
         variant_match = spec.get("variant_match")
@@ -1007,6 +1060,9 @@ def run_update_checks(
         display_remote = remote_version if remote_version else "unknown"
         print(
             f"[UPDATE-CHECK] {app_name}: local={local_version} remote={display_remote} status={status}"
+        )
+        report_authority_mismatch(
+            status, app_name, local_version, source_name, display_remote
         )
 
         results.append(
@@ -1876,6 +1932,55 @@ class TestUpdateChecker(unittest.TestCase):
             )
         )
 
+    def test_flag_authority_mismatch(self) -> None:
+        """Verify only a piko target that is newer than the supported version is flagged."""
+        self.assertEqual(
+            flag_authority_mismatch(
+                "current", "piko", "457.0.0.55.73", "456.0.0.53.78"
+            ),
+            STATUS_AHEAD_OF_AUTHORITY,
+        )
+        self.assertEqual(
+            flag_authority_mismatch(
+                "update-available", "piko", "455.0.0.53.78", "456.0.0.53.78"
+            ),
+            "update-available",
+        )
+        self.assertEqual(
+            flag_authority_mismatch("current", "piko", "456.0.0.53.78", "456.0.0.53.78"),
+            "current",
+        )
+        self.assertEqual(
+            flag_authority_mismatch("current", "apkmirror", "20.3.0", "20.2.0"),
+            "current",
+        )
+
+    def test_run_update_checks_flags_ahead_of_piko(self) -> None:
+        """Verify a piko-backed app whose target is newer ends in the mismatch status."""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            temp_constants = Path(tmpdir) / "Constants.kt"
+            temp_constants.write_text(
+                'const val TWITTER_TARGET_VERSION = "12.45.1-prod.01"\n',
+                encoding="utf-8",
+            )
+
+            def fake_fetch(url: str) -> Optional[str]:
+                if "raw.githubusercontent.com/crimera/piko" in url:
+                    return 'AppTarget(version = "12.43.0-prod.01")'
+                return None
+
+            results = run_update_checks(temp_constants, fetch_fn=fake_fetch)
+            twitter_res = next(r for r in results if r["id"] == "twitter")
+            self.assertEqual(twitter_res["status"], STATUS_AHEAD_OF_AUTHORITY)
+            self.assertEqual(
+                collect_status_failures(
+                    results,
+                    STATUS_AHEAD_OF_AUTHORITY,
+                    "Local target is newer than the version the external patch set supports",
+                ),
+                ["Twitter"],
+            )
+
 
 
 def main() -> int:
@@ -1934,13 +2039,16 @@ def main() -> int:
         out_path.write_text(json.dumps(report_data, indent=2), encoding="utf-8")
         print(f"[INFO] Saved JSON report to {args.json_path}")
 
-    unresolved = [entry["name"] for entry in results if entry["status"] == "unknown"]
-    if unresolved:
-        print(
-            "[ERROR] Upstream version could not be determined for: "
-            f"{', '.join(unresolved)}",
-            file=sys.stderr,
-        )
+    if collect_status_failures(
+        results, "unknown", "Upstream version could not be determined for"
+    ):
+        return 1
+
+    if collect_status_failures(
+        results,
+        STATUS_AHEAD_OF_AUTHORITY,
+        "Local target is newer than the version the external patch set supports",
+    ):
         return 1
 
     return 0
