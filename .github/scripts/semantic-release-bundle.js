@@ -45,6 +45,28 @@ function log(context, message, ...args) {
   }
 }
 
+// semantic-release calls hideSensitive() on the generated notes with the whole
+// process environment, and that filter treats every variable whose name matches
+// token|password|credential|secret|private|key|auth|webhook as a secret,
+// replacing its value with this placeholder. A variable such as GIT_AUTHOR_NAME
+// (which matches "auth") therefore rewrites the repository owner inside every
+// changelog link. Publishing that would ship broken links to every patch
+// client, so the release aborts instead of writing a corrupted changelog.
+const SECRET_PLACEHOLDER = '[secure]';
+
+function assertNoMaskedSecret(notes) {
+  if (!notes.includes(SECRET_PLACEHOLDER)) {
+    return;
+  }
+
+  throw new Error(
+    `[Bundle] Release notes contain ${SECRET_PLACEHOLDER}: semantic-release masked a value ` +
+      'because an environment variable whose name looks like a secret carries it. Set the ' +
+      'release identity with git config instead of GIT_AUTHOR_NAME/GIT_AUTHOR_EMAIL, and rename ' +
+      'any other secret-looking variable whose value appears in the notes.'
+  );
+}
+
 let verified = false;
 
 async function verifyConditions(pluginConfig = {}, context) {
@@ -78,6 +100,7 @@ async function prepare(pluginConfig = {}, context = {}) {
     return;
   }
 
+  assertNoMaskedSecret(notes);
   const { changelogFile, changelogTitle, releaseJson } = resolveConfig(pluginConfig);
   const changelogPath = path.resolve(cwd || process.cwd(), changelogFile);
 

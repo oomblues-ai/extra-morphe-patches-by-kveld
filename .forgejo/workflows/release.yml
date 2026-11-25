@@ -47,11 +47,15 @@ jobs:
           GIT_CREDENTIALS: ${{ github.token }}
           FORGEJO_SERVER_URL: ${{ github.server_url }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-          GIT_AUTHOR_NAME: ${{ github.actor }}
-          GIT_AUTHOR_EMAIL: ${{ github.actor }}@kvkdns.org
-          GIT_COMMITTER_NAME: ${{ github.actor }}
-          GIT_COMMITTER_EMAIL: ${{ github.actor }}@kvkdns.org
         run: |
+          # The release commit identity comes from git config, never from
+          # GIT_AUTHOR_NAME/GIT_AUTHOR_EMAIL: semantic-release treats every
+          # variable whose name matches token|password|credential|secret|private|
+          # key|auth|webhook as a secret and replaces its value with [secure] in
+          # the release notes. "GIT_AUTHOR_NAME" matches "auth", so exporting it
+          # rewrote the repository owner in every changelog link.
+          git config user.name "${{ github.actor }}"
+          git config user.email "${{ github.actor }}@kvkdns.org"
           OUT="${GITHUB_OUTPUT:-${FORGEJO_OUTPUT:?no output file}}"
           OLD_HEAD=$(git rev-parse HEAD)
           npx semantic-release --noCi
