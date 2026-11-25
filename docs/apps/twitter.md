@@ -15,7 +15,7 @@ UI and debloating patches were removed because Piko-NewX covers them; this repos
 | **Target Version** | `Single pinned version (see README Patch Catalog)` |
 | **Target Package Format** | APKM |
 | **Primary Architecture** | `arm64-v8a` |
-| **Target Version Authority** | Piko NewX (`crimera/piko` `dev`, `newx` `Constants.kt`): the checker reports the highest version Piko declares, not the newest upstream release, and fails the run when the local target is newer than that version |
+| **Target Version Authority** | Piko NewX (`crimera/piko` `dev`, `newx` `Constants.kt`): the checker reports the highest version Piko declares, not the newest upstream release, and files a version drift issue plus a failing run when the local target is newer than that version |
 | **Authoritative Source** | APKMirror |
 | **Download Target** | [X (arm64-v8a, 480-640dpi)](https://www.apkmirror.com/apk/x-corp/x/) |
 

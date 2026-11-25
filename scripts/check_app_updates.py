@@ -364,6 +364,30 @@ def format_issue_body(
     return "\n".join(body_lines) + "\n"
 
 
+def format_drift_issue_title(app_name: str, local_ver: str, remote_ver: str) -> str:
+    """Format the issue title for a target that is newer than the supported version."""
+    return f"Version drift: {app_name} {local_ver} ahead of {remote_ver}"
+
+
+def format_drift_issue_body(
+    local_ver: str,
+    remote_ver: str,
+    source_name: str,
+    source_url: str,
+    download_url: str = "",
+) -> str:
+    """Format the issue body for a target that is newer than the supported version."""
+    body_lines = [
+        f"Current supported version: {local_ver}",
+        f"Version {source_name} supports: {remote_ver}",
+        "The target is newer than the version the patch set this repository complements supports.",
+        f"Source link: {source_url}",
+    ]
+    if download_url:
+        body_lines.append(f"Direct download: {download_url}")
+    return "\n".join(body_lines) + "\n"
+
+
 def is_version_ignored(version: str, patterns: Optional[List[str]]) -> bool:
     """Check if version matches any ignore regex pattern."""
     if not version or not patterns:
@@ -1056,7 +1080,7 @@ def run_update_checks(
                 if matched_dl:
                     download_url = matched_dl
         if (
-            status == "update-available"
+            status in ("update-available", STATUS_AHEAD_OF_AUTHORITY)
             and source_type == "piko"
             and variant_match
             and remote_version
@@ -2003,6 +2027,27 @@ class TestUpdateChecker(unittest.TestCase):
                 ),
                 ["Twitter"],
             )
+
+    def test_drift_issue_formatting(self) -> None:
+        """Verify the drift issue title and body name both versions and the authority."""
+        self.assertEqual(
+            format_drift_issue_title("Instagram", "457.0.0.55.73", "456.0.0.53.78"),
+            "Version drift: Instagram 457.0.0.55.73 ahead of 456.0.0.53.78",
+        )
+        body = format_drift_issue_body(
+            "457.0.0.55.73",
+            "456.0.0.53.78",
+            "Piko",
+            "https://github.com/crimera/piko",
+            "https://example.com/download",
+        )
+        self.assertIn("Version Piko supports: 456.0.0.53.78", body)
+        self.assertIn("Direct download: https://example.com/download", body)
+        self.assertIn("Current supported version: 457.0.0.55.73", body)
+        self.assertNotIn(
+            "Direct download:",
+            format_drift_issue_body("457.0.0.55.73", "456.0.0.53.78", "Piko", "u"),
+        )
 
 
 

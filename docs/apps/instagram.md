@@ -13,7 +13,7 @@ Technical documentation and patch catalog for Instagram on Android.
 | **Target Version** | `Single pinned version (see README Patch Catalog)` |
 | **Target Package Format** | APKM |
 | **Primary Architecture** | `arm64-v8a` |
-| **Target Version Authority** | Piko (`crimera/piko` `dev`, Instagram `Constants.kt`): the checker reports the version Piko declares, not the newest upstream release, and fails the run when the local target is newer than that version |
+| **Target Version Authority** | Piko (`crimera/piko` `dev`, Instagram `Constants.kt`): the checker reports the version Piko declares, not the newest upstream release, and files a version drift issue plus a failing run when the local target is newer than that version |
 | **Authoritative Source** | APKMirror |
 | **Download Target** | [Instagram (arm64-v8a, 480-640dpi)](https://www.apkmirror.com/apk/instagram/instagram-instagram/) |
 

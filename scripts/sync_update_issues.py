@@ -19,7 +19,10 @@ sys.path.insert(0, str(REPO_ROOT / ".github" / "scripts"))
 from forge_api import request_json
 from repo_slug import git_remote_slug
 from scripts.check_app_updates import (
+    STATUS_AHEAD_OF_AUTHORITY,
     compare_versions,
+    format_drift_issue_body,
+    format_drift_issue_title,
     format_issue_body,
     format_issue_title,
     parse_version,
@@ -130,6 +133,12 @@ def matches_app_title(title: str, app_name: str) -> bool:
     return bool(re.search(pattern, title.strip(), re.IGNORECASE))
 
 
+def matches_drift_title(title: str, app_name: str) -> bool:
+    """Check if an issue title reports a target that is newer than the supported version."""
+    pattern = rf"^Version drift:\s+{re.escape(app_name)}\s+\S+\s+ahead of\s+\S+$"
+    return bool(re.search(pattern, title.strip(), re.IGNORECASE))
+
+
 def parse_issue_remote_version(title: str) -> Optional[str]:
     """Parse remote version candidate from issue title."""
     if "->" not in title:
@@ -213,6 +222,46 @@ def sync_issue_if_title_differs(repo: str, num: int, current_title: str, app: di
         update_existing_issue(repo, num, app)
 
 
+def drift_issue_payload(app: dict) -> dict:
+    """Build the title and body of a version drift issue."""
+    return {
+        "title": format_drift_issue_title(
+            app["name"], app["local_version"], app["remote_version"]
+        ),
+        "body": format_drift_issue_body(
+            app["local_version"],
+            app["remote_version"],
+            app.get("source_name") or "the upstream patch set",
+            app["source_url"],
+            app.get("download_url", ""),
+        ),
+    }
+
+
+def create_drift_issue(repo: str, app: dict, label_id: int) -> None:
+    """Create an issue for a target that is newer than the supported version."""
+    payload = drift_issue_payload(app)
+    payload["labels"] = [label_id]
+    res = api_call(f"repos/{repo}/issues", method="POST", data=payload)
+    num = res.get("number", "") if isinstance(res, dict) else ""
+    print(f"[INFO] Created version drift issue #{num} for {app['name']}: {payload['title']}")
+
+
+def update_drift_issue(repo: str, issue_num: int, app: dict) -> None:
+    """Synchronize an existing drift issue with the reported versions."""
+    payload = drift_issue_payload(app)
+    api_call(f"repos/{repo}/issues/{issue_num}", method="PATCH", data=payload)
+    print(f"[INFO] Updated version drift issue #{issue_num}: {payload['title']}")
+
+
+def close_drift_issue(repo: str, issue_num: int, local_ver: str) -> None:
+    """Close a drift issue once the target matches the supported version again."""
+    comment = f"Target {local_ver} is aligned with the version the external patch set supports."
+    api_call(f"repos/{repo}/issues/{issue_num}/comments", method="POST", data={"body": comment})
+    api_call(f"repos/{repo}/issues/{issue_num}", method="PATCH", data={"state": "closed"})
+    print(f"[INFO] Closed version drift issue #{issue_num} (aligned on {local_ver}).")
+
+
 def handle_current_issue(repo: str, issue: dict, app: dict) -> None:
     """Close open issue for an app that is already up to date."""
     num = issue.get("number")
@@ -283,17 +332,47 @@ def matching_app_issues(open_issues: list[dict], app: dict) -> list[dict]:
     return [i for i in open_issues if matches_app_title(i.get("title", ""), app["name"])]
 
 
-def process_app(repo: str, app: dict, open_issues: list[dict], label_id: int) -> None:
-    """Process single app update entry."""
-    status = app.get("status")
-    if status not in ("update-available", "current"):
+def drift_app_issues(open_issues: list[dict], app: dict) -> list[dict]:
+    """Return the open drift issues that track this app."""
+    return [i for i in open_issues if matches_drift_title(i.get("title", ""), app["name"])]
+
+
+def close_aligned_drift_issues(repo: str, app: dict, open_issues: list[dict]) -> None:
+    """Close drift issues once the target no longer runs ahead of the supported version."""
+    for issue in drift_app_issues(open_issues, app):
+        close_drift_issue(repo, int(issue.get("number", 0)), app["local_version"])
+
+
+def process_drift_app(repo: str, app: dict, open_issues: list[dict], label_id: int) -> None:
+    """Create or refresh the drift issue of an app whose target is ahead of the authority."""
+    matching = deduplicate_matching_issues(repo, drift_app_issues(open_issues, app))
+    if not matching:
+        create_drift_issue(repo, app, label_id)
         return
+    update_drift_issue(repo, int(matching[0].get("number", 0)), app)
+
+
+def process_standard_app(
+    repo: str, app: dict, status: str, open_issues: list[dict], label_id: int
+) -> None:
+    """Handle the update-available and current statuses of one app."""
+    close_aligned_drift_issues(repo, app, open_issues)
     matching = deduplicate_matching_issues(repo, matching_app_issues(open_issues, app))
     if status == "current":
         for issue in matching:
             handle_current_issue(repo, issue, app)
         return
     process_update_app(repo, app, matching, label_id)
+
+
+def process_app(repo: str, app: dict, open_issues: list[dict], label_id: int) -> None:
+    """Process single app update entry."""
+    status = app.get("status")
+    if status == STATUS_AHEAD_OF_AUTHORITY:
+        process_drift_app(repo, app, open_issues, label_id)
+        return
+    if status in ("update-available", "current"):
+        process_standard_app(repo, app, status, open_issues, label_id)
 
 
 def main() -> None:
