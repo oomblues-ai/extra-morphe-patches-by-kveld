@@ -54,35 +54,74 @@ def api_call(
         sys.exit(1)
 
 
-def find_label_id(labels: Any, name: str) -> int:
-    """Find label ID by name in API label list."""
+APP_UPDATE_LABEL = "app-update"
+
+
+def find_label_id(labels: Any, name: str) -> Optional[int]:
+    """Find a label ID by name in an API label list, or None when it is absent."""
     if isinstance(labels, list):
         for lbl in labels:
             if lbl.get("name") == name and "id" in lbl:
                 return int(lbl["id"])
-    print(f"[ERROR] Label '{name}' not found.", file=sys.stderr)
-    sys.exit(1)
+    return None
 
 
-def ensure_app_update_label(repo: str) -> int:
-    """Ensure app-update label exists and return its ID."""
+def list_repo_labels(repo: str) -> Any:
+    """Fetch the repository label list."""
+    return api_call(f"repos/{repo}/labels?limit=100")
+
+
+def create_app_update_label(repo: str) -> Optional[int]:
+    """Create the app-update label and return its ID, or None when it is still absent."""
     payload = {
-        "name": "app-update",
+        "name": APP_UPDATE_LABEL,
         "color": "0E8A16",
         "description": "Upstream app update available",
     }
     created = api_call(f"repos/{repo}/labels", method="POST", data=payload, allow_conflict=True)
-    if created and isinstance(created, dict) and "id" in created:
+    if isinstance(created, dict) and "id" in created:
         return int(created["id"])
-    labels = api_call(f"repos/{repo}/labels")
-    return find_label_id(labels, "app-update")
+    return find_label_id(list_repo_labels(repo), APP_UPDATE_LABEL)
+
+
+def ensure_app_update_label(repo: str) -> int:
+    """Return the app-update label ID, creating the label only when it is absent.
+
+    Forgejo creates a second label with the same name (HTTP 201) instead of
+    reporting a conflict, and a duplicated name breaks the server-side
+    `labels=` issue filter, so the label must never be created twice.
+    """
+    existing = find_label_id(list_repo_labels(repo), APP_UPDATE_LABEL)
+    if existing is not None:
+        return existing
+    created = create_app_update_label(repo)
+    if created is None:
+        print(f"[ERROR] Could not create or locate '{APP_UPDATE_LABEL}' label in {repo}", file=sys.stderr)
+        sys.exit(1)
+    return created
+
+
+ISSUE_PAGE_SIZE = 50
 
 
 def fetch_open_update_issues(repo: str) -> list[dict]:
-    """Fetch open issues with app-update label."""
-    endpoint = f"repos/{repo}/issues?state=open&type=issues&labels=app-update&limit=50"
-    res = api_call(endpoint)
-    return res if isinstance(res, list) else []
+    """Fetch every open issue, following pagination.
+
+    Update issues are matched by title in matches_app_title and never by the
+    server-side `labels=` filter: Forgejo resolves that filter by exact label
+    name and returns an empty list when the name is duplicated, which hid every
+    open update issue and let each run file a fresh duplicate.
+    """
+    issues: list[dict] = []
+    page = 1
+    while True:
+        endpoint = f"repos/{repo}/issues?state=open&type=issues&limit={ISSUE_PAGE_SIZE}&page={page}"
+        res = api_call(endpoint)
+        batch = res if isinstance(res, list) else []
+        issues.extend(batch)
+        if len(batch) < ISSUE_PAGE_SIZE:
+            return issues
+        page += 1
 
 
 def matches_app_title(title: str, app_name: str) -> bool:
@@ -220,12 +259,36 @@ def process_update_app(repo: str, app: dict, matching: list[dict], label_id: int
         create_update_issue(repo, app, label_id)
 
 
+def close_duplicate_issue(repo: str, num: int, kept_num: int) -> None:
+    """Close a duplicate update issue that repeats an already tracked app."""
+    comment = f"Duplicate of #{kept_num}; tracking continues there."
+    api_call(f"repos/{repo}/issues/{num}/comments", method="POST", data={"body": comment})
+    api_call(f"repos/{repo}/issues/{num}", method="PATCH", data={"state": "closed"})
+    print(f"[INFO] Closed duplicate issue #{num} of #{kept_num}.")
+
+
+def deduplicate_matching_issues(repo: str, matching: list[dict]) -> list[dict]:
+    """Keep the oldest matching issue and close the rest as duplicates."""
+    ordered = sorted(matching, key=lambda issue: int(issue.get("number", 0)))
+    if len(ordered) <= 1:
+        return ordered
+    kept_num = int(ordered[0].get("number", 0))
+    for issue in ordered[1:]:
+        close_duplicate_issue(repo, int(issue.get("number", 0)), kept_num)
+    return ordered[:1]
+
+
+def matching_app_issues(open_issues: list[dict], app: dict) -> list[dict]:
+    """Return the open issues whose title tracks this app."""
+    return [i for i in open_issues if matches_app_title(i.get("title", ""), app["name"])]
+
+
 def process_app(repo: str, app: dict, open_issues: list[dict], label_id: int) -> None:
     """Process single app update entry."""
     status = app.get("status")
     if status not in ("update-available", "current"):
         return
-    matching = [i for i in open_issues if matches_app_title(i.get("title", ""), app["name"])]
+    matching = deduplicate_matching_issues(repo, matching_app_issues(open_issues, app))
     if status == "current":
         for issue in matching:
             handle_current_issue(repo, issue, app)
