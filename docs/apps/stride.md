@@ -38,6 +38,12 @@ The authoritative patch catalog with descriptions and options is generated in RE
   - *Objective*: Allow license key activation and background re-verification to succeed offline without contacting the remote entitlement worker.
   - *How*: Intercepts the HTTP client routine matching the entitlement endpoint (`Lac/i;->b`) to return a synthetic HTTP 200 `Pair` containing `{"token":"stride_offline_token"}`, and intercepts the ECDSA verifier (`Lac/i;->e` matching `"SHA256withECDSA"`) to return a valid token object with an extended expiration timestamp.
 
+### C. Telemetry & Usage Reporting Suppression
+
+- **Disable Telemetry**:
+  - *Objective*: Eliminate Firebase Analytics initialization on launch and prevent background `UsageCheckIn` session/heartbeat reporting.
+  - *How*: Removes the `FirebaseAnalytics.getInstance` invocation from `StrideApp.onCreate()V`, overrides the `UsageCheckIn` endpoint resolver (`Lyc/o;->a`) to return an empty string (skipping `ProcessLifecycleOwner` registration and the 5-minute heartbeat timer), and replaces both the check-in dispatcher (`Lyc/o;->c`) and the `/api/checkin` worker with `return-void`.
+
 ---
 
 ## 4. Known Limitations
