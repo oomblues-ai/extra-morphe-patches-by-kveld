@@ -1,0 +1,46 @@
+# Stride Patches Guide
+
+Technical documentation and patch catalog for Stride (`com.vythera.stride`) on Android.
+
+---
+
+## 1. Target & Compatibility
+
+| Property | Value |
+| :--- | :--- |
+| **Target App** | Stride |
+| **Package Name** | `com.vythera.stride` |
+| **Target Version** | `Single pinned version (see README Patch Catalog)` |
+| **Target Package Format** | APK (standalone direct release) |
+| **Primary Architecture** | universal (`arm64-v8a` / `armeabi-v7a` / `x86` / `x86_64`) |
+| **Download Target** | [GitHub Releases](https://github.com/NikhilKain/stride/releases) (`com.vythera.stride`) |
+| **Authoritative Source** | GitHub Releases |
+
+---
+
+## 2. Applied Patches Catalog
+
+The authoritative patch catalog with descriptions and options is generated in README.md from the built .mpp; see also patches-list.json.
+
+---
+
+## 3. Technical Breakdown
+
+### A. Pro Entitlement Layer
+
+- **Unlock Pro**:
+  - *Objective*: Unlock Stride Pro features (themes, retro skin, liquid glass, streak freeze, island overlay, custom challenge goals) locally without requiring server verification.
+  - *How*: Locates the `StridePrefs` data class by its `"licenseKey"` and `"gsPreset"` markers, resolves the zero-argument boolean `isPro` predicate (`Lhc/m;->e()Z` in the current target), and replaces its body with `const/4 v0, 0x1; return v0`.
+
+---
+
+## 4. Known Limitations
+
+- **Firebase Component Discovery**: `FirebaseInitProvider` in `AndroidManifest.xml` continues to initialize Firebase Crashlytics and Firebase Sessions at process launch; stripping `FirebaseAnalytics.getInstance` suppresses explicit application-level analytics initialization only.
+- **User-Initiated Links**: Help, Telegram, and feedback actions triggered explicitly by user taps remain intact.
+
+---
+
+## 5. Canonical Universal Patches
+
+Generic resource slimming and device optimization patches are provided by the universal patches in the canonical collection [kveld-morphe-patches](https://git.kvkdns.org/kveld9/kveld-morphe-patches): `Remove Unused Screen Sizes` and `Remove Extra Languages`. Add that source in Morphe Manager alongside this one to use them; universal patches apply to any APK, including Stride.

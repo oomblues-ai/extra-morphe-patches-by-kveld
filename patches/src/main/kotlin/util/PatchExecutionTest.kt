@@ -202,6 +202,20 @@ enum class TargetApp(
         referenceSha256 = Constants.IBIS_PAINT_INPUT_SHA256,
         splitMergeMode = SplitMergeMode.FULL_BUNDLE,
     ),
+    STRIDE(
+        id = "stride",
+        appName = "Stride",
+        packageName = Constants.STRIDE_PACKAGE_NAME,
+        candidateFilenames = listOf(
+            "com.vythera.stride_${Constants.STRIDE_TARGET_VERSION}.apk",
+            "Stride-${Constants.STRIDE_TARGET_VERSION}.apk",
+            "Stride-1.0.16-Feedback-Loop.apk",
+            "stride.apk",
+        ),
+        filePattern = Regex("(?i).*stride.*\\.$APK_OR_SPLIT_EXT$"),
+        patchDirectoryPart = "stride",
+        referenceSha256 = Constants.STRIDE_INPUT_SHA256,
+    ),
     ;
 
     companion object {

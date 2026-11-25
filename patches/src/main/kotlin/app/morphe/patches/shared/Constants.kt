@@ -200,4 +200,21 @@ object Constants {
             )
         )
     )
+
+    const val STRIDE_PACKAGE_NAME = "com.vythera.stride"
+    const val STRIDE_TARGET_VERSION = "1.0.16-direct"
+    const val STRIDE_INPUT_SHA256 = "9784511bdb2b9e63dbeb6dfeacd5b8d8c8f1205039057f385fabe50437bd1f97"
+
+    val COMPATIBILITY_STRIDE = Compatibility(
+        name = "Stride",
+        packageName = STRIDE_PACKAGE_NAME,
+        apkFileType = ApkFileType.APK,
+        appIconColor = 0x4CAF50,
+        targets = listOf(
+            AppTarget(
+                version = STRIDE_TARGET_VERSION,
+                description = "Download $STRIDE_PACKAGE_NAME v$STRIDE_TARGET_VERSION (APK) from GitHub Releases",
+            )
+        )
+    )
 }

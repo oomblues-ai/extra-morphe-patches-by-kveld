@@ -322,6 +322,7 @@ To use them, add `kveld9/kveld-morphe-patches` as a second source in Morphe Mana
 | SUBE | [Guide](docs/apps/sube.md) |
 | SD Maid SE | [Guide](docs/apps/sdmse.md) |
 | IbisPaint X | [Guide](docs/apps/ibispaint.md) |
+| Stride | [Guide](docs/apps/stride.md) |
 
 <p align="center"><a href="#top"><b>&uarr; Back to top</b></a></p>
 
