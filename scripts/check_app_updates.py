@@ -202,6 +202,17 @@ APP_SPECS: List[Dict[str, Any]] = [
         "source_url": "https://apkcube.com/ibis-paint-x/jp.ne.ibis.ibispaintx.app",
         "allow_beta": False,
     },
+    {
+        "id": "stride",
+        "name": "Stride",
+        "package_name": "com.vythera.stride",
+        "constant_key": "STRIDE_TARGET_VERSION",
+        "run_patch_test_id": "stride",
+        "source_type": "github",
+        "source_name": "GitHub",
+        "source_url": "https://github.com/NikhilKain/stride/releases",
+        "allow_beta": False,
+    },
 ]
 
 # Build dependencies (toolchain components, not apps)
@@ -1323,6 +1334,18 @@ class TestUpdateChecker(unittest.TestCase):
         """
         ver = extract_github_version(fixture_html, allow_beta=True)
         self.assertEqual(ver, "2.2.2-rc0")
+
+    def test_github_extraction_stride(self) -> None:
+        """Verify GitHub extracts Stride release tag and compares -direct targets."""
+        fixture_html = """
+        <div class="repository-content">
+          <a href="/NikhilKain/stride/releases/tag/v1.0.16">v1.0.16</a>
+        </div>
+        """
+        ver = extract_github_version(fixture_html, allow_beta=False)
+        self.assertEqual(ver, "1.0.16")
+        self.assertEqual(compare_versions("1.0.16-direct", "1.0.16"), "current")
+        self.assertEqual(compare_versions("1.0.16-direct", "1.0.17"), "update-available")
 
     def test_extract_latest_stable_github_tag(self) -> None:
         """Verify extraction of latest stable tag excluding prereleases and asset names."""
