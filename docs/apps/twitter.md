@@ -19,6 +19,12 @@ UI and debloating patches were removed because Piko-NewX covers them; this repos
 | **Authoritative Source** | APKMirror |
 | **Download Target** | [X (arm64-v8a, 480-640dpi)](https://www.apkmirror.com/apk/x-corp/x/) |
 
+### Version Policy (Piko NewX)
+
+The target follows the highest version Piko declares for the new X app in `crimera/piko` (branch `dev`, `patches/src/main/kotlin/app/crimera/patches/newx/utils/Constants.kt`), not the newest APK release. The legacy `twitter/` tree pins the older 12.19 line and is not the authority for this target. This repository ships the complementary patch set that runs on top of Piko's build, so moving past Piko's target means patching a build the patch set it complements does not support.
+
+`scripts/check_app_updates.py` reports Piko's version as the remote version, files a `Version drift` issue labeled `app-update` and fails the update-check run when the local target is newer, and resolves the APKMirror direct download of that exact version. Bumping X is therefore a response to Piko moving, never to a new upstream release.
+
 ---
 
 ## 2. Applied Patches Catalog

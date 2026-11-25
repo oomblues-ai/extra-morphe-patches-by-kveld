@@ -64,7 +64,7 @@
 
 ![](images/divider-purple.svg)
 
-Each app targets exactly one version, the latest supported release. See the [Patch Catalog](#patch-catalog) for the per-app supported version. Each [Application Guide](#application-guides) (section 1, Target & Compatibility) carries the package name, variant, and download source; always use the exact version listed in the Patch Catalog.
+Each app targets exactly one version. Instagram and X follow the version declared by the Piko patch set they complement, so their target is the newest release Piko supports, not the newest release the app ships; every other app follows the newest upstream release. See the [Patch Catalog](#patch-catalog) for the per-app supported version. Each [Application Guide](#application-guides) (section 1, Target & Compatibility) carries the package name, variant, download source, and, where it applies, the version authority; always use the exact version listed in the Patch Catalog.
 
 <p align="center"><a href="#top"><b>&uarr; Back to top</b></a></p>
 

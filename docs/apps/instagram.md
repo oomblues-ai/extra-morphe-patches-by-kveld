@@ -17,6 +17,12 @@ Technical documentation and patch catalog for Instagram on Android.
 | **Authoritative Source** | APKMirror |
 | **Download Target** | [Instagram (arm64-v8a, 480-640dpi)](https://www.apkmirror.com/apk/instagram/instagram-instagram/) |
 
+### Version Policy (Piko)
+
+The target follows the version Piko declares for Instagram in `crimera/piko` (branch `dev`, `patches/src/main/kotlin/app/crimera/patches/instagram/utils/Constants.kt`), not the newest APK release. This repository ships the complementary patch set that runs on top of Piko's build, so moving past Piko's target means patching a build the patch set it complements does not support.
+
+`scripts/check_app_updates.py` reports Piko's version as the remote version, files a `Version drift` issue labeled `app-update` and fails the update-check run when the local target is newer, and resolves the APKMirror direct download of that exact version. Bumping Instagram is therefore a response to Piko moving, never to a new upstream release.
+
 ---
 
 ## 2. Applied Patches Catalog
