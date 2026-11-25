@@ -40,11 +40,11 @@ APP_SPECS: List[Dict[str, Any]] = [
     #     "name": "My App",                         # 2. Display name shown in logs, issue titles, and alerts
     #     "package_name": "com.example.app",        # 3. Android application package name
     #     "constant_key": "MY_APP_TARGET_VERSION",  # 4. Target version constant defined in Constants.kt
-    #     "source_type": "apkpure",                 # 5. Upstream host type: "apkpure", "apkcube", "apkmirror" or "github"
+    #     "source_type": "apkpure",                 # 5. Upstream host type: "apkpure", "apkcube", "apkmirror", "github" or "piko"
     #     "source_name": "APKPure",                 # 6. Display name of upstream host, must match the entry's source
     #     "source_url": "https://apkpure.com/slug/com.example.app",  # 7. Canonical listing URL (HTTP 200 verified live)
     #     "allow_beta": False,                      # Pre-release filter (typically False for stable patch releases)
-    #     # Optional keys: "path_prefix" (required for apkmirror; release- vs directory-level prefix both work), "run_patch_test_id" (defaults to id), "version_ignore_patterns" (regex list to skip abandoned lines), "variant_match" (dict with arch, dpi, type for exact variant download URL resolution); no entry uses require_variant_marker (mechanism absent in this copy)
+    #     # Optional keys: "path_prefix" (required for apkmirror; release- vs directory-level prefix both work), "run_patch_test_id" (defaults to id), "version_ignore_patterns" (regex list to skip abandoned lines), "variant_match" (dict with arch, dpi, type for exact variant download URL resolution), "piko_constants_url" (piko only: raw Kotlin file that declares the supported version), "download_source_url" (piko only: listing page used only to build the direct download link of that exact version); no entry uses require_variant_marker (mechanism absent in this copy)
     # },
     # ==============================================================================
     {
@@ -53,9 +53,11 @@ APP_SPECS: List[Dict[str, Any]] = [
         "package_name": "com.instagram.android",
         "constant_key": "INSTAGRAM_TARGET_VERSION",
         "run_patch_test_id": "instagram",
-        "source_type": "apkmirror",
-        "source_name": "APKMirror",
-        "source_url": "https://www.apkmirror.com/apk/instagram/instagram-instagram/",
+        "source_type": "piko",
+        "source_name": "Piko",
+        "source_url": "https://github.com/crimera/piko/tree/dev/patches/src/main/kotlin/app/crimera/patches/instagram/utils",
+        "piko_constants_url": "https://raw.githubusercontent.com/crimera/piko/dev/patches/src/main/kotlin/app/crimera/patches/instagram/utils/Constants.kt",
+        "download_source_url": "https://www.apkmirror.com/apk/instagram/instagram-instagram/",
         "path_prefix": "/apk/instagram/instagram-instagram/instagram-",
         "allow_beta": False,
         "variant_match": {
@@ -70,9 +72,11 @@ APP_SPECS: List[Dict[str, Any]] = [
         "package_name": "com.twitter.android",
         "constant_key": "TWITTER_TARGET_VERSION",
         "run_patch_test_id": "twitter",
-        "source_type": "apkmirror",
-        "source_name": "APKMirror",
-        "source_url": "https://www.apkmirror.com/apk/x-corp/twitter/",
+        "source_type": "piko",
+        "source_name": "Piko",
+        "source_url": "https://github.com/crimera/piko/tree/dev/patches/src/main/kotlin/app/crimera/patches/newx/utils",
+        "piko_constants_url": "https://raw.githubusercontent.com/crimera/piko/dev/patches/src/main/kotlin/app/crimera/patches/newx/utils/Constants.kt",
+        "download_source_url": "https://www.apkmirror.com/apk/x-corp/twitter/",
         "path_prefix": "/apk/x-corp/twitter/x-",
         "allow_beta": False,
         "variant_match": {
@@ -500,6 +504,23 @@ def extract_apkmirror_version(
     return rel[0] if rel else None
 
 
+PIKO_APP_TARGET_PATTERN = re.compile(r'AppTarget\(\s*version\s*=\s*"([^"]+)"')
+
+
+def extract_piko_supported_version(constants_source: str) -> Optional[str]:
+    """Return the highest AppTarget version declared in a Piko Constants.kt source.
+
+    Host: GitHub raw (https://raw.githubusercontent.com/crimera/piko/<branch>/...)
+    Precedence: every AppTarget(version = "...") entry in the file; the highest
+    numeric core wins so a multi-version Compatibility block reports its newest
+    target. Returns None when the file declares no target, which surfaces as an
+    unknown status instead of a stale version.
+    Fixture test: test_piko_supported_version_extraction
+    """
+    versions = PIKO_APP_TARGET_PATTERN.findall(constants_source or "")
+    return newest_unignored_version(versions, None)
+
+
 def _extract_variant_cell_values(clean_cells: List[str]) -> Tuple[str, str, str]:
     """Extract arch, min_version, and dpi from variant row cells."""
     if len(clean_cells) >= 4:
@@ -639,6 +660,65 @@ def resolve_apkmirror_variant_download_url(
 
     # Ambiguous match (tie between top candidates)
     return None
+
+
+def find_apkmirror_release_url_for_version(
+    listing_html: str,
+    path_prefix: str,
+    version: str,
+    allow_beta: bool = False,
+) -> Optional[str]:
+    """Return the APKMirror release page URL of one exact version, matched by numeric core."""
+    target_core = parse_version(version)[0]
+    if not target_core:
+        return None
+    for release_version, release_url in extract_apkmirror_releases(
+        listing_html, path_prefix, allow_beta=allow_beta
+    ):
+        if parse_version(release_version)[0] == target_core:
+            return release_url
+    return None
+
+
+def resolve_variant_download_from_release(
+    fetcher: Callable[[str], Optional[str]],
+    release_url: str,
+    variant_match: Dict[str, Any],
+) -> str:
+    """Resolve the variant download page inside one APKMirror release page."""
+    release_html = fetcher(release_url)
+    if not release_html:
+        return ""
+    return resolve_apkmirror_variant_download_url(release_html, variant_match) or ""
+
+
+def has_download_variant(spec: Dict[str, Any]) -> bool:
+    """Return True when the spec carries everything needed to resolve a variant download link."""
+    return bool(spec.get("variant_match")) and bool(spec.get("path_prefix"))
+
+
+def resolve_pinned_release_download_url(
+    fetcher: Callable[[str], Optional[str]],
+    listing_url: str,
+    spec: Dict[str, Any],
+    version: str,
+) -> str:
+    """Resolve the direct download page of an externally pinned version.
+
+    Used by sources whose version authority is not the download host, so the
+    listing is searched for that exact version instead of the newest one.
+    """
+    if not listing_url or not has_download_variant(spec):
+        return ""
+    listing_html = fetcher(listing_url)
+    if not listing_html:
+        return ""
+    release_url = find_apkmirror_release_url_for_version(
+        listing_html, spec["path_prefix"], version, spec.get("allow_beta", False)
+    )
+    if not release_url:
+        return ""
+    return resolve_variant_download_from_release(fetcher, release_url, spec["variant_match"])
 
 
 def extract_apkpure_version(html: str) -> Optional[str]:
@@ -848,7 +928,8 @@ def run_update_checks(
 
         remote_version: Optional[str] = None
         release_url: Optional[str] = None
-        html = fetcher(source_url)
+        fetch_url = spec.get("piko_constants_url") or source_url
+        html = fetcher(fetch_url)
         if html:
             if source_type == "apkmirror":
                 rel = extract_apkmirror_latest_release(
@@ -864,6 +945,8 @@ def run_update_checks(
                 remote_version = extract_apkpure_version(html)
             elif source_type == "apkcube":
                 remote_version = extract_apkcube_version(html)
+            elif source_type == "piko":
+                remote_version = extract_piko_supported_version(html)
             elif source_type == "github":
                 remote_version = extract_github_version(html, allow_beta=allow_beta)
 
@@ -908,6 +991,18 @@ def run_update_checks(
                 )
                 if matched_dl:
                     download_url = matched_dl
+        if (
+            status == "update-available"
+            and source_type == "piko"
+            and variant_match
+            and remote_version
+        ):
+            download_url = resolve_pinned_release_download_url(
+                fetcher,
+                spec.get("download_source_url", ""),
+                spec,
+                remote_version,
+            )
 
         display_remote = remote_version if remote_version else "unknown"
         print(
@@ -1488,7 +1583,11 @@ class TestUpdateChecker(unittest.TestCase):
         self.assertIsNone(res_ambig)
 
     def test_run_update_checks_plumbs_download_url(self) -> None:
-        """Verify run_update_checks resolves download_url for matched variants and keeps empty for unaffected apps."""
+        """Verify run_update_checks resolves download_url for matched variants and keeps empty for unaffected apps.
+
+        Twitter takes its version from the Piko NewX Constants.kt file and its
+        download link from the APKMirror listing pinned to that exact version.
+        """
         with tempfile.TemporaryDirectory() as tmpdir:
             temp_constants = Path(tmpdir) / "Constants.kt"
             # Set Twitter to an older version to trigger update-available
@@ -1499,6 +1598,16 @@ class TestUpdateChecker(unittest.TestCase):
                 encoding="utf-8",
             )
 
+            piko_twitter_source = """
+            object Constants {
+                val COMPATIBILITY_NEW_X =
+                    Compatibility(
+                        targets = listOf(
+                            AppTarget(version = "12.36.1-prod.01"),
+                        ),
+                    )
+            }
+            """
             twitter_listing_html = """
             <div>
               <a class="fontBlack" href="/apk/x-corp/twitter/x-12-36-1-prod-01-release/">
@@ -1535,6 +1644,8 @@ class TestUpdateChecker(unittest.TestCase):
             """
 
             def fake_fetch(url: str) -> Optional[str]:
+                if url == "https://raw.githubusercontent.com/crimera/piko/dev/patches/src/main/kotlin/app/crimera/patches/newx/utils/Constants.kt":
+                    return piko_twitter_source
                 if url == "https://www.apkmirror.com/apk/x-corp/twitter/":
                     return twitter_listing_html
                 if url == "https://www.apkmirror.com/apk/x-corp/twitter/x-12-36-1-prod-01-release/":
@@ -1728,6 +1839,42 @@ class TestUpdateChecker(unittest.TestCase):
         self.assertIsNone(result)
         self.assertEqual(mock_urlopen.call_count, 1)
         mock_sleep.assert_not_called()
+
+    def test_piko_supported_version_extraction(self) -> None:
+        """Verify the Piko Constants.kt parser reports the newest AppTarget version."""
+        multi_target_source = """
+        targets = listOf(
+            AppTarget(version = "12.41.0-prod.01"),
+            AppTarget(version = "12.43.0-prod.01"),
+        ),
+        """
+        self.assertEqual(
+            extract_piko_supported_version(multi_target_source), "12.43.0-prod.01"
+        )
+        self.assertEqual(
+            extract_piko_supported_version('AppTarget(version = "456.0.0.53.78")'),
+            "456.0.0.53.78",
+        )
+        self.assertIsNone(extract_piko_supported_version("no targets here"))
+        self.assertIsNone(extract_piko_supported_version(""))
+
+    def test_piko_pinned_download_resolves_requested_version(self) -> None:
+        """Verify the pinned resolver picks the listing entry of the requested version."""
+        listing_html = """
+        <a class="fontBlack" href="/apk/x/x-457-0-0-55-73-release/">457.0.0.55.73</a>
+        <a class="fontBlack" href="/apk/x/x-456-0-0-53-78-release/">456.0.0.53.78</a>
+        """
+        self.assertEqual(
+            find_apkmirror_release_url_for_version(
+                listing_html, "/apk/x/", "456.0.0.53.78"
+            ),
+            "https://www.apkmirror.com/apk/x/x-456-0-0-53-78-release/",
+        )
+        self.assertIsNone(
+            find_apkmirror_release_url_for_version(
+                listing_html, "/apk/x/", "455.0.0.1.1"
+            )
+        )
 
 
 
