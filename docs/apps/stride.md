@@ -32,6 +32,12 @@ The authoritative patch catalog with descriptions and options is generated in RE
   - *Objective*: Unlock Stride Pro features (themes, retro skin, liquid glass, streak freeze, island overlay, custom challenge goals) locally without requiring server verification.
   - *How*: Locates the `StridePrefs` data class by its `"licenseKey"` and `"gsPreset"` markers, resolves the zero-argument boolean `isPro` predicate (`Lhc/m;->e()Z` in the current target), and replaces its body with `const/4 v0, 0x1; return v0`.
 
+### B. Offline Entitlement Layer
+
+- **Offline License Validator**:
+  - *Objective*: Allow license key activation and background re-verification to succeed offline without contacting the remote entitlement worker.
+  - *How*: Intercepts the HTTP client routine matching the entitlement endpoint (`Lac/i;->b`) to return a synthetic HTTP 200 `Pair` containing `{"token":"stride_offline_token"}`, and intercepts the ECDSA verifier (`Lac/i;->e` matching `"SHA256withECDSA"`) to return a valid token object with an extended expiration timestamp.
+
 ---
 
 ## 4. Known Limitations
