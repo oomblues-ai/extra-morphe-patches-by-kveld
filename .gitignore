@@ -127,6 +127,10 @@ apks-ultima-version/
 apks/
 candidate_apks/
 
+# Harness pipeline reports (written to the CWD of every --audit/--update run)
+*_HARNESS_REPORT.md
+HARNESS_REPORT.md
+
 # Local sensitive configuration, environment & secrets
 local.properties
 .env
