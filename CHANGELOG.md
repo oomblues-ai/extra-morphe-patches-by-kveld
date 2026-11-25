@@ -1,3 +1,16 @@
+## [1.34.0](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/compare/v1.33.1...v1.34.0) (2026-11-25)
+
+### Bug Fixes
+
+* **instagram:** support Instagram 456.0.0.53.78 ([64dbf8b](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/64dbf8b98468c728a130614940bcb3da0aba39b4))
+* **twitter:** update supported version to 12.43.0-prod.01 ([4194ef8](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/4194ef8001cfb56944049089e97a5edb2375076b))
+
+### New Features
+
+* **stride:** disable analytics and background usage check-ins ([cefac0c](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/cefac0c1efd6eaf7ca76e2e19eee60d63c3f7513))
+* **stride:** unlock Pro features locally ([874b8ea](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/874b8ead1f42246eefa9320a75e451b930c9ecd6))
+* **stride:** validate license activations offline ([3789ad6](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/3789ad6abcf241a133370cfa2fdfc1b95a775c37))
+
 ## [1.33.1](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/compare/v1.33.0...v1.33.1) (2026-11-24)
 
 ### Bug Fixes

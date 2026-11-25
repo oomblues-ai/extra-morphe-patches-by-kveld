@@ -92,9 +92,9 @@ To use them, add `kveld9/kveld-morphe-patches` as a second source in Morphe Mana
 
 **Supported versions:**
 
-| 457.0.0.55.73 |
+| 456.0.0.53.78 |
 | :---: |
-| Download com.instagram.android v457.0.0.55.73 (APKM) arm64-v8a 480-640dpi versionCode 386314341 from APKMirror |
+| Download com.instagram.android v456.0.0.53.78 (APKM) arm64-v8a 480-640dpi versionCode 386214574 from APKMirror |
 
 | Patch | Description | Options |
 |----------|----------------|-----------|
@@ -110,9 +110,9 @@ To use them, add `kveld9/kveld-morphe-patches` as a second source in Morphe Mana
 
 **Supported versions:**
 
-| 12.45.1-prod.01 |
+| 12.43.0-prod.01 |
 | :---: |
-| Download com.twitter.android v12.45.1-prod.01 (APKM) arm64-v8a 480-640dpi versionCode 312451001 (BUNDLE 28 S) from APKMirror |
+| Download com.twitter.android v12.43.0-prod.01 (APKM) arm64-v8a 480-640dpi versionCode 312430001 (BUNDLE 28 S) from APKMirror |
 
 | Patch | Description | Options |
 |----------|----------------|-----------|

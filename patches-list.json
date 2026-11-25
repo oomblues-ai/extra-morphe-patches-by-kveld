@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.33.1",
+  "version": "1.34.0",
   "patches": [
     {
       "name": "AR Effects Slimmer",
@@ -17,11 +17,11 @@
           "signatures": null,
           "targets": [
             {
-              "version": "457.0.0.55.73",
+              "version": "456.0.0.53.78",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
-              "description": "Download com.instagram.android v457.0.0.55.73 (APKM) arm64-v8a 480-640dpi versionCode 386314341 from APKMirror"
+              "description": "Download com.instagram.android v456.0.0.53.78 (APKM) arm64-v8a 480-640dpi versionCode 386214574 from APKMirror"
             }
           ]
         }
@@ -43,11 +43,11 @@
           "signatures": null,
           "targets": [
             {
-              "version": "12.45.1-prod.01",
+              "version": "12.43.0-prod.01",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
-              "description": "Download com.twitter.android v12.45.1-prod.01 (APKM) arm64-v8a 480-640dpi versionCode 312451001 (BUNDLE 28 S) from APKMirror"
+              "description": "Download com.twitter.android v12.43.0-prod.01 (APKM) arm64-v8a 480-640dpi versionCode 312430001 (BUNDLE 28 S) from APKMirror"
             }
           ]
         }
@@ -127,11 +127,11 @@
           "signatures": null,
           "targets": [
             {
-              "version": "457.0.0.55.73",
+              "version": "456.0.0.53.78",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
-              "description": "Download com.instagram.android v457.0.0.55.73 (APKM) arm64-v8a 480-640dpi versionCode 386314341 from APKMirror"
+              "description": "Download com.instagram.android v456.0.0.53.78 (APKM) arm64-v8a 480-640dpi versionCode 386214574 from APKMirror"
             }
           ]
         }
@@ -183,11 +183,11 @@
           "signatures": null,
           "targets": [
             {
-              "version": "457.0.0.55.73",
+              "version": "456.0.0.53.78",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
-              "description": "Download com.instagram.android v457.0.0.55.73 (APKM) arm64-v8a 480-640dpi versionCode 386314341 from APKMirror"
+              "description": "Download com.instagram.android v456.0.0.53.78 (APKM) arm64-v8a 480-640dpi versionCode 386214574 from APKMirror"
             }
           ]
         }
@@ -267,11 +267,11 @@
           "signatures": null,
           "targets": [
             {
-              "version": "12.45.1-prod.01",
+              "version": "12.43.0-prod.01",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
-              "description": "Download com.twitter.android v12.45.1-prod.01 (APKM) arm64-v8a 480-640dpi versionCode 312451001 (BUNDLE 28 S) from APKMirror"
+              "description": "Download com.twitter.android v12.43.0-prod.01 (APKM) arm64-v8a 480-640dpi versionCode 312430001 (BUNDLE 28 S) from APKMirror"
             }
           ]
         }
