@@ -32,8 +32,8 @@ import app.morphe.patcher.patch.Compatibility
  */
 object Constants {
     const val INSTAGRAM_PACKAGE_NAME = "com.instagram.android"
-    const val INSTAGRAM_TARGET_VERSION = "457.0.0.55.73"
-    const val INSTAGRAM_INPUT_SHA256 = "29c8f264df8fec995f26af1017e9d019579bc55b5b411dad1213796076c7c782"
+    const val INSTAGRAM_TARGET_VERSION = "456.0.0.53.78"
+    const val INSTAGRAM_INPUT_SHA256 = "6d14f606c4d851055d323c7b72fe2740aa64a340726e74be766005cd0396648d"
 
     val COMPATIBILITY_INSTAGRAM = Compatibility(
         name = "Instagram",
@@ -43,7 +43,7 @@ object Constants {
         targets = listOf(
             AppTarget(
                 version = INSTAGRAM_TARGET_VERSION,
-                description = "Download $INSTAGRAM_PACKAGE_NAME v$INSTAGRAM_TARGET_VERSION (APKM) arm64-v8a 480-640dpi versionCode 386314341 from APKMirror",
+                description = "Download $INSTAGRAM_PACKAGE_NAME v$INSTAGRAM_TARGET_VERSION (APKM) arm64-v8a 480-640dpi versionCode 386214574 from APKMirror",
             )
         )
     )

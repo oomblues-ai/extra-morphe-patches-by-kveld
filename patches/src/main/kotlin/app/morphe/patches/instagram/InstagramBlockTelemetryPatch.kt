@@ -94,32 +94,32 @@ val instagramBlockTelemetryPatch = bytecodePatch(
 
         Fingerprint(
             definingClass = "Lcom/instagram/analytics/analytics2/IgAnalytics2TaskBasedUploader;",
-            name = "I3M",
-            parameters = listOf("LX/0Lzl;", "LX/068j;", "LX/068i;"),
+            name = "I7X",
+            parameters = listOf("LX/0d1H;", "LX/0V6g;", "LX/0bf2;"),
             returnType = "V",
         ).method.apply {
             replaceWithReturnVoid()
-            hookedMethods.add("IgAnalytics2TaskBasedUploader.I3M")
+            hookedMethods.add("IgAnalytics2TaskBasedUploader.I7X")
         }
 
         Fingerprint(
             definingClass = "Lcom/instagram/analytics/analytics2/IGAnalytics2SimpleUploader;",
-            name = "I3M",
-            parameters = listOf("LX/0Lzl;", "LX/068j;", "LX/068i;"),
+            name = "I7X",
+            parameters = listOf("LX/0d1H;", "LX/0V6g;", "LX/0bf2;"),
             returnType = "V",
         ).method.apply {
             replaceWithReturnVoid()
-            hookedMethods.add("IGAnalytics2SimpleUploader.I3M")
+            hookedMethods.add("IGAnalytics2SimpleUploader.I7X")
         }
 
         Fingerprint(
             definingClass = "Lcom/facebook/analytics2/logger/legacy/uploader/PrivacyControlledUploader;",
-            name = "I3M",
-            parameters = listOf("LX/0Lzl;", "LX/068j;", "LX/068i;"),
+            name = "I7X",
+            parameters = listOf("LX/0d1H;", "LX/0V6g;", "LX/0bf2;"),
             returnType = "V",
         ).method.apply {
             replaceWithReturnVoid()
-            hookedMethods.add("PrivacyControlledUploader.I3M")
+            hookedMethods.add("PrivacyControlledUploader.I7X")
         }
 
         println("[Instagram Telemetry] Neutralized ${hookedMethods.size} telemetry dispatch methods: ${hookedMethods.joinToString(", ")}.")
