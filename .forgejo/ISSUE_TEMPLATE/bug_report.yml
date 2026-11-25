@@ -29,6 +29,7 @@ body:
         - SUBE
         - SD Maid SE
         - IbisPaint X
+        - Stride
         - Universal / Other
     validations:
       required: true

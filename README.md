@@ -259,6 +259,24 @@ To use them, add `kveld9/kveld-morphe-patches` as a second source in Morphe Mana
 </details>
 
 <details>
+<summary>Stride&nbsp;&nbsp;•&nbsp;&nbsp;<b>3 patches</b></summary>
+<br>
+
+**Supported versions:**
+
+| 1.0.16-direct |
+| :---: |
+| Download com.vythera.stride v1.0.16-direct (APK) from GitHub Releases |
+
+| Patch | Description | Options |
+|----------|----------------|-----------|
+| **Disable Telemetry** | Disables analytics initialization and background usage check-ins. |  |
+| **Offline License Validator** | Lets license activation and background checks succeed offline without contacting the license server. |  |
+| **Unlock Pro** | Unlocks Stride Pro themes, retro skin, streak freeze, island overlay, and custom challenge goals locally. |  |
+
+</details>
+
+<details>
 <summary>IbisPaint X&nbsp;&nbsp;•&nbsp;&nbsp;<b>1 patch</b></summary>
 <br>
 

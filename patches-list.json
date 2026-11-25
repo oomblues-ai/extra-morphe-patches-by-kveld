@@ -587,6 +587,32 @@
       "options": []
     },
     {
+      "name": "Disable Telemetry",
+      "description": "Disables analytics initialization and background usage check-ins.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.vythera.stride",
+          "name": "Stride",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#4CAF50",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "1.0.16-direct",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "Download com.vythera.stride v1.0.16-direct (APK) from GitHub Releases"
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Enable Prime membership",
       "description": "Enables app features locked behind the subscription paywall.",
       "default": true,
@@ -754,6 +780,32 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Download com.lemon.lvoverseas v20.3.0 (APK) arm64-v8a nodpi versionCode 20300002 from APKMirror"
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Offline License Validator",
+      "description": "Lets license activation and background checks succeed offline without contacting the license server.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.vythera.stride",
+          "name": "Stride",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#4CAF50",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "1.0.16-direct",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "Download com.vythera.stride v1.0.16-direct (APK) from GitHub Releases"
             }
           ]
         }
@@ -1362,6 +1414,32 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Download eu.darken.sdmse v2.2.3-rc0 (APK) FOSS-RELEASE versionCode 20203000"
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock Pro",
+      "description": "Unlocks Stride Pro themes, retro skin, streak freeze, island overlay, and custom challenge goals locally.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.vythera.stride",
+          "name": "Stride",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#4CAF50",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "1.0.16-direct",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "Download com.vythera.stride v1.0.16-direct (APK) from GitHub Releases"
             }
           ]
         }
