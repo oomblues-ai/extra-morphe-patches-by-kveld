@@ -110,9 +110,9 @@ To use them, add `kveld9/kveld-morphe-patches` as a second source in Morphe Mana
 
 **Supported versions:**
 
-| 12.43.0-prod.01 |
+| 12.45.1-prod.01 |
 | :---: |
-| Download com.twitter.android v12.43.0-prod.01 (APKM) arm64-v8a 480-640dpi versionCode 312430001 (BUNDLE 28 S) from APKMirror |
+| Download com.twitter.android v12.45.1-prod.01 (APKM) arm64-v8a 480-640dpi versionCode 312451001 (BUNDLE 28 S) from APKMirror |
 
 | Patch | Description | Options |
 |----------|----------------|-----------|

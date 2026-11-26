@@ -1,3 +1,9 @@
+## [1.34.2](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/compare/v1.34.1...v1.34.2) (2026-11-26)
+
+### Bug Fixes
+
+* **twitter:** support X 12.45.1-prod.01 ([8be2787](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/8be27871356177560119e813dd2e257087b52031)), closes [#8](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/issues/8)
+
 ## [1.34.1](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/compare/v1.34.0...v1.34.1) (2026-11-26)
 
 ### Bug Fixes
