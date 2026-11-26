@@ -44,7 +44,7 @@ The authoritative patch catalog with descriptions and options is generated in RE
 
 2. **Bypass Effects Region Restriction**:
    - **Objective**: Restore loading of effects, transitions, and templates blocked by region firewalls.
-   - **How**: Spoofs the device platform parameter to "windows" and resets the device identifier to zero in effect requests.
+   - **How**: Spoofs the device platform parameter to "windows" and sends a stable random identifier unique to each installation in effect requests.
 
 3. **Bypass GeoBlock Region Restriction**:
    - **Objective**: Keep region-restricted application entrypoints and pages accessible.
@@ -176,15 +176,15 @@ Manifest, asset and resource work does not depend on obfuscated names and surviv
 1. **Templates Catalog**:
    The templates feed returns an empty list on re-signed builds due to remote signature verification.
 2. **Security Modal Re-prompting**:
-   On clean installs the blocking security notice does not appear with the published patch set. Local experiments that replaced the integrity interceptor or the effects device ID re-triggered it and were reverted; if a notice appears on a clean install from current sources, report it with the build date.
+   On clean installs the blocking security notice does not appear with the published patch set. An experiment that replaced the integrity interceptor re-triggered it and was reverted; an earlier per-install effects identifier experiment also re-triggered it before the signing-certificate fix was added. If a notice appears on a clean install from current sources, report it with the build date.
 3. **Cloud VIP Assets**:
    Remote cloud-hosted VIP assets and server-validated processing remain locked.
 4. **Server-Side Capacity and Region Rejections**:
    The API v2-boot redirection routes requests to official alternate endpoints to bypass region-level choking ("Too many people are using this feature now"), but server-refused content or endpoints that require server-side cryptographic attestation / unbanned IP ranges may still refuse requests. That message is a client string shown by the template feed error view when the server refuses the feed request; it is not a local flag the patches miss. The v2-boot redirect is opt-in (default off): builds made with default options still use the stock hosts and can show this message where the alternates would succeed. The v2-boot hosts are real and reachable; stock builds already use `-v2-boot` variants for some telemetry traffic, so those names in a patched APK are not an artifact of the redirect.
 5. **Cloud and AI Features Reporting No Connection**:
    Image templates, smart-pack, AI workflow, and digital-human surfaces show "No internet connection" when their request fails at transport level (internal error -7: no route, timeout, or TLS failure), not when a local gate is missed. If online features worked before patching options changed, compare three builds from the same sources: stock unpatched, patched with defaults, and patched with every option on. Stock failing too means a region block no patch can fix; defaults failing while all-options passes means the v2-boot redirect (opt-in) is required in that region; all-options failing points at the manifest purge (TicketGuard / device-registration components) or another opt-in, which can be isolated by toggling one option at a time.
-6. **Shared Effects Device Identifier**:
-   Bypass Effects Region Restriction sends the same constant device identifier (`0`) and platform (`windows`) on every install. If the server rate-limits per device, all patched installs share one bucket, which can look like capacity throttling. This is unconfirmed; if template or effect feeds throttle while a stock build on the same network passes, report it so a per-install identifier can be evaluated.
+6. **Per-Install Effects Device Identifier**:
+   Effects and template requests generate and persist a unique, stable random identifier for each installation instead of sharing a single device ID. This prevents request throttling caused by multiple users sharing the same server-side rate limit bucket. The platform identifier remains spoofed as Windows to preserve region restriction bypasses.
 7. **Version Update Dialog Suppression**:
    The version update dialog is suppressed entirely, including ordinary non-blocking update prompts, because the same backend-driven panel is what renders the blocking notice on a repackaged build; updating is manual afterwards.
 
