@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.34.0",
+  "version": "1.34.1",
   "patches": [
     {
       "name": "AR Effects Slimmer",
@@ -374,7 +374,7 @@
     },
     {
       "name": "Bypass Effects Region Restriction",
-      "description": "Fixes effects, transitions, and templates failing to load (ByteDance Shark WAF block) by spoofing device_platform to 'windows' and resetting deviceId in effect requests.",
+      "description": "Fixes effects, transitions, and templates failing to load (ByteDance Shark WAF block) by spoofing device_platform to 'windows' and using a stable per-install device identifier in effect requests.",
       "default": true,
       "dependencies": [],
       "compatiblePackages": [

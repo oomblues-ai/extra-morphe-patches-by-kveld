@@ -1,3 +1,9 @@
+## [1.34.1](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/compare/v1.34.0...v1.34.1) (2026-11-26)
+
+### Bug Fixes
+
+* **capcut:** avoid a shared effects usage limit ([74c749a](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/74c749a739bafcb6240b27e8109e386aa01fa53b))
+
 ## [1.34.0](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/compare/v1.33.1...v1.34.0) (2026-11-25)
 
 ### Bug Fixes
