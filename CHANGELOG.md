@@ -1,3 +1,10 @@
+## [1.34.3](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/compare/v1.34.2...v1.34.3) (2026-11-28)
+
+### Bug Fixes
+
+* **stride:** support Stride 1.0.17 ([9a51aa2](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/9a51aa2ea3634b2b4c5d89fcbe28d0e0e6fee678))
+* **stride:** suppress check-ins in latest Stride ([04e5b4f](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/04e5b4f3398099faad75ca18e0c896fbbc1d01e2))
+
 ## [1.34.2](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/compare/v1.34.1...v1.34.2) (2026-11-26)
 
 ### Bug Fixes

@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.34.2",
+  "version": "1.34.3",
   "patches": [
     {
       "name": "AR Effects Slimmer",
@@ -601,11 +601,11 @@
           "signatures": null,
           "targets": [
             {
-              "version": "1.0.16-direct",
+              "version": "1.0.17-direct",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
-              "description": "Download com.vythera.stride v1.0.16-direct (APK) from GitHub Releases"
+              "description": "Download com.vythera.stride v1.0.17-direct (APK) from GitHub Releases"
             }
           ]
         }
@@ -801,11 +801,11 @@
           "signatures": null,
           "targets": [
             {
-              "version": "1.0.16-direct",
+              "version": "1.0.17-direct",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
-              "description": "Download com.vythera.stride v1.0.16-direct (APK) from GitHub Releases"
+              "description": "Download com.vythera.stride v1.0.17-direct (APK) from GitHub Releases"
             }
           ]
         }
@@ -1435,11 +1435,11 @@
           "signatures": null,
           "targets": [
             {
-              "version": "1.0.16-direct",
+              "version": "1.0.17-direct",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
-              "description": "Download com.vythera.stride v1.0.16-direct (APK) from GitHub Releases"
+              "description": "Download com.vythera.stride v1.0.17-direct (APK) from GitHub Releases"
             }
           ]
         }

@@ -264,9 +264,9 @@ To use them, add `kveld9/kveld-morphe-patches` as a second source in Morphe Mana
 
 **Supported versions:**
 
-| 1.0.16-direct |
+| 1.0.17-direct |
 | :---: |
-| Download com.vythera.stride v1.0.16-direct (APK) from GitHub Releases |
+| Download com.vythera.stride v1.0.17-direct (APK) from GitHub Releases |
 
 | Patch | Description | Options |
 |----------|----------------|-----------|
