@@ -202,8 +202,8 @@ object Constants {
     )
 
     const val STRIDE_PACKAGE_NAME = "com.vythera.stride"
-    const val STRIDE_TARGET_VERSION = "1.0.16-direct"
-    const val STRIDE_INPUT_SHA256 = "9784511bdb2b9e63dbeb6dfeacd5b8d8c8f1205039057f385fabe50437bd1f97"
+    const val STRIDE_TARGET_VERSION = "1.0.17-direct"
+    const val STRIDE_INPUT_SHA256 = "cecf3b3c389a02a433c514802981f0e4643fb8b22e3043d08895312dac8f257c"
 
     val COMPATIBILITY_STRIDE = Compatibility(
         name = "Stride",
