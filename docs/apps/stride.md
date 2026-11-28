@@ -30,19 +30,19 @@ The authoritative patch catalog with descriptions and options is generated in RE
 
 - **Unlock Pro**:
   - *Objective*: Unlock Stride Pro features (themes, retro skin, liquid glass, streak freeze, island overlay, custom challenge goals) locally without requiring server verification.
-  - *How*: Locates the `StridePrefs` data class by its `"licenseKey"` and `"gsPreset"` markers, resolves the zero-argument boolean `isPro` predicate (`Lhc/m;->e()Z` in the current target), and replaces its body with `const/4 v0, 0x1; return v0`.
+  - *How*: Locates the `StridePrefs` data class by its `"licenseKey"` and `"gsPreset"` markers, resolves the zero-argument boolean `isPro` predicate in the current target, and replaces its body with `const/4 v0, 0x1; return v0`.
 
 ### B. Offline Entitlement Layer
 
 - **Offline License Validator**:
   - *Objective*: Allow license key activation and background re-verification to succeed offline without contacting the remote entitlement worker.
-  - *How*: Intercepts the HTTP client routine matching the entitlement endpoint (`Lac/i;->b`) to return a synthetic HTTP 200 `Pair` containing `{"token":"stride_offline_token"}`, and intercepts the ECDSA verifier (`Lac/i;->e` matching `"SHA256withECDSA"`) to return a valid token object with an extended expiration timestamp.
+  - *How*: Intercepts the entitlement HTTP client routine anchored by the entitlement endpoint and request markers to return a synthetic HTTP 200 `Pair` containing `{"token":"stride_offline_token"}`, and intercepts the ECDSA verifier anchored by `"SHA256withECDSA"` to return a valid token object with an extended expiration timestamp.
 
 ### C. Telemetry & Usage Reporting Suppression
 
 - **Disable Telemetry**:
   - *Objective*: Eliminate Firebase Analytics initialization on launch and prevent background `UsageCheckIn` session/heartbeat reporting.
-  - *How*: Removes the `FirebaseAnalytics.getInstance` invocation from `StrideApp.onCreate()V`, overrides the `UsageCheckIn` endpoint resolver (`Lyc/o;->a`) to return an empty string (skipping `ProcessLifecycleOwner` registration and the 5-minute heartbeat timer), and replaces both the check-in dispatcher (`Lyc/o;->c`) and the `/api/checkin` worker with `return-void`.
+  - *How*: Removes the `FirebaseAnalytics.getInstance` invocation from `StrideApp.onCreate()V`, replaces the inlined `UsageCheckIn` dispatch method (anchored by the endpoint resource lookup) with `return-void`, and replaces the `/api/checkin` worker with `return-void`. The separate endpoint-resolver hook was removed because endpoint resolution moved into the dispatch method.
 
 ---
 

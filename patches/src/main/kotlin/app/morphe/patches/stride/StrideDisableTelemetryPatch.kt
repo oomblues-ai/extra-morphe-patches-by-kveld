@@ -39,19 +39,11 @@ val strideDisableTelemetryPatch = patch(
         strideAppFingerprint.method.removeInstruction(onCreateMatch.index)
         patched++
 
-        // Neutralize UsageCheckIn endpoint resolution and check-in dispatch
-        val usageCheckInMethod = Fingerprint(
-            returnType = "Ljava/lang/String;",
-            parameters = listOf("Landroid/content/Context;"),
-            strings = listOf("usage_checkin", "installation_id"),
-        ).methodOrNull ?: throw PatchException("Could not locate UsageCheckIn class")
-
-        val usageCheckInClass = usageCheckInMethod.definingClass
-
-        val endpointFingerprint = Fingerprint(
-            definingClass = usageCheckInClass,
-            returnType = "Ljava/lang/String;",
-            parameters = listOf("Landroid/content/Context;"),
+        // Endpoint resolution and check-in dispatch were inlined into one method.
+        val dispatchFingerprint = Fingerprint(
+            definingClass = "Lad/n;",
+            returnType = "V",
+            parameters = listOf("Ljava/lang/String;"),
             filters = listOf(
                 methodCall(
                     definingClass = "Landroid/content/Context;",
@@ -60,25 +52,8 @@ val strideDisableTelemetryPatch = patch(
                 ),
             ),
         )
-        val endpointMethod = endpointFingerprint.methodOrNull
-            ?: throw PatchException("Could not locate UsageCheckIn endpoint resolver in $usageCheckInClass")
-
-        endpointMethod.replaceInstructions(
-            0,
-            """
-                const-string v0, ""
-                return-object v0
-            """,
-        )
-        patched++
-
-        val dispatchFingerprint = Fingerprint(
-            definingClass = usageCheckInClass,
-            returnType = "V",
-            parameters = listOf("Ljava/lang/String;"),
-        )
         val dispatchMethod = dispatchFingerprint.methodOrNull
-            ?: throw PatchException("Could not locate UsageCheckIn dispatch method in $usageCheckInClass")
+            ?: throw PatchException("Could not locate UsageCheckIn dispatch in Lad/n;")
 
         dispatchMethod.replaceInstructions(0, "return-void")
         patched++
