@@ -1,3 +1,14 @@
+## [1.34.4](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/compare/v1.34.3...v1.34.4) (2026-11-30)
+
+### Bug Fixes
+
+* **nokoprint:** retarget ad and telemetry hooks for 5.30.8 obfuscation ([c4a4d55](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/c4a4d55c03f6ef4f0a9b86a26518be8cea309278))
+* **nokoprint:** support 5.30.8 ([60b5101](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/60b510120f25c193fa178a92443ca6b00f381323))
+
+### Code Refactoring
+
+* **moovit:** use MutableClass.addMethod() in Fix Google Maps ([82587ea](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/82587eafb2b41e143bb4417f1dd1e0a25867763a))
+
 ## [1.34.3](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/compare/v1.34.2...v1.34.3) (2026-11-28)
 
 ### Bug Fixes

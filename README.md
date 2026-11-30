@@ -127,9 +127,9 @@ To use them, add `kveld9/kveld-morphe-patches` as a second source in Morphe Mana
 
 **Supported versions:**
 
-| 5.30.2 |
+| 5.30.8 |
 | :---: |
-| Download com.nokoprint v5.30.2 (APKS bundle) from APKCube |
+| Download com.nokoprint v5.30.8 (APKS bundle) from APKCube |
 
 | Patch | Description | Options |
 |----------|----------------|-----------|
