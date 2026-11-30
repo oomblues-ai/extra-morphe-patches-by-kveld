@@ -117,8 +117,8 @@ object Constants {
     )
 
     const val NOKOPRINT_PACKAGE_NAME = "com.nokoprint"
-    const val NOKOPRINT_TARGET_VERSION = "5.30.2"
-    const val NOKOPRINT_INPUT_SHA256 = "3578bfdce3dc78036629f83b82ced00706245f8419e2e1c2c00beeaef6abb61c"
+    const val NOKOPRINT_TARGET_VERSION = "5.30.8"
+    const val NOKOPRINT_INPUT_SHA256 = "7732f0e111cc9d90834ddf319a9ec13dbcf5d784da37e69a8db5f2352e81ba22"
 
     val COMPATIBILITY_NOKOPRINT = Compatibility(
         name = "NokoPrint - WiFi, Bluetooth, USB",
