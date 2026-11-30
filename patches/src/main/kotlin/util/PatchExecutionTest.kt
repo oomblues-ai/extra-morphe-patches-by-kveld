@@ -3,15 +3,15 @@ package util
 import app.morphe.patcher.Patcher
 import app.morphe.patcher.PatcherConfig
 import app.morphe.patcher.PatcherResult
-import app.morphe.patcher.dex.BytecodeMode
+import app.morphe.patcher.apk.ApkMerger
+import app.morphe.patcher.apk.ApkUtils
+import app.morphe.patcher.apk.ApkUtils.applyTo
+import app.morphe.patcher.apk.SplitArchive
 import app.morphe.patcher.dex.NoOpDexVerifier
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.loadPatchesFromJar
 import app.morphe.patcher.resource.CpuArchitecture
 import app.morphe.patches.shared.Constants
-import app.morphe.patcher.apk.ApkMerger
-import app.morphe.patcher.apk.ApkUtils
-import app.morphe.patcher.apk.ApkUtils.applyTo
 import kotlinx.coroutines.runBlocking
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -580,38 +580,9 @@ private fun isPatchSkipLine(line: String): Boolean {
     return PATCH_SKIP_PATTERN.containsMatchIn(line)
 }
 
-private val SPLIT_CONTAINER_EXTENSIONS = setOf("apkm", "xapk", "apks")
-
 private fun isSplitContainerName(name: String): Boolean {
     val ext = name.substringAfterLast('.', "").lowercase()
-    return ext in SPLIT_CONTAINER_EXTENSIONS
-}
-
-private fun normalizedEntryBasename(entryName: String): String? {
-    val safeName = safeZipEntryName(entryName) ?: return null
-    return safeName.substringAfterLast('/')
-}
-
-private fun resolveBaseApkEntry(
-    zip: java.util.zip.ZipFile,
-    packageName: String,
-): java.util.zip.ZipEntry? {
-    val apkEntries = zip.entries().asSequence()
-        .filter { !it.isDirectory && it.name.endsWith(".apk", ignoreCase = true) && safeZipEntryName(it.name) != null }
-        .toList()
-    return apkEntries.firstOrNull { it.name.equals("base.apk", ignoreCase = true) }
-        ?: apkEntries.firstOrNull { normalizedEntryBasename(it.name)?.equals("base.apk", ignoreCase = true) == true }
-        ?: apkEntries.firstOrNull { entry ->
-            val base = normalizedEntryBasename(entry.name) ?: return@firstOrNull false
-            base.equals("base-master.apk", ignoreCase = true) ||
-                base.equals("$packageName.apk", ignoreCase = true)
-        }
-        ?: apkEntries.filter { entry ->
-            val base = normalizedEntryBasename(entry.name) ?: return@filter false
-            base.contains("base", ignoreCase = true) ||
-                base.startsWith(packageName, ignoreCase = true)
-        }.maxByOrNull { it.size }
-        ?: apkEntries.maxByOrNull { it.size }
+    return ext in SplitArchive.EXTENSIONS
 }
 
 private data class SigningContext(
@@ -812,8 +783,8 @@ private fun applyStringPatchOptions(targetPatches: Set<Patch>) {
 }
 
 private fun collectSplitDexes(apkmZip: java.util.zip.ZipFile, baseEntryName: String): List<ByteArray> {
-    val splitApkEntries = apkmZip.entries().asSequence()
-        .filter { !it.isDirectory && it.name.endsWith(".apk", ignoreCase = true) && it.name != baseEntryName }
+    val splitApkEntries = SplitArchive.modules(apkmZip)
+        .filter { it.name != baseEntryName }
         .sortedBy { it.name }
         .toList()
     val dexPattern = Regex("^classes\\d*\\.dex$")
@@ -878,7 +849,7 @@ private fun prepareWorkspaceApk(apkFile: File, targetApp: TargetApp): File {
 
     val extractedBase = File(apkmExtractDir, "base.apk")
     java.util.zip.ZipFile(apkFile).use { apkmZip ->
-        val baseEntry = resolveBaseApkEntry(apkmZip, targetApp.packageName)
+        val baseEntry = SplitArchive.baseModule(apkmZip)
             ?: error("No base APK found in bundle: ${apkFile.name}")
         val splitDexes = collectSplitDexes(apkmZip, baseEntry.name)
         apkmZip.getInputStream(baseEntry).use { input ->
@@ -1003,9 +974,9 @@ private fun signCompanionSplits(
 ) {
     if (!isSplitContainerName(containerFile.name) || targetApp.splitMergeMode == SplitMergeMode.FULL_BUNDLE) return
     java.util.zip.ZipFile(containerFile).use { apkmZip ->
-        val baseEntry = resolveBaseApkEntry(apkmZip, targetApp.packageName)
-        val splitApkEntries = apkmZip.entries().asSequence()
-            .filter { !it.isDirectory && it.name.endsWith(".apk", ignoreCase = true) && it.name != baseEntry?.name }
+        val baseEntry = SplitArchive.baseModule(apkmZip)
+        val splitApkEntries = SplitArchive.modules(apkmZip)
+            .filter { it.name != baseEntry?.name }
             .toList()
         val safeSplitEntries = splitApkEntries.map { splitEntry ->
             val safeSplitName = safeZipEntryName(splitEntry.name)
@@ -1190,7 +1161,6 @@ fun main(args: Array<String>) {
         apkFile = actualApkFile,
         temporaryFilesPath = tempDir,
         keepArchitectures = setOf(CpuArchitecture.ARM64_V8A, CpuArchitecture.ARMEABI_V7A),
-        useBytecodeMode = BytecodeMode.STRIP_FAST,
         verifier = NoOpDexVerifier,
     )
 
