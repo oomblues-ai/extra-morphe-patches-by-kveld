@@ -14,7 +14,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 private val adUnitResolverFingerprint = Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "Ljava/lang/String;",
-    parameters = listOf("Lcom/moovit/app/ads/AdSource;"),
     strings = listOf(string("is_interstitial_ads_free_version", StringComparisonType.EQUALS)),
 )
 
@@ -22,14 +21,12 @@ private val moovitAdViewSetSourceFingerprint = Fingerprint(
     definingClass = "Lcom/moovit/app/ads/MoovitAdView;",
     name = "setAdSource",
     returnType = "V",
-    parameters = listOf("Lcom/moovit/app/ads/AdSource;"),
 )
 
 private val moovitBannerAdViewSetSourceFingerprint = Fingerprint(
     definingClass = "Lcom/moovit/app/ads/MoovitBannerAdView;",
     name = "setAdSource",
     returnType = "V",
-    parameters = listOf("Lcom/moovit/app/ads/AdSource;"),
 )
 
 private val adFreeMenuItemFingerprint = Fingerprint(

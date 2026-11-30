@@ -90,7 +90,7 @@ val moovitFixGoogleMapsPatch = bytecodePatch(
     forceGoogleMapsOption()
 
     execute {
-        val appClass = mutableClassDefBy("Lcom/moovit/MoovitApplication;")
+        val appClass = mutableClassDefBy("Lcom/moovit/app/MoovitAppApplication;")
         val attachBaseContextMethod = appClass.methods.firstOrNull { it.name == "attachBaseContext" }
         if (attachBaseContextMethod != null) {
             attachBaseContextMethod.addInstructions(
@@ -109,7 +109,7 @@ val moovitFixGoogleMapsPatch = bytecodePatch(
                 """,
             )
         }
-        println("[Fix Google Maps] Injected signature spoofing initializer into MoovitApplication.attachBaseContext -> Maps rendering restored.")
+        println("[Fix Google Maps] Injected signature spoofing initializer into MoovitAppApplication.attachBaseContext -> Maps rendering restored.")
 
         if (forceGoogleMapsOption.value == true) {
             val targetMethod = acquireMapViewFactoryFingerprint.method

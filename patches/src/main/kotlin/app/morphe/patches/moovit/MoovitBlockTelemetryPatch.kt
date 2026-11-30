@@ -43,6 +43,7 @@ private val moovitTelemetryResourcePatch = resourcePatch(
             "com.google.android.libraries.ads.mobile.sdk.common.AdActivity",
             "com.facebook.ads.AudienceNetworkActivity",
             "com.vungle.ads.internal.ui.VungleActivity",
+            "com.vungle.ads.internal.embeddedbrowser.EmbeddedBrowserActivity",
             "com.fyber.inneractive.sdk.activities.InneractiveInternalBrowserActivity",
             "com.fyber.inneractive.sdk.activities.InneractiveFullscreenAdActivity",
             "com.fyber.inneractive.sdk.activities.InneractiveRichMediaVideoPlayerActivityCore",
