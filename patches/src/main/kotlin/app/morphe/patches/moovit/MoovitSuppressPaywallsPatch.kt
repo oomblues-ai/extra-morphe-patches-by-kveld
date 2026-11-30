@@ -7,6 +7,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.string
+import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.shared.Constants.COMPATIBILITY_MOOVIT
 import app.morphe.patches.shared.replaceWithReturnVoid
 import com.android.tools.smali.dexlib2.Opcode
@@ -68,6 +69,22 @@ private val myMoovitPlusGoPremiumCardFingerprint = Fingerprint(
     strings = listOf(string("goPremiumCard", StringComparisonType.EQUALS)),
 )
 
+/**
+ * Inserts [instructions] immediately after `super.onCreate(Bundle)` so early activity exits
+ * do not trigger `SuperNotCalledException`.
+ */
+private fun MutableMethod.addInstructionsAfterSuperOnCreate(instructions: String) {
+    val body = implementation?.instructions?.toList()
+        ?: error("Method $definingClass->$name has no implementation.")
+    val superIndex = body.indexOfFirst { instruction ->
+        instruction.opcode == Opcode.INVOKE_SUPER &&
+            (instruction as? ReferenceInstruction)?.reference?.toString()
+                ?.contains("->onCreate(Landroid/os/Bundle;)V") == true
+    }
+    check(superIndex >= 0) { "super.onCreate call not found in $definingClass->$name." }
+    addInstructions(superIndex + 1, instructions.trimIndent())
+}
+
 @Suppress("unused")
 val moovitSuppressPaywallsPatch = bytecodePatch(
     name = "Suppress Paywalls",
@@ -81,34 +98,20 @@ val moovitSuppressPaywallsPatch = bytecodePatch(
 
         // 1. Onboarding activity -> finish onboarding right after super.onCreate().
         // Returning before super.onCreate() raises SuperNotCalledException and kills the process.
-        val onboardingInstructions = moovitPlusOnboardingActivityFingerprint.method.implementation!!.instructions.toList()
-        val onboardingSuperIndex = onboardingInstructions.indexOfFirst { instruction ->
-            instruction.opcode == Opcode.INVOKE_SUPER &&
-                (instruction as? ReferenceInstruction)?.reference.toString()?.contains("->onCreate(Landroid/os/Bundle;)V") == true
-        }
-        check(onboardingSuperIndex >= 0) { "super.onCreate call not found in MoovitSubscriptionOnBoardingActivity.onCreate." }
-        moovitPlusOnboardingActivityFingerprint.method.addInstructions(
-            onboardingSuperIndex + 1,
+        moovitPlusOnboardingActivityFingerprint.method.addInstructionsAfterSuperOnCreate(
             """
                 invoke-direct {p0}, Lcom/moovit/app/plus/onboarding/MoovitSubscriptionOnBoardingActivity;->finishOnboarding()V
                 return-void
-            """.trimIndent(),
+            """,
         )
         patched++
 
         // 2. MoovitSubscriptionActivity -> exit right after super.onCreate() (same reason as hook 1).
-        val plusActivityInstructions = moovitPlusActivityOnReadyFingerprint.method.implementation!!.instructions.toList()
-        val plusActivitySuperIndex = plusActivityInstructions.indexOfFirst { instruction ->
-            instruction.opcode == Opcode.INVOKE_SUPER &&
-                (instruction as? ReferenceInstruction)?.reference.toString()?.contains("->onCreate(Landroid/os/Bundle;)V") == true
-        }
-        check(plusActivitySuperIndex >= 0) { "super.onCreate call not found in MoovitSubscriptionActivity.onCreate." }
-        moovitPlusActivityOnReadyFingerprint.method.addInstructions(
-            plusActivitySuperIndex + 1,
+        moovitPlusActivityOnReadyFingerprint.method.addInstructionsAfterSuperOnCreate(
             """
                 invoke-virtual {p0}, Landroid/app/Activity;->finish()V
                 return-void
-            """.trimIndent(),
+            """,
         )
         patched++
 
