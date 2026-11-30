@@ -6,14 +6,11 @@ import app.morphe.patcher.patch.booleanOption
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
 import app.morphe.patcher.patch.stringOption
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
+import app.morphe.patcher.util.addMethod
 import app.morphe.patches.shared.Constants.COMPATIBILITY_MOOVIT
 import app.morphe.patches.shared.setApplicationMetaData
 import app.morphe.patches.shared.sharedExtensionPatch
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 import org.w3c.dom.Element
 
 private val mapsApiKeyOption = stringOption(
@@ -101,28 +98,16 @@ val moovitFixGoogleMapsPatch = bytecodePatch(
                 "invoke-static {p1}, Lcom/kveld9/morphe/extra/extension/MoovitHelper;->init(Landroid/content/Context;)V",
             )
         } else {
-            val method = MutableMethod(
-                ImmutableMethod(
-                    "Lcom/moovit/MoovitApplication;",
-                    "attachBaseContext",
-                    listOf(ImmutableMethodParameter("Landroid/content/Context;", emptySet(), null)),
-                    "V",
-                    AccessFlags.PROTECTED.value,
-                    emptySet(),
-                    null,
-                    MutableMethodImplementation(2)
-                )
-            ).apply {
-                addInstructions(
-                    0,
-                    """
-                        invoke-super {p0, p1}, Landroid/app/Application;->attachBaseContext(Landroid/content/Context;)V
-                        invoke-static {p1}, Lcom/kveld9/morphe/extra/extension/MoovitHelper;->init(Landroid/content/Context;)V
-                        return-void
-                    """.trimIndent()
-                )
-            }
-            appClass.methods.add(method)
+            appClass.addMethod(
+                name = "attachBaseContext",
+                accessFlags = listOf(AccessFlags.PROTECTED),
+                parameters = listOf("Landroid/content/Context;"),
+                smali = """
+                    invoke-super {p0, p1}, Landroid/app/Application;->attachBaseContext(Landroid/content/Context;)V
+                    invoke-static {p1}, Lcom/kveld9/morphe/extra/extension/MoovitHelper;->init(Landroid/content/Context;)V
+                    return-void
+                """,
+            )
         }
         println("[Fix Google Maps] Injected signature spoofing initializer into MoovitApplication.attachBaseContext -> Maps rendering restored.")
 
