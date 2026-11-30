@@ -25,6 +25,7 @@ private val nokoPrintTelemetryResourcePatch = resourcePatch(
             "com.google.android.gms.permission.AD_ID",
             "com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE",
             "com.applovin.array.apphub.permission.BIND_APPHUB_SERVICE",
+            "com.huawei.permission.sec.ACCESS_UDID",
         )
 
         val blockedComponents = setOf(
@@ -114,26 +115,26 @@ val nokoPrintBlockTelemetryPatch = bytecodePatch(
             hookedMethods.add("AppMeasurement.logEventInternal")
         }
 
-        // 3. Stub com.nokoprint.App.v(Exception)V (Crashlytics reporting in 5.28.4)
+        // 3. Stub com.nokoprint.App.s(Exception)V (crash reporting)
         Fingerprint(
             definingClass = "Lcom/nokoprint/App;",
-            name = "v",
+            name = "s",
             parameters = listOf("Ljava/lang/Exception;"),
             returnType = "V",
         ).method.apply {
             replaceWithReturnVoid()
-            hookedMethods.add("App.v(crashlyticsReport)")
+            hookedMethods.add("App.s(crashlyticsReport)")
         }
 
-        // 4. Stub com.nokoprint.App.w(String, Throwable)V (Crashlytics logging in 5.28.4)
+        // 4. Stub com.nokoprint.App.t(String, Throwable)V (crash logging)
         Fingerprint(
             definingClass = "Lcom/nokoprint/App;",
-            name = "w",
+            name = "t",
             parameters = listOf("Ljava/lang/String;", "Ljava/lang/Throwable;"),
             returnType = "V",
         ).method.apply {
             replaceWithReturnVoid()
-            hookedMethods.add("App.w(crashlyticsLog)")
+            hookedMethods.add("App.t(crashlyticsLog)")
         }
 
         // 5. Stub TikTokBusinessSdk.initializeSdk
@@ -158,15 +159,15 @@ val nokoPrintBlockTelemetryPatch = bytecodePatch(
             hookedMethods.add("TikTokBusinessSdk.startTrack")
         }
 
-        // 7. Stub zzez.zzL (Measurement signing certificate telemetry reporting)
+        // 7. Stub zzez.c (Measurement dispatch executor used for signing certificate telemetry)
         Fingerprint(
             definingClass = "Lcom/google/android/gms/internal/measurement/zzez;",
-            name = "zzL",
-            parameters = listOf("Landroid/os/Bundle;"),
+            name = "c",
+            parameters = listOf("Lcom/google/android/gms/internal/measurement/k2;"),
             returnType = "V",
         ).method.apply {
             replaceWithReturnVoid()
-            hookedMethods.add("zzez.zzL")
+            hookedMethods.add("zzez.c")
         }
 
         println("[Block Trackers] Neutralized ${hookedMethods.size} telemetry dispatch methods.")
