@@ -115,11 +115,11 @@ The authoritative patch catalog with descriptions and options is generated in RE
 
 5. **Suppress Paywalls**:
    - **Objective**: Prevent subscription dialogs and upgrade popups from interrupting navigation.
-   - **How**: Finishes `MoovitSubscriptionOnBoardingActivity` and `MoovitSubscriptionActivity` on creation, hides `MoovitSubscriptionMenuItemFragment` and help center menu items, dismisses `MoovitPlusPackagePopupFragment`, suppresses promo cells, and forces the `goPremiumCard` view to GONE visibility.
+   - **How**: Finishes `MoovitSubscriptionOnBoardingActivity` and `MoovitSubscriptionActivity` immediately after `super.onCreate` (returning before the super call raises `SuperNotCalledException` and kills the process), hides `MoovitSubscriptionMenuItemFragment` and help center menu items, dismisses `MoovitPlusPackagePopupFragment`, suppresses promo cells, and forces the `goPremiumCard` view to GONE visibility.
 
 6. **Unlock Moovit+**:
    - **Objective**: Enable Moovit+ premium features locally.
-   - **How**: Forces subscription status checks to return true, sets `SubscriptionPackage` state to `ACTIVE` on initialization, and activates Safe Ride and favorite address search flags.
+   - **How**: Forces subscription status checks to return true and enables the favorite-address search provider flag. The former `SubscriptionPackage` state override and the Safe Ride package-state hook were dropped: `SubscriptionPackage`, `SubscriptionPackageState` and the `premium/packages/safety` state class no longer exist in the APK, and the subscription check alone now drives the premium UI (verified on device: no upgrade call-to-action, no Go Premium card).
 
 ---
 
@@ -134,6 +134,8 @@ None related to resource trimming.
 If map tiles stay blank on very new Android versions, capture the "[Fix Google Maps]" verdict lines from the log when reporting.
 
 If search returns only stops/lines and no Places/Locations section, verify that **Places API (New)** and **Geocoding API** are enabled and allowed by the API key restrictions. The **Use Places API (New)** patch must also be enabled.
+
+The Moovit+ tab itself and server-delivered "Only in Moovit+" upsell sheets rendered inside feature flows (for example the live-location sheet in the payment/account screens) are not suppressed: their container is generic and their text arrives from the backend, so no bytecode hook currently hides them. The subscription call-to-action, the Go Premium card, the promo banner and the drawer subscription rows are removed.
 
 ---
 
