@@ -38,7 +38,7 @@ private val favoriteLocationAddressSearchFingerprint = Fingerprint(
 @Suppress("unused")
 val moovitUnlockPlusPatch = bytecodePatch(
     name = "Unlock Moovit+",
-    description = "Unlocks Moovit+ premium subscription features locally, including Safe Ride and address search in favorites.",
+    description = "Unlocks Moovit+ premium subscription features locally, including address search in favorites.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_MOOVIT)
