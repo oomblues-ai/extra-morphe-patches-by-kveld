@@ -95,14 +95,21 @@ A host-mode runner is registered with the `codeberg-*` and `self-hosted` labels,
 - `GPR_ENABLED`: Repository variable, set to `true`. It is the switch that lets the `Gradle Verification` and `Release` jobs run; while it is unset those jobs skip through their visible status jobs, so a green run does not mean the build or the release was exercised.
 - `GPR_USER` / `GPR_KEY`: only consulted when the `app.morphe.patches` Gradle plugin has to be downloaded again. The runner user keeps a warm Gradle cache, and the upstream GitHub Packages endpoint rejects the stored credentials while the GitHub account stays suspended, so a cold cache needs a reachable mirror before the jobs can build.
 - `RENOVATE_TOKEN`: Personal access token for the scheduled Renovate workflow.
-- Required variables for publishing: `FORGEJO_API_URL=https://git.kvkdns.org/api/v1`, `FORGEJO_TOKEN` (a Forgejo access token, stored at `~/.config/forgejo/token`) and `GIT_CREDENTIALS` with the same token so semantic-release can push over HTTPS and emit public changelog links. The legacy `CODEBERG_API_URL` and `CODEBERG_TOKEN` names are still accepted as fallbacks.
+- Required variables for publishing: `FORGEJO_API_URL=https://git.kvkdns.org/api/v1`, `FORGEJO_TOKEN` (a Forgejo access token, stored at `~/.config/forgejo/token`) and `GIT_CREDENTIALS` with the same token so semantic-release can push over HTTPS and emit public changelog links.
+- Codeberg mirroring (`codeberg.org/kveld9/kveld-extra-morphe-patches`): `.forgejo/workflows/release.yml` runs `.github/scripts/mirror-codeberg.js` after `semantic-release` to push `main`/tags and upload the `.mpp` release asset to Codeberg whenever `secrets.CODEBERG_TOKEN` is set (set `CODEBERG_MIRROR_ENABLED=true` to fail loud if the secret is missing). `patches-bundle.json` points `download_url` at `codeberg.org`, while the `.mpp` is uploaded to both hosts and Actions stay disabled on Codeberg.
 
-Releases trigger automatically on every push to `main`, or manually through the `Release` workflow (`workflow_dispatch`). This repository has no experimental channel: it releases stable versions only. Semantic-release derives the version from Conventional Commits since the last tag and publishes the `.mpp` artifact to the self-hosted Forgejo instance releases.
+Releases trigger automatically on every push to `main`, or manually through the `Release` workflow (`workflow_dispatch`). This repository has no experimental channel: it releases stable versions only. Semantic-release derives the version from Conventional Commits since the last tag, publishes the `.mpp` artifact to the self-hosted Forgejo instance releases, and mirrors it to Codeberg when configured.
 
 ### Local Fallback
 
-If running in an environment without hosted CI/CD credentials, run `scripts/release.sh`. It reads the token from `~/.config/forgejo/token` (override with `FORGEJO_TOKEN_FILE` or `FORGEJO_TOKEN`), uses it for the release API and `.mpp` upload, and rewrites git to the LAN SSH `origin` so the public links come from `package.json` without pushing over the public endpoint:
+If running in an environment without hosted CI/CD credentials, run `scripts/release.sh`. It reads the Forgejo token from `~/.config/forgejo/token` (override with `FORGEJO_TOKEN_FILE` or `FORGEJO_TOKEN`), uses it for the Forgejo release API and `.mpp` upload, rewrites git to the LAN SSH `origin` so the public links come from `package.json` without pushing over the public endpoint, and then invokes `.github/scripts/mirror-codeberg.js` using `~/.config/codeberg/token` (or `CODEBERG_TOKEN` / `CODEBERG_TOKEN_FILE`):
 
 ```bash
 scripts/release.sh
+```
+
+To backfill Codeberg manually after creating the repository there:
+
+```bash
+node .github/scripts/mirror-codeberg.js --all-branches --tag v<version>
 ```

@@ -60,4 +60,14 @@ if [ "$ORIGIN_URL" != "$PUBLIC_URL" ] && [[ "$ORIGIN_URL" == ssh://* || "$ORIGIN
 fi
 
 cd "$REPO_ROOT"
-exec npx semantic-release --noCi "$@"
+npx semantic-release --noCi "$@"
+
+MIRROR_ARGS=()
+for arg in "$@"; do
+    if [ "$arg" = "--dry-run" ] || [ "$arg" = "-d" ]; then
+        MIRROR_ARGS+=("--dry-run")
+        break
+    fi
+done
+
+node "${REPO_ROOT}/.github/scripts/mirror-codeberg.js" "${MIRROR_ARGS[@]}"

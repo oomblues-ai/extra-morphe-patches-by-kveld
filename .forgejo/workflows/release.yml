@@ -73,6 +73,15 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GPR_KEY }}
         run: ./gradlew :patches:buildAndroid --no-daemon
 
+      - name: Mirror to Codeberg
+        env:
+          CODEBERG_TOKEN: ${{ secrets.CODEBERG_TOKEN }}
+          CODEBERG_MIRROR_ENABLED: ${{ vars.CODEBERG_MIRROR_ENABLED }}
+          CODEBERG_OWNER: ${{ vars.CODEBERG_OWNER }}
+          FORGEJO_TOKEN: ${{ github.token }}
+          FORGEJO_API_URL: ${{ github.server_url }}/api/v1
+        run: node .github/scripts/mirror-codeberg.js
+
   release-status:
     name: Release status
     runs-on: codeberg-tiny
