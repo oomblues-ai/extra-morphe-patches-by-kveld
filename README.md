@@ -110,9 +110,9 @@ To use them, add `kveld9/kveld-morphe-patches` as a second source in Morphe Mana
 
 **Supported versions:**
 
-| 12.45.1-prod.01 |
+| 12.46.1-prod.01 |
 | :---: |
-| Download com.twitter.android v12.45.1-prod.01 (APKM) arm64-v8a 480-640dpi versionCode 312451001 (BUNDLE 28 S) from APKMirror |
+| Download com.twitter.android v12.46.1-prod.01 (APKM) arm64-v8a 480-640dpi versionCode 312461001 (BUNDLE 28 S) from APKMirror |
 
 | Patch | Description | Options |
 |----------|----------------|-----------|
@@ -178,9 +178,9 @@ To use them, add `kveld9/kveld-morphe-patches` as a second source in Morphe Mana
 
 **Supported versions:**
 
-| 5.205.0.1815 |
+| 5.206.0.1816 |
 | :---: |
-| Download com.tranzmate v5.205.0.1815 (APKM) arm64-v8a 160-640dpi versionCode 1815 (BUNDLE) from APKMirror |
+| Download com.tranzmate v5.206.0.1816 (APKM) arm64-v8a 160-640dpi versionCode 1816 (BUNDLE) from APKMirror |
 
 | Patch | Description | Options |
 |----------|----------------|-----------|
@@ -188,7 +188,7 @@ To use them, add `kveld9/kveld-morphe-patches` as a second source in Morphe Mana
 | **Fix Google Maps** | Restores Google Maps rendering by spoofing the original package signature to Google Play Services. | • Google Maps Platform API key<br>• Force Google Maps engine |
 | **Remove Ads** | Hides banner and inline ads and neutralizes ad unit ID lookups. |  |
 | **Suppress Paywalls** | Suppresses subscription paywalls, onboarding upgrade dialogs, and promotional cards. |  |
-| **Unlock Moovit+** | Unlocks Moovit+ premium subscription features locally, including Safe Ride and address search in favorites. |  |
+| **Unlock Moovit+** | Unlocks Moovit+ premium subscription features locally, including address search in favorites. |  |
 | **Use Places API (New)** | Switches search autocomplete from Places API (Legacy) to Places API (New). Legacy Places is not available in new Cloud projects. Requires Places API (New) to be enabled for the API key. |  |
 
 </details>

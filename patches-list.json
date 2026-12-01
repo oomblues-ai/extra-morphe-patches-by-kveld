@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.34.4",
+  "version": "1.34.5",
   "patches": [
     {
       "name": "AR Effects Slimmer",
@@ -43,11 +43,11 @@
           "signatures": null,
           "targets": [
             {
-              "version": "12.45.1-prod.01",
+              "version": "12.46.1-prod.01",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
-              "description": "Download com.twitter.android v12.45.1-prod.01 (APKM) arm64-v8a 480-640dpi versionCode 312451001 (BUNDLE 28 S) from APKMirror"
+              "description": "Download com.twitter.android v12.46.1-prod.01 (APKM) arm64-v8a 480-640dpi versionCode 312461001 (BUNDLE 28 S) from APKMirror"
             }
           ]
         }
@@ -211,11 +211,11 @@
           "signatures": null,
           "targets": [
             {
-              "version": "5.205.0.1815",
+              "version": "5.206.0.1816",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
-              "description": "Download com.tranzmate v5.205.0.1815 (APKM) arm64-v8a 160-640dpi versionCode 1815 (BUNDLE) from APKMirror"
+              "description": "Download com.tranzmate v5.206.0.1816 (APKM) arm64-v8a 160-640dpi versionCode 1816 (BUNDLE) from APKMirror"
             }
           ]
         }
@@ -267,11 +267,11 @@
           "signatures": null,
           "targets": [
             {
-              "version": "12.45.1-prod.01",
+              "version": "12.46.1-prod.01",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
-              "description": "Download com.twitter.android v12.45.1-prod.01 (APKM) arm64-v8a 480-640dpi versionCode 312451001 (BUNDLE 28 S) from APKMirror"
+              "description": "Download com.twitter.android v12.46.1-prod.01 (APKM) arm64-v8a 480-640dpi versionCode 312461001 (BUNDLE 28 S) from APKMirror"
             }
           ]
         }
@@ -656,11 +656,11 @@
           "signatures": null,
           "targets": [
             {
-              "version": "5.205.0.1815",
+              "version": "5.206.0.1816",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
-              "description": "Download com.tranzmate v5.205.0.1815 (APKM) arm64-v8a 160-640dpi versionCode 1815 (BUNDLE) from APKMirror"
+              "description": "Download com.tranzmate v5.206.0.1816 (APKM) arm64-v8a 160-640dpi versionCode 1816 (BUNDLE) from APKMirror"
             }
           ]
         }
@@ -907,11 +907,11 @@
           "signatures": null,
           "targets": [
             {
-              "version": "5.205.0.1815",
+              "version": "5.206.0.1816",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
-              "description": "Download com.tranzmate v5.205.0.1815 (APKM) arm64-v8a 160-640dpi versionCode 1815 (BUNDLE) from APKMirror"
+              "description": "Download com.tranzmate v5.206.0.1816 (APKM) arm64-v8a 160-640dpi versionCode 1816 (BUNDLE) from APKMirror"
             }
           ]
         }
@@ -1279,11 +1279,11 @@
           "signatures": null,
           "targets": [
             {
-              "version": "5.205.0.1815",
+              "version": "5.206.0.1816",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
-              "description": "Download com.tranzmate v5.205.0.1815 (APKM) arm64-v8a 160-640dpi versionCode 1815 (BUNDLE) from APKMirror"
+              "description": "Download com.tranzmate v5.206.0.1816 (APKM) arm64-v8a 160-640dpi versionCode 1816 (BUNDLE) from APKMirror"
             }
           ]
         }
@@ -1292,7 +1292,7 @@
     },
     {
       "name": "Unlock Moovit+",
-      "description": "Unlocks Moovit+ premium subscription features locally, including Safe Ride and address search in favorites.",
+      "description": "Unlocks Moovit+ premium subscription features locally, including address search in favorites.",
       "default": true,
       "dependencies": [],
       "compatiblePackages": [
@@ -1305,11 +1305,11 @@
           "signatures": null,
           "targets": [
             {
-              "version": "5.205.0.1815",
+              "version": "5.206.0.1816",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
-              "description": "Download com.tranzmate v5.205.0.1815 (APKM) arm64-v8a 160-640dpi versionCode 1815 (BUNDLE) from APKMirror"
+              "description": "Download com.tranzmate v5.206.0.1816 (APKM) arm64-v8a 160-640dpi versionCode 1816 (BUNDLE) from APKMirror"
             }
           ]
         }
@@ -1567,11 +1567,11 @@
           "signatures": null,
           "targets": [
             {
-              "version": "5.205.0.1815",
+              "version": "5.206.0.1816",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
-              "description": "Download com.tranzmate v5.205.0.1815 (APKM) arm64-v8a 160-640dpi versionCode 1815 (BUNDLE) from APKMirror"
+              "description": "Download com.tranzmate v5.206.0.1816 (APKM) arm64-v8a 160-640dpi versionCode 1816 (BUNDLE) from APKMirror"
             }
           ]
         }

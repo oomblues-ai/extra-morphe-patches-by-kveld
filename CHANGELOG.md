@@ -1,3 +1,15 @@
+## [1.34.5](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/compare/v1.34.4...v1.34.5) (2026-12-01)
+
+### Bug Fixes
+
+* **moovit:** retarget bytecode hooks for 5.206.0.1816 obfuscation ([8eb8f1d](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/8eb8f1dfbbc83be98b42c1a8ba6fb91bf4f777db))
+* **moovit:** support 5.206.0.1816 ([a420d06](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/a420d0647eab086317bdb2ff433045e4659a5179))
+* **twitter:** support 12.46.1-prod.01 ([e1e9aae](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/e1e9aaed069a5399cb6088abbe1e6ad64eafae00))
+
+### Code Refactoring
+
+* **moovit:** share super.onCreate hook helper in Suppress Paywalls ([0ca8027](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/0ca8027c13cff28a3343350f743637cb4c4ddaca))
+
 ## [1.34.4](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/compare/v1.34.3...v1.34.4) (2026-11-30)
 
 ### Bug Fixes
