@@ -33,8 +33,8 @@ The authoritative patch catalog with descriptions and options is generated in RE
    - **How**: Strips advertising identifiers and install referrer permissions, disables AppsFlyer and DataTransport services, and injects opt-out metadata flags.
 
 2. **Moovit Custom Maps API Key**:
-   - **Objective**: Inject the required Google Maps Platform API key.
-   - **How**: Replaces the Google Maps key in the manifest and application strings with the user-provided API key.
+   - **Objective**: Inject a user-owned Google Maps Platform API key when one is provided.
+   - **How**: Replaces the Google Maps key in the manifest and application strings with the user-provided API key. Without a key the patch keeps the built-in key and logs a warning; patching still succeeds.
 
 ### B. Bytecode Dispatcher & Premium Unlocking Layer (`bytecodePatch`)
 
@@ -44,11 +44,11 @@ The authoritative patch catalog with descriptions and options is generated in RE
 
 2. **Fix Google Maps**:
    - **Objective**: Prevent map tile rendering failures on re-signed builds.
-   - **How**: Spoofs original package signatures communicated to Google Play Services and requires a user-owned Google Maps API key injected into AndroidManifest.xml and application strings. The patch spoofs the original package signature and emits a "[Fix Google Maps] Signature spoof active/inactive" verdict line to the user log. Also logs `[Fix Google Maps] SigningInfo spoof active (sha1=...).` or `[Fix Google Maps] Setup note: signingInfo NOT spoofed (<reason>).` to diagnose SigningInfo spoofing. Also probes Google Play Services availability, logging `[Fix Google Maps] Play Services availability: <code>.` to diagnose Google engine support. Provides an opt-in toggle (`forceGoogleMaps`, default `false`) to force the Google Maps engine in the map factory selector instead of the region default. Use this option to validate Google Maps rendering on test devices or in transit regions normally served by OSM/Nutiteq.
+   - **How**: Spoofs original package signatures communicated to Google Play Services and, when a user-owned Google Maps API key is provided, injects it into AndroidManifest.xml and application strings. The patch spoofs the original package signature and emits a "[Fix Google Maps] Signature spoof active/inactive" verdict line to the user log. Also logs `[Fix Google Maps] SigningInfo spoof active (sha1=...).` or `[Fix Google Maps] Setup note: signingInfo NOT spoofed (<reason>).` to diagnose SigningInfo spoofing. Also probes Google Play Services availability, logging `[Fix Google Maps] Play Services availability: <code>.` to diagnose Google engine support. Provides an opt-in toggle (`forceGoogleMaps`, default `false`) to force the Google Maps engine in the map factory selector instead of the region default. Use this option to validate Google Maps rendering on test devices or in transit regions normally served by OSM/Nutiteq.
 
    #### Google Maps API Key Setup Guide
 
-   A personal Google Maps API key is required because the built-in key only works with the original signature.
+   A personal Google Maps API key is recommended for reliable map rendering because the built-in key only works with the original signature. Without it the patch still applies signature spoofing and keeps the built-in key, but map tiles may stay blank.
 
    ##### Step 1: Create an API Key in Google Cloud Console
    1. Open the [Google Cloud Console](https://console.cloud.google.com/).
@@ -87,22 +87,19 @@ The authoritative patch catalog with descriptions and options is generated in RE
    - Google provides a USD 200/month recurring free credit for Google Maps Platform, which covers everyday personal transit usage at zero cost.
    - To avoid unexpected charges, set up a budget alert in **Billing > Budgets & alerts** (e.g. at USD 1.00).
 
-   ##### Step 4: Configure the Patch Option
+   ##### Step 4: Configure the Patch Option (Optional)
    - In **Morphe Manager**: Select Moovit, configure the options for the **Fix Google Maps** patch, and paste your key into the `mapsApiKey` option field before patching.
    - In **Morphe CLI**: Pass the key through the `mapsApiKey` patch option using your build environment's documented patch-option flag or configuration file.
+   - Leaving the option empty is allowed: patching succeeds, but Google Maps rendering is not guaranteed.
 
    ##### Step 5: Verification & Logs
    When a valid key is provided, the patcher log confirms injection during the build:
    ```text
    [Fix Google Maps] Injected custom Google Maps API key into AndroidManifest.xml and strings.xml.
    ```
-   If the `mapsApiKey` option is omitted, the patcher framework aborts before patching starts:
+   If the `mapsApiKey` option is omitted or left blank, patching continues and the log reports the degraded state:
    ```text
-   The option mapsApiKey requires a value, but the value was null
-   ```
-   If the option is provided but left blank or empty, the patch aborts with:
-   ```text
-   [Fix Google Maps] A personal Google Maps API key is required. See docs/apps/moovit.md, section Fix Google Maps.
+   [Fix Google Maps] Skipped custom API key injection: no mapsApiKey provided. Signature spoofing still applies, but Google Maps tiles may stay blank. See docs/apps/moovit.md, section Fix Google Maps.
    ```
 
 3. **Use Places API (New)**:
@@ -131,7 +128,7 @@ None related to resource trimming.
 
 ## 5. Known Limitations
 
-If map tiles stay blank on very new Android versions, capture the "[Fix Google Maps]" verdict lines from the log when reporting.
+If map tiles stay blank, set a personal Google Maps API key through the `mapsApiKey` option first, then capture the "[Fix Google Maps]" verdict lines from the log when reporting.
 
 If search returns only stops/lines and no Places/Locations section, verify that **Places API (New)** and **Geocoding API** are enabled and allowed by the API key restrictions. The **Use Places API (New)** patch must also be enabled.
 

@@ -17,8 +17,8 @@ private val mapsApiKeyOption = stringOption(
     key = "mapsApiKey",
     default = null,
     title = "Google Maps Platform API key",
-    description = "Personal Google Maps Platform API key. Required because the built-in key only works with the original signature.",
-    required = true,
+    description = "Personal Google Maps Platform API key. Leave it empty to keep the built-in key, which may produce blank map tiles on re-signed builds.",
+    required = false,
 )
 
 private val forceGoogleMapsOption = booleanOption(
@@ -39,7 +39,8 @@ private val moovitMapsApiKeyResourcePatch = resourcePatch(
     execute {
         val key = mapsApiKeyOption.value
         if (key.isNullOrBlank()) {
-            error("[Fix Google Maps] A personal Google Maps API key is required. See docs/apps/moovit.md, section Fix Google Maps.")
+            println("[Fix Google Maps] Skipped custom API key injection: no mapsApiKey provided. Signature spoofing still applies, but Google Maps tiles may stay blank. See docs/apps/moovit.md, section Fix Google Maps.")
+            return@execute
         }
 
         val cleanKey = key.trim()
