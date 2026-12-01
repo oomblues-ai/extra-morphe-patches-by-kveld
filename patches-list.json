@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.34.5",
+  "version": "1.34.6",
   "patches": [
     {
       "name": "AR Effects Slimmer",
@@ -669,8 +669,8 @@
         {
           "key": "mapsApiKey",
           "title": "Google Maps Platform API key",
-          "description": "Personal Google Maps Platform API key. Required because the built-in key only works with the original signature.",
-          "required": true,
+          "description": "Personal Google Maps Platform API key. Leave it empty to keep the built-in key, which may produce blank map tiles on re-signed builds.",
+          "required": false,
           "type": "java.lang.String (Kotlin reflection is not available)",
           "default": null,
           "values": null

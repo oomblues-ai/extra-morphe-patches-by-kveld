@@ -1,3 +1,9 @@
+## [1.34.6](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/compare/v1.34.5...v1.34.6) (2026-12-01)
+
+### Bug Fixes
+
+* **moovit:** keep patching when no Google Maps API key is set ([43a5386](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/43a5386b4826214a91769a433e4e7ebe267a8e67))
+
 ## [1.34.5](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/compare/v1.34.4...v1.34.5) (2026-12-01)
 
 ### Bug Fixes
