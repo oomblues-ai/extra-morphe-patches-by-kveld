@@ -5,7 +5,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
 import app.morphe.patches.shared.Constants
-import app.morphe.patches.shared.ensureRegisterCount
 import app.morphe.patches.shared.replaceWithReturnBoolean
 import app.morphe.patches.shared.replaceWithReturnInt
 import app.morphe.patches.shared.replaceWithReturnVoid
@@ -234,14 +233,13 @@ val xiaomiEarbudsOfflineOnlyPatch = bytecodePatch(
             parameters = listOf("Ljava/lang/String;"),
             returnType = "Ljava/util/List;",
         ).method.apply {
-            ensureRegisterCount(2)
             addInstructions(
                 0,
                 """
-                    new-instance v0, Ljava/net/UnknownHostException;
-                    const-string v1, "Offline mode active"
-                    invoke-direct {v0, v1}, Ljava/net/UnknownHostException;-><init>(Ljava/lang/String;)V
-                    throw v0
+                    new-instance t0, Ljava/net/UnknownHostException;
+                    const-string t1, "Offline mode active"
+                    invoke-direct {t0, t1}, Ljava/net/UnknownHostException;-><init>(Ljava/lang/String;)V
+                    throw t0
                 """.trimIndent(),
             )
             hookedMethods.add("DnsSystem.lookup")

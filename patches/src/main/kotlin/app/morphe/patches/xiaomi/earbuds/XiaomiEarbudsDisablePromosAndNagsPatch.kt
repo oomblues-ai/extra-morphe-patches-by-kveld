@@ -4,7 +4,6 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patches.shared.Constants
-import app.morphe.patches.shared.ensureRegisterCount
 import app.morphe.patches.shared.replaceWithReturnBoolean
 import app.morphe.patches.shared.replaceWithReturnVoid
 
@@ -120,23 +119,22 @@ val xiaomiEarbudsDisablePromosAndNagsPatch = bytecodePatch(
             parameters = listOf(),
             returnType = "Ljava/lang/String;",
         ).method.apply {
-            ensureRegisterCount(3)
             addInstructions(
                 0,
                 """
                     invoke-virtual {p0}, Lcom/xiaomi/fitness/login/preference/RegionSelectPreference;->getKEY_CURRENT_REGION()Ljava/lang/String;
-                    move-result-object v0
-                    if-eqz v0, :cond_default
-                    invoke-virtual {v0}, Ljava/lang/String;->length()I
-                    move-result v1
-                    if-eqz v1, :cond_default
-                    sget-object v1, Ljava/util/Locale;->US:Ljava/util/Locale;
-                    invoke-virtual {v0, v1}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
-                    move-result-object v0
-                    return-object v0
+                    move-result-object t0
+                    if-eqz t0, :cond_default
+                    invoke-virtual {t0}, Ljava/lang/String;->length()I
+                    move-result t1
+                    if-eqz t1, :cond_default
+                    sget-object t1, Ljava/util/Locale;->US:Ljava/util/Locale;
+                    invoke-virtual {t0, t1}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+                    move-result-object t0
+                    return-object t0
                     :cond_default
-                    const-string v0, "us"
-                    return-object v0
+                    const-string t0, "us"
+                    return-object t0
                 """.trimIndent(),
             )
             hookedMethods.add("RegionSelectPreference.getCurrentRegion")
@@ -216,19 +214,18 @@ val xiaomiEarbudsDisablePromosAndNagsPatch = bytecodePatch(
             parameters = listOf(),
             returnType = "V",
         ).method.apply {
-            ensureRegisterCount(3)
             addInstructions(
                 0,
                 """
                     invoke-static {}, Lcom/mi/earphone/bluetoothsdk/util/CheckPermissionUtilKt;->isBluetoothPermissionGrantedForS()Z
-                    move-result v0
-                    if-nez v0, :cond_skip
+                    move-result t0
+                    if-nez t0, :cond_skip
                     invoke-static {p0}, Lcom/mi/earphone/settings/ui/DeviceSettingsFragment;->access${'$'}getMPermissionRequestLauncher${'$'}p(Lcom/mi/earphone/settings/ui/DeviceSettingsFragment;)Landroidx/activity/result/ActivityResultLauncher;
-                    move-result-object v0
-                    if-eqz v0, :cond_skip
+                    move-result-object t0
+                    if-eqz t0, :cond_skip
                     invoke-static {}, Lcom/mi/earphone/bluetoothsdk/util/CheckPermissionUtilKt;->getBluetoothPermissionsForAndroidS()[Ljava/lang/String;
-                    move-result-object v1
-                    invoke-virtual {v0, v1}, Landroidx/activity/result/ActivityResultLauncher;->launch(Ljava/lang/Object;)V
+                    move-result-object t1
+                    invoke-virtual {t0, t1}, Landroidx/activity/result/ActivityResultLauncher;->launch(Ljava/lang/Object;)V
                     :cond_skip
                     return-void
                 """.trimIndent(),
