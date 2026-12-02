@@ -2,8 +2,10 @@ package app.morphe.patches.hevy
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
+import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.Constants
 import app.morphe.patches.shared.replaceWithReturnVoid
 import org.w3c.dom.Element
@@ -213,27 +215,28 @@ val hevyBlockTelemetryPatch = bytecodePatch(
                 "Z",
             ),
         )
-        networkingFp.method.addInstructions(
+        val networkingMethod = networkingFp.method
+        networkingMethod.addInstructions(
             0,
             """
                 if-eqz p2, :cond_proceed
-                const-string v0, "amplitude.com"
-                invoke-virtual {p2, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-                move-result v0
-                if-nez v0, :cond_sink
-                const-string v0, "api.branch.io"
-                invoke-virtual {p2, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-                move-result v0
-                if-nez v0, :cond_sink
-                const-string v0, "sentry.io"
-                invoke-virtual {p2, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-                move-result v0
-                if-nez v0, :cond_sink
+                const-string t0, "amplitude.com"
+                invoke-virtual {p2, t0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+                move-result t0
+                if-nez t0, :cond_sink
+                const-string t0, "api.branch.io"
+                invoke-virtual {p2, t0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+                move-result t0
+                if-nez t0, :cond_sink
+                const-string t0, "sentry.io"
+                invoke-virtual {p2, t0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+                move-result t0
+                if-nez t0, :cond_sink
                 goto :cond_proceed
                 :cond_sink
                 const-string p2, "http://0.0.0.0"
-                :cond_proceed
             """.trimIndent(),
+            ExternalLabel("cond_proceed", networkingMethod.getInstruction(0)),
         )
         hookedMethods.add("NetworkingModule.sendRequest")
 
