@@ -2,7 +2,6 @@ package app.morphe.patches.shared
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.removeInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.removeInstructions
@@ -194,7 +193,7 @@ fun MutableMethod.wrapWithScratchRegisters(
     clearTryBlocks()
     ensureRegisterCount(originalRegisterCount + scratch)
     removeInstructions(0, originalInstructionCount)
-    addInstructionsWithLabels(0, wrapperSmali)
+    addInstructions(0, wrapperSmali)
     return true
 }
 
@@ -210,7 +209,7 @@ fun MutableMethod.addInstructionsAtControlFlowLabel(
     vararg externalLabels: ExternalLabel,
 ) {
     addInstruction(insertIndex + 1, getInstruction(insertIndex))
-    addInstructionsWithLabels(insertIndex + 1, instructions, *externalLabels)
+    addInstructions(insertIndex + 1, instructions, *externalLabels)
     removeInstruction(insertIndex)
 }
 
