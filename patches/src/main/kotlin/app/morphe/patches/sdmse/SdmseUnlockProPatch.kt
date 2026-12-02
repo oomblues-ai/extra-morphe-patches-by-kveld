@@ -51,9 +51,9 @@ private const val PATCH_LOG_PREFIX = "[Unlock Pro]"
 //
 // In 2.2.3-rc0, .registers 5 maps p0..p4:
 //   p0 = this
-//   v1 = scratch register / isPro:Z parameter
-// Injecting `const/4 v1, 0x1` and `iput-boolean v1, p0, ...->isPro:Z` immediately before
-// RETURN_VOID safely overrides whatever parameter was passed to the constructor.
+//   v1 = isPro:Z parameter
+// Injecting `const/4 t0, 0x1` and `iput-boolean t0, p0, ...->isPro:Z` immediately before
+// RETURN_VOID safely overrides whatever parameter was passed to the constructor without clobbering live registers.
 private val UpgradeInfoConstructorFingerprint = Fingerprint(
     definingClass = FOSS_INFO_CLASS,
     name = "<init>",
@@ -153,8 +153,8 @@ private fun hookInfoConstructor(method: MutableMethod) {
     method.addInstructions(
         returnIndex,
         """
-            const/4 v1, 0x1
-            iput-boolean v1, p0, $FOSS_INFO_CLASS->$FIELD_IS_PRO:$TYPE_BOOLEAN
+            const/4 t0, 0x1
+            iput-boolean t0, p0, $FOSS_INFO_CLASS->$FIELD_IS_PRO:$TYPE_BOOLEAN
         """.trimIndent(),
     )
 }
