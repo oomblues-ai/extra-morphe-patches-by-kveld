@@ -89,12 +89,11 @@ val moovitRemoveAdsPatch = bytecodePatch(
         val returnInstruction = instructions.elementAt(returnIndex) as? OneRegisterInstruction
             ?: throw PatchException("RETURN_OBJECT in AdFreeMenuItemFragment.onCreateView is not OneRegisterInstruction")
         val viewReg = returnInstruction.registerA
-        val goneReg = if (viewReg == 0) 1 else 0
         method.addInstructions(
             returnIndex,
             """
-                const/16 v$goneReg, 0x8
-                invoke-virtual {v$viewReg, v$goneReg}, Landroid/view/View;->setVisibility(I)V
+                const/16 t0, 0x8
+                invoke-virtual {v$viewReg, t0}, Landroid/view/View;->setVisibility(I)V
             """.trimIndent(),
         )
         patched++
