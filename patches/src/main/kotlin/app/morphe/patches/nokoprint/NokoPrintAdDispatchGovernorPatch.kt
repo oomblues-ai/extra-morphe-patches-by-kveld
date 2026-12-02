@@ -1,13 +1,12 @@
 package app.morphe.patches.nokoprint
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.removeInstructions
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
 import app.morphe.patches.shared.Constants
 import app.morphe.patches.shared.clearTryBlocks
-import app.morphe.patches.shared.ensureRegisterCount
 import app.morphe.patches.shared.replaceWithReturnBoolean
 import app.morphe.patches.shared.replaceWithReturnVoid
 import org.w3c.dom.Element
@@ -187,20 +186,19 @@ val nokoPrintAdDispatchGovernorPatch = bytecodePatch(
             returnType = "V",
         ).method.apply {
             clearTryBlocks()
-            ensureRegisterCount(4)
             val count = implementation?.instructions?.count() ?: 0
             if (count > 0) {
                 removeInstructions(0, count)
             }
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                 if-eqz p1, :cond_skip_h
                 invoke-virtual {p1}, Lcom/nokoprint/ActivityRoot;->h()V
                 :cond_skip_h
                 if-eqz p0, :cond_skip_cb
-                const/4 v0, 0x0
-                invoke-virtual {p0, v0}, Lcom/google/android/material/carousel/f;->b(Lcom/nokoprint/k4;)V
+                const/4 t0, 0x0
+                invoke-virtual {p0, t0}, Lcom/google/android/material/carousel/f;->b(Lcom/nokoprint/k4;)V
                 :cond_skip_cb
                 return-void
                 """.trimIndent(),
@@ -220,7 +218,7 @@ val nokoPrintAdDispatchGovernorPatch = bytecodePatch(
             if (count > 0) {
                 removeInstructions(0, count)
             }
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                 if-eqz p1, :cond_skip_h
@@ -247,17 +245,17 @@ val nokoPrintAdDispatchGovernorPatch = bytecodePatch(
             if (count > 0) {
                 removeInstructions(0, count)
             }
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                 if-eqz p0, :cond_skip_h
                 invoke-virtual {p0}, Lcom/nokoprint/ActivityRoot;->h()V
                 :cond_skip_h
                 if-eqz p2, :cond_skip_run
-                iget-object v0, p2, Landroidx/compose/runtime/b1;->d:Ljava/lang/Object;
-                check-cast v0, Ljava/lang/Runnable;
-                if-eqz v0, :cond_skip_run
-                invoke-interface {v0}, Ljava/lang/Runnable;->run()V
+                iget-object t0, p2, Landroidx/compose/runtime/b1;->d:Ljava/lang/Object;
+                check-cast t0, Ljava/lang/Runnable;
+                if-eqz t0, :cond_skip_run
+                invoke-interface {t0}, Ljava/lang/Runnable;->run()V
                 :cond_skip_run
                 return-void
                 """.trimIndent(),
