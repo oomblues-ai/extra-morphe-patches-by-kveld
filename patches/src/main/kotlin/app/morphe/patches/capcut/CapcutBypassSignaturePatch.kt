@@ -8,7 +8,6 @@ import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.string
 import app.morphe.patches.shared.Constants
 import app.morphe.patches.shared.clearTryBlocks
-import app.morphe.patches.shared.ensureRegisterCount
 import app.morphe.patches.shared.replaceWithReturnBoolean
 import app.morphe.patches.shared.replaceWithReturnVoid
 import app.morphe.patches.shared.sharedExtensionPatch
@@ -144,13 +143,12 @@ val capcutBypassSignaturePatch = bytecodePatch(
         val pglReportMethod = PglSignatureReportFingerprint.methodOrNull
             ?: error("[CapCut Signature Report] com.pgl.ssdk.t;->f() fingerprint did not resolve.")
         pglReportMethod.clearTryBlocks()
-        pglReportMethod.ensureRegisterCount(1)
         pglReportMethod.removeInstructions(0, pglReportMethod.implementation?.instructions?.count() ?: 0)
         pglReportMethod.addInstructions(
             0,
             """
-                const-string v0, "52:CD:57:3E:F0:AA:FF:4C:18:8A:72:6D:37:40:1A:73:DF:7E:B0:6D"
-                return-object v0
+                const-string t0, "52:CD:57:3E:F0:AA:FF:4C:18:8A:72:6D:37:40:1A:73:DF:7E:B0:6D"
+                return-object t0
             """.trimIndent(),
         )
         patched++

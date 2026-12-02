@@ -2,7 +2,9 @@ package app.morphe.patches.capcut
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.Constants
 import com.android.tools.smali.dexlib2.AccessFlags
 
@@ -79,60 +81,60 @@ val capcutBypassEffectsPatch = bytecodePatch(
         patched++
 
         // Inject per-install stable UUID into EffectConfiguration$Builder.deviceId
-        // Scratch registers: v0 and v1 (locals; p0 is v2 and p1 is v3 in this method).
         // p0 (this) is strictly read-only and never clobbered.
         val builderDeviceIdSmali = """
-            iget-object v0, p0, $BUILDER_CLASS->${builderContextField.name}:Landroid/content/Context;
-            if-nez v0, :cond_has_context
+            iget-object t0, p0, $BUILDER_CLASS->${builderContextField.name}:Landroid/content/Context;
+            if-nez t0, :cond_has_context
             invoke-static {}, Landroid/app/ActivityThread;->currentApplication()Landroid/app/Application;
-            move-result-object v0
+            move-result-object t0
             :cond_has_context
-            if-eqz v0, :cond_skip
-            const-string v1, "$PREFS_FILE"
+            if-eqz t0, :cond_skip
+            const-string t1, "$PREFS_FILE"
             const/4 p1, 0x0
-            invoke-virtual {v0, v1, p1}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
-            move-result-object v0
-            const-string v1, "$PREFS_KEY"
+            invoke-virtual {t0, t1, p1}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+            move-result-object t0
+            const-string t1, "$PREFS_KEY"
             const/4 p1, 0x0
-            invoke-interface {v0, v1, p1}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-            move-result-object v1
-            if-eqz v1, :cond_create
-            move-object p1, v1
+            invoke-interface {t0, t1, p1}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+            move-result-object t1
+            if-eqz t1, :cond_create
+            move-object p1, t1
             goto :cond_skip
             :cond_create
             invoke-static {}, Ljava/util/UUID;->randomUUID()Ljava/util/UUID;
-            move-result-object v1
-            invoke-virtual {v1}, Ljava/util/UUID;->toString()Ljava/lang/String;
+            move-result-object t1
+            invoke-virtual {t1}, Ljava/util/UUID;->toString()Ljava/lang/String;
             move-result-object p1
-            invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences${'$'}Editor;
-            move-result-object v0
-            const-string v1, "$PREFS_KEY"
-            invoke-interface {v0, v1, p1}, Landroid/content/SharedPreferences${'$'}Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences${'$'}Editor;
-            move-result-object v0
-            invoke-interface {v0}, Landroid/content/SharedPreferences${'$'}Editor;->apply()V
-            :cond_skip
+            invoke-interface {t0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences${'$'}Editor;
+            move-result-object t0
+            const-string t1, "$PREFS_KEY"
+            invoke-interface {t0, t1, p1}, Landroid/content/SharedPreferences${'$'}Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences${'$'}Editor;
+            move-result-object t0
+            invoke-interface {t0}, Landroid/content/SharedPreferences${'$'}Editor;->apply()V
         """.trimIndent()
 
-        EffectConfigurationBuilderDeviceIdFingerprint.method.addInstructions(
+        val builderDeviceIdMethod = EffectConfigurationBuilderDeviceIdFingerprint.method
+        builderDeviceIdMethod.addInstructions(
             0,
             builderDeviceIdSmali,
+            ExternalLabel("cond_skip", builderDeviceIdMethod.getInstruction(0)),
         )
         patched++
 
         // Keep EffectConfiguration.setDeviceId consistent with the builder value.
-        // Scratch register: v0 (p0 is v1 and p1 is v2 in this method).
         val setDeviceIdSmali = """
-            iget-object v0, p0, $EFFECT_CONFIG_CLASS->mEffectConfig:$EFFECT_CONFIG_INTERNAL_CLASS
-            if-eqz v0, :cond_skip
-            iget-object v0, v0, $EFFECT_CONFIG_INTERNAL_CLASS->e:Ljava/lang/String;
-            if-eqz v0, :cond_skip
-            move-object p1, v0
-            :cond_skip
+            iget-object t0, p0, $EFFECT_CONFIG_CLASS->mEffectConfig:$EFFECT_CONFIG_INTERNAL_CLASS
+            if-eqz t0, :cond_skip
+            iget-object t0, t0, $EFFECT_CONFIG_INTERNAL_CLASS->e:Ljava/lang/String;
+            if-eqz t0, :cond_skip
+            move-object p1, t0
         """.trimIndent()
 
-        EffectConfigurationSetDeviceIdFingerprint.method.addInstructions(
+        val setDeviceIdMethod = EffectConfigurationSetDeviceIdFingerprint.method
+        setDeviceIdMethod.addInstructions(
             0,
             setDeviceIdSmali,
+            ExternalLabel("cond_skip", setDeviceIdMethod.getInstruction(0)),
         )
         patched++
 

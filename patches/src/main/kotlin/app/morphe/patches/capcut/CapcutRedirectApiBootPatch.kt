@@ -220,32 +220,32 @@ val capcutRedirectApiBootPatch = bytecodePatch(
         validDomainMethod.addInstructions(
             returnIndex,
             """
-                sget-object v0, Lcom/bytedance/helios/network/pipeline/ValidDomainManager;->b:Ljava/util/HashSet;
-                const-string v1, "editor-api-v2-boot.capcutapi.com"
-                invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
-                move-result v1
-                const-string v1, "feed-api-v2-boot.capcutapi.com"
-                invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
-                move-result v1
-                const-string v1, "commerce-api-v2-boot.capcutapi.com"
-                invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
-                move-result v1
-                const-string v1, "passport-api-v2-boot.capcutapi.com"
-                invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
-                move-result v1
-                sget-object v0, Lcom/bytedance/helios/network/pipeline/ValidDomainManager;->c:Ljava/util/HashSet;
-                const-string v1, "editor-api-v2-boot.capcutapi.com"
-                invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
-                move-result v1
-                const-string v1, "feed-api-v2-boot.capcutapi.com"
-                invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
-                move-result v1
-                const-string v1, "commerce-api-v2-boot.capcutapi.com"
-                invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
-                move-result v1
-                const-string v1, "passport-api-v2-boot.capcutapi.com"
-                invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
-                move-result v1
+                sget-object t0, Lcom/bytedance/helios/network/pipeline/ValidDomainManager;->b:Ljava/util/HashSet;
+                const-string t1, "editor-api-v2-boot.capcutapi.com"
+                invoke-virtual {t0, t1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+                move-result t1
+                const-string t1, "feed-api-v2-boot.capcutapi.com"
+                invoke-virtual {t0, t1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+                move-result t1
+                const-string t1, "commerce-api-v2-boot.capcutapi.com"
+                invoke-virtual {t0, t1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+                move-result t1
+                const-string t1, "passport-api-v2-boot.capcutapi.com"
+                invoke-virtual {t0, t1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+                move-result t1
+                sget-object t0, Lcom/bytedance/helios/network/pipeline/ValidDomainManager;->c:Ljava/util/HashSet;
+                const-string t1, "editor-api-v2-boot.capcutapi.com"
+                invoke-virtual {t0, t1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+                move-result t1
+                const-string t1, "feed-api-v2-boot.capcutapi.com"
+                invoke-virtual {t0, t1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+                move-result t1
+                const-string t1, "commerce-api-v2-boot.capcutapi.com"
+                invoke-virtual {t0, t1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+                move-result t1
+                const-string t1, "passport-api-v2-boot.capcutapi.com"
+                invoke-virtual {t0, t1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+                move-result t1
             """.trimIndent(),
         )
         patched++
