@@ -83,8 +83,8 @@ object Constants {
     )
 
     const val CAPCUT_PACKAGE_NAME = "com.lemon.lvoverseas"
-    const val CAPCUT_TARGET_VERSION = "20.3.0"
-    const val CAPCUT_INPUT_SHA256 = "6f893d2fc80f9619646b7ae8f39b89e8250c4cfc7e879f5ac7c6e883513dea5e"
+    const val CAPCUT_TARGET_VERSION = "20.5.0"
+    const val CAPCUT_INPUT_SHA256 = "506ce5aff277b9b4b82c28d7d82a6aad3979cba122eb3442bed5e63fda7d2be1"
 
     val COMPATIBILITY_CAPCUT = Compatibility(
         name = "CapCut",
@@ -94,7 +94,7 @@ object Constants {
         targets = listOf(
             AppTarget(
                 version = CAPCUT_TARGET_VERSION,
-                description = "Download $CAPCUT_PACKAGE_NAME v$CAPCUT_TARGET_VERSION (APK) arm64-v8a nodpi versionCode 20300002 from APKMirror",
+                description = "Download $CAPCUT_PACKAGE_NAME v$CAPCUT_TARGET_VERSION (APK) arm64-v8a nodpi versionCode 20500002 from APKMirror",
             )
         )
     )
