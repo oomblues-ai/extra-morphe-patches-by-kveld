@@ -41,7 +41,7 @@ val strideDisableTelemetryPatch = patch(
 
         // Endpoint resolution and check-in dispatch were inlined into one method.
         val dispatchFingerprint = Fingerprint(
-            definingClass = "Lad/n;",
+            definingClass = "Lbd/l;",
             returnType = "V",
             parameters = listOf("Ljava/lang/String;"),
             filters = listOf(
@@ -53,7 +53,7 @@ val strideDisableTelemetryPatch = patch(
             ),
         )
         val dispatchMethod = dispatchFingerprint.methodOrNull
-            ?: throw PatchException("Could not locate UsageCheckIn dispatch in Lad/n;")
+            ?: throw PatchException("Could not locate UsageCheckIn dispatch in Lbd/l;")
 
         dispatchMethod.replaceInstructions(0, "return-void")
         patched++

@@ -209,7 +209,7 @@ enum class TargetApp(
         candidateFilenames = listOf(
             "com.vythera.stride_${Constants.STRIDE_TARGET_VERSION}.apk",
             "Stride-${Constants.STRIDE_TARGET_VERSION}.apk",
-            "Stride-1.0.17-Growth.apk",
+            "Stride-1.0.18-Fuji.apk",
             "stride.apk",
         ),
         filePattern = Regex("(?i).*stride.*\\.$APK_OR_SPLIT_EXT$"),
