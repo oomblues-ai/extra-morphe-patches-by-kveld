@@ -151,8 +151,8 @@ object Constants {
     )
 
     const val SUBE_PACKAGE_NAME = "com.sube.app"
-    const val SUBE_TARGET_VERSION = "2.7.25"
-    const val SUBE_INPUT_SHA256 = "491e3b51913ed49c0b8e3a5baa430d928f6174df47002129410bac894e5410cc"
+    const val SUBE_TARGET_VERSION = "2.7.27"
+    const val SUBE_INPUT_SHA256 = "18e414eceb2c89177ae87ee1b3dfcb45c2b3fd7adb2c2f84393f1d49ab5f3875"
 
     val COMPATIBILITY_SUBE = Compatibility(
         name = "SUBE",
@@ -162,7 +162,7 @@ object Constants {
         targets = listOf(
             AppTarget(
                 version = SUBE_TARGET_VERSION,
-                description = "Download $SUBE_PACKAGE_NAME v$SUBE_TARGET_VERSION (APKM) universal 120-640dpi versionCode 212 from APKMirror",
+                description = "Download $SUBE_PACKAGE_NAME v$SUBE_TARGET_VERSION (APKM) universal 120-640dpi versionCode 218 from APKMirror",
             )
         )
     )
