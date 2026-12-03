@@ -2,10 +2,8 @@ package app.morphe.patches.hevy
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
-import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.Constants
 import app.morphe.patches.shared.replaceWithReturnVoid
 import org.w3c.dom.Element
@@ -215,8 +213,7 @@ val hevyBlockTelemetryPatch = bytecodePatch(
                 "Z",
             ),
         )
-        val networkingMethod = networkingFp.method
-        networkingMethod.addInstructions(
+        networkingFp.method.addInstructions(
             0,
             """
                 if-eqz p2, :cond_proceed
@@ -235,8 +232,8 @@ val hevyBlockTelemetryPatch = bytecodePatch(
                 goto :cond_proceed
                 :cond_sink
                 const-string p2, "http://0.0.0.0"
+                :cond_proceed
             """.trimIndent(),
-            ExternalLabel("cond_proceed", networkingMethod.getInstruction(0)),
         )
         hookedMethods.add("NetworkingModule.sendRequest")
 
