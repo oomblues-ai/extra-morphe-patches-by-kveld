@@ -3,10 +3,8 @@ package app.morphe.patches.nokoprint
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.StringComparisonType
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.string
-import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.Constants
 import app.morphe.patches.shared.getReference
 import com.android.tools.smali.dexlib2.Opcode
@@ -66,8 +64,8 @@ val nokoPrintSkipWelcomeDialogPatch = bytecodePatch(
             invoke-interface {t0}, Landroid/content/SharedPreferences${'$'}Editor;->apply()V
             invoke-virtual {p0}, $methodRefStr
             return-void
+            :show_dialog
             """.trimIndent(),
-            ExternalLabel("show_dialog", builderMethod.getInstruction(0)),
         )
 
         println("[Skip Welcome Screen] Hooked ActivityHome first-launch dialog -> auto-accepts privacy notice via ${acceptMethod.name}().")
