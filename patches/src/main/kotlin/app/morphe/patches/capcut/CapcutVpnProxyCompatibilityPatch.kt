@@ -8,7 +8,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
 
 private object NetworkVpnFingerprint : Fingerprint(
     definingClass = "Lcom/vega/infrastructure/util/NetworkUtils;",
-    name = "g",
+    name = "l",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
     returnType = "Z",
     parameters = listOf(),

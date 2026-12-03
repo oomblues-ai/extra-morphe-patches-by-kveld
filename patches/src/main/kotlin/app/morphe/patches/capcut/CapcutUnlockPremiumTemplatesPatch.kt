@@ -9,7 +9,7 @@ import app.morphe.patches.shared.replaceWithReturnBoolean
 
 private object CutSamePurchaseViewModelU6Fingerprint : Fingerprint(
     definingClass = "Lcom/vega/libcutsame/viewmodel/CutSamePurchaseViewModel;",
-    name = "O6",
+    name = "Q6",
     returnType = "Z",
     parameters = listOf(),
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
@@ -22,7 +22,7 @@ private object CutSamePurchaseViewModelU6Fingerprint : Fingerprint(
 
 private object CutSamePurchaseViewModelX6Fingerprint : Fingerprint(
     definingClass = "Lcom/vega/libcutsame/viewmodel/CutSamePurchaseViewModel;",
-    name = "R6",
+    name = "T6",
     returnType = "Z",
     parameters = listOf(),
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
@@ -35,7 +35,7 @@ private object CutSamePurchaseViewModelX6Fingerprint : Fingerprint(
 
 private object CutSamePurchaseViewModelW6Fingerprint : Fingerprint(
     definingClass = "Lcom/vega/libcutsame/viewmodel/CutSamePurchaseViewModel;",
-    name = "Q6",
+    name = "S6",
     returnType = "Z",
     parameters = listOf(),
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
@@ -48,7 +48,7 @@ private object CutSamePurchaseViewModelW6Fingerprint : Fingerprint(
 
 private object CutSamePurchaseViewModelZ6Fingerprint : Fingerprint(
     definingClass = "Lcom/vega/libcutsame/viewmodel/CutSamePurchaseViewModel;",
-    name = "T6",
+    name = "V6",
     returnType = "Z",
     parameters = listOf(),
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
@@ -61,7 +61,7 @@ private object CutSamePurchaseViewModelZ6Fingerprint : Fingerprint(
 
 private object CutSamePurchaseViewModelA6Fingerprint : Fingerprint(
     definingClass = "Lcom/vega/libcutsame/viewmodel/CutSamePurchaseViewModel;",
-    name = "U6",
+    name = "W6",
     returnType = "Z",
     parameters = listOf(),
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),

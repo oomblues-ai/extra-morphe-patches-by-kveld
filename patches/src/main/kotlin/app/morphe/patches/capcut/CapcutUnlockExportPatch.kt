@@ -8,7 +8,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 
 private object TemplateExportUltraHdUtilsCFingerprint : Fingerprint(
-    definingClass = "LX/A8R;",
+    definingClass = "LX/8wY;",
     name = "c",
     returnType = "Z",
     parameters = listOf(),
@@ -21,7 +21,7 @@ private object TemplateExportUltraHdUtilsCFingerprint : Fingerprint(
 )
 
 private object TemplateExportUltraHdUtilsDFingerprint : Fingerprint(
-    definingClass = "LX/A8R;",
+    definingClass = "LX/8wY;",
     name = "d",
     returnType = "Z",
     parameters = listOf(),
@@ -34,7 +34,7 @@ private object TemplateExportUltraHdUtilsDFingerprint : Fingerprint(
 )
 
 private object TemplateExportUltraHdUtilsEFingerprint : Fingerprint(
-    definingClass = "LX/A8R;",
+    definingClass = "LX/8wY;",
     name = "e",
     returnType = "Z",
     parameters = listOf(),
@@ -47,8 +47,8 @@ private object TemplateExportUltraHdUtilsEFingerprint : Fingerprint(
 )
 
 private object TemplateExportUltraHdUtilsJFingerprint : Fingerprint(
-    definingClass = "LX/A8R;",
-    name = "j",
+    definingClass = "LX/8wY;",
+    name = "k",
     returnType = "Z",
     parameters = listOf(),
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
@@ -60,8 +60,8 @@ private object TemplateExportUltraHdUtilsJFingerprint : Fingerprint(
 )
 
 private object TemplateExportUltraHdUtilsQFingerprint : Fingerprint(
-    definingClass = "LX/A8R;",
-    name = "p",
+    definingClass = "LX/8wY;",
+    name = "q",
     returnType = "Z",
     parameters = listOf(),
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),

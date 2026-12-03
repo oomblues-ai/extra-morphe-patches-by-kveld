@@ -131,10 +131,10 @@ release that renumbers them leaves the patch without a target. The mechanical co
 their literal anchors only, so a predicate that stops matching is not reported and they have to be
 re-verified by hand on every bump.
 
-- **Unlock Ultra HD Export**: every gate is a lettered method (`c`, `d`, `e`, `j`, `p`) inside the obfuscated class `LX/A8R;`, selected by predicates that require the `ITemplateExportUltraHdBusinessFunction` reference.
-- **Unlock Premium Templates**: the gates are the lettered methods `O6`, `R6`, `Q6`, `T6` and `U6` of `CutSamePurchaseViewModel`, each picked by a predicate over `IGeneralTemplatePaidExportFunction` and `IBusinessTemplateExportFunction`.
-- **Unlock Premium**: six of the fourteen gates are lettered methods (`B`, `y`, `x`, `v`, `A`, `t`) of `BusinessManager` selected by predicates; the other eight are stable named methods.
-- **Remove Watermark**: anchors on the lettered methods `C4`, `P0`, `D4`, `F4`, `w4` and `A2` of `WatermarkBusinessFunction`, plus `EditConfig.k`.
+- **Unlock Ultra HD Export**: every gate is a lettered method (`c`, `d`, `e`, `k`, `q`) inside the obfuscated class `LX/8wY;`, selected by predicates that require the `ITemplateExportUltraHdBusinessFunction` reference.
+- **Unlock Premium Templates**: the gates are the lettered methods `Q6`, `T6`, `S6`, `V6` and `W6` of `CutSamePurchaseViewModel`, each picked by a predicate over `IGeneralTemplatePaidExportFunction` and `IBusinessTemplateExportFunction`.
+- **Unlock Premium**: six of the fourteen gates are lettered methods (`E`, `B`, `A`, `y`, `D`, `V`) of `BusinessManager` selected by predicates; the other eight are stable named methods.
+- **Remove Watermark**: anchors on the lettered methods `D4`, `P0`, `E4`, `G4`, `x4` and `B2` of `WatermarkBusinessFunction`, plus `EditConfig.k`.
 - **Neutralize Play Billing**: anchors on the R8-renamed `BillingClientImpl` methods `h`, `m`, `g`, `f` and `k`, which change letter on every Play Billing bump.
 - **Bypass Signature Check**: the widest bytecode surface of the set (signature reports, cracking verdicts, the security dialog, the version update gate, the package manager and service manager proxies, and the Pangle SSDK helper), so any of those entry points moving breaks it.
 
@@ -147,7 +147,7 @@ stable anchor:
 - **Bypass GeoBlock Region Restriction** (the `GeoBlockConfig` list getters)
 - **Bypass Unsafe Package Modal** (the Lynx schema constructor plus the deeplink and Lynx activities)
 - **Redirect API to v2 Boot** (the host string pool plus `ValidDomainManager`)
-- **VPN & Proxy Compatibility** (`NetworkUtils.g` is lettered; the proxy and VPN probes are named)
+- **VPN & Proxy Compatibility** (`NetworkUtils.l` is lettered; the proxy and VPN probes are named)
 
 ### C. Fails silently
 

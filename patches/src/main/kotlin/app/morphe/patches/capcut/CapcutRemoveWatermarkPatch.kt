@@ -8,7 +8,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
 
 private object WatermarkBusinessFunctionB4Fingerprint : Fingerprint(
     definingClass = "Lcom/vega/subscription/biz/function/WatermarkBusinessFunction;",
-    name = "C4",
+    name = "D4",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "Z",
     parameters = listOf("Lcom/vega/subscriptionapi/biz/function/WatermarkSceneParams;"),
@@ -24,7 +24,7 @@ private object WatermarkBusinessFunctionQ0Fingerprint : Fingerprint(
 
 private object WatermarkBusinessFunctionD4Fingerprint : Fingerprint(
     definingClass = "Lcom/vega/subscription/biz/function/WatermarkBusinessFunction;",
-    name = "D4",
+    name = "E4",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "Z",
     parameters = listOf("Lcom/lemon/lv/clipmonetize/wrapper/BenefitResource;"),
@@ -32,15 +32,15 @@ private object WatermarkBusinessFunctionD4Fingerprint : Fingerprint(
 
 private object WatermarkBusinessFunctionF4Fingerprint : Fingerprint(
     definingClass = "Lcom/vega/subscription/biz/function/WatermarkBusinessFunction;",
-    name = "F4",
+    name = "G4",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "Z",
-    parameters = listOf("LX/1RX;", "Lcom/lemon/lv/clipmonetize/wrapper/BenefitResource;"),
+    parameters = listOf("LX/7Nz;", "Lcom/lemon/lv/clipmonetize/wrapper/BenefitResource;"),
 )
 
 private object WatermarkBusinessFunctionV4Fingerprint : Fingerprint(
     definingClass = "Lcom/vega/subscription/biz/function/WatermarkBusinessFunction;",
-    name = "w4",
+    name = "x4",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "Z",
     parameters = listOf("Lcom/lemon/lv/clipmonetize/wrapper/BenefitResource;"),
@@ -48,7 +48,7 @@ private object WatermarkBusinessFunctionV4Fingerprint : Fingerprint(
 
 private object WatermarkBusinessFunctionY2Fingerprint : Fingerprint(
     definingClass = "Lcom/vega/subscription/biz/function/WatermarkBusinessFunction;",
-    name = "A2",
+    name = "B2",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "Z",
     parameters = listOf(),

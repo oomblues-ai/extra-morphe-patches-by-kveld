@@ -73,7 +73,7 @@ private object SubscribeCloudImplIsVipFingerprint : Fingerprint(
 
 private object BusinessManagerBFingerprint : Fingerprint(
     definingClass = "Lcom/lemon/lv/clipmonetize/wrapper/BusinessManager;",
-    name = "B",
+    name = "E",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "Z",
     parameters = listOf(),
@@ -86,7 +86,7 @@ private object BusinessManagerBFingerprint : Fingerprint(
 
 private object BusinessManagerYFingerprint : Fingerprint(
     definingClass = "Lcom/lemon/lv/clipmonetize/wrapper/BusinessManager;",
-    name = "y",
+    name = "B",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "Z",
     parameters = listOf(),
@@ -99,7 +99,7 @@ private object BusinessManagerYFingerprint : Fingerprint(
 
 private object BusinessManagerXFingerprint : Fingerprint(
     definingClass = "Lcom/lemon/lv/clipmonetize/wrapper/BusinessManager;",
-    name = "x",
+    name = "A",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "Z",
     parameters = listOf("Z"),
@@ -112,7 +112,7 @@ private object BusinessManagerXFingerprint : Fingerprint(
 
 private object BusinessManagerVFingerprint : Fingerprint(
     definingClass = "Lcom/lemon/lv/clipmonetize/wrapper/BusinessManager;",
-    name = "v",
+    name = "y",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "Z",
     parameters = listOf("Lcom/lemon/lv/clipmonetize/wrapper/BenefitResource;"),
@@ -125,7 +125,7 @@ private object BusinessManagerVFingerprint : Fingerprint(
 
 private object BusinessManagerAFingerprint : Fingerprint(
     definingClass = "Lcom/lemon/lv/clipmonetize/wrapper/BusinessManager;",
-    name = "A",
+    name = "D",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "Z",
     parameters = listOf("Lcom/lemon/lv/clipmonetize/wrapper/BenefitResource;"),
@@ -138,7 +138,7 @@ private object BusinessManagerAFingerprint : Fingerprint(
 
 private object BusinessManagerTFingerprint : Fingerprint(
     definingClass = "Lcom/lemon/lv/clipmonetize/wrapper/BusinessManager;",
-    name = "T",
+    name = "V",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "Z",
     parameters = listOf("Lcom/lemon/lv/clipmonetize/wrapper/BenefitResource;", "Z"),
