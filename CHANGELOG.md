@@ -1,3 +1,22 @@
+## [1.34.7](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/compare/v1.34.6...v1.34.7) (2026-12-03)
+
+### Bug Fixes
+
+* **stride:** support Stride 1.0.18 ([8b34d1a](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/8b34d1a56f5f64d8cd0edb9b2ccba36e73a1c609))
+* **sube:** support SUBE 2.7.27 ([7a3f0bb](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/7a3f0bb7ba5c77f4fe5971f502d8d00d90e49153))
+
+### Code Refactoring
+
+* **capcut:** use 2.8.0 addInstructions labels and temp registers ([0f75e7d](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/0f75e7dada33682fbf1d2f5b11ec3ac91d05d6e8))
+* **capcut:** use 2.8.1 trailing labels ([b1d1ba9](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/b1d1ba97b2860e2d0792621f13a7c2e5d65c44b7))
+* **hevy:** use 2.8.0 ExternalLabel and temp register ([d39cd8e](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/d39cd8e532973f397765c2b9061b2046f086e1d1))
+* **hevy:** use 2.8.1 trailing label in Block Trackers ([fe8e552](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/fe8e5524ed0d76c45eb8c22eb4b8c6afc5c4aa09))
+* **moovit:** use 2.8.0 temporary register in Remove Ads ([0dd2a06](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/0dd2a06068e174ad64437913470fd89cbe40793a))
+* **nokoprint:** use 2.8.0 addInstructions and temp registers ([58961e9](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/58961e9d360dcd011633bbd98119ff92d5ef8d87))
+* **nokoprint:** use 2.8.1 trailing label in Skip Welcome Screen ([2adb053](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/2adb053c9745af3ea55e93064265e37698c7da89))
+* **sdmse:** use 2.8.0 temporary register in Unlock Pro ([9935fb8](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/9935fb8e84d3cae4a7859327614510f5b23c7f6a))
+* **xiaomi:** use 2.8.0 temporary registers ([cb28dfe](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/cb28dfe704d77c79519b6df679fef12a130cb776))
+
 ## [1.34.6](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/compare/v1.34.5...v1.34.6) (2026-12-01)
 
 ### Bug Fixes
