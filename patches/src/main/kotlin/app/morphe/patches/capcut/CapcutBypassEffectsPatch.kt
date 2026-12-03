@@ -2,9 +2,7 @@ package app.morphe.patches.capcut
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.Constants
 import com.android.tools.smali.dexlib2.AccessFlags
 
@@ -111,13 +109,12 @@ val capcutBypassEffectsPatch = bytecodePatch(
             invoke-interface {t0, t1, p1}, Landroid/content/SharedPreferences${'$'}Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences${'$'}Editor;
             move-result-object t0
             invoke-interface {t0}, Landroid/content/SharedPreferences${'$'}Editor;->apply()V
+            :cond_skip
         """.trimIndent()
 
-        val builderDeviceIdMethod = EffectConfigurationBuilderDeviceIdFingerprint.method
-        builderDeviceIdMethod.addInstructions(
+        EffectConfigurationBuilderDeviceIdFingerprint.method.addInstructions(
             0,
             builderDeviceIdSmali,
-            ExternalLabel("cond_skip", builderDeviceIdMethod.getInstruction(0)),
         )
         patched++
 
@@ -128,13 +125,12 @@ val capcutBypassEffectsPatch = bytecodePatch(
             iget-object t0, t0, $EFFECT_CONFIG_INTERNAL_CLASS->e:Ljava/lang/String;
             if-eqz t0, :cond_skip
             move-object p1, t0
+            :cond_skip
         """.trimIndent()
 
-        val setDeviceIdMethod = EffectConfigurationSetDeviceIdFingerprint.method
-        setDeviceIdMethod.addInstructions(
+        EffectConfigurationSetDeviceIdFingerprint.method.addInstructions(
             0,
             setDeviceIdSmali,
-            ExternalLabel("cond_skip", setDeviceIdMethod.getInstruction(0)),
         )
         patched++
 

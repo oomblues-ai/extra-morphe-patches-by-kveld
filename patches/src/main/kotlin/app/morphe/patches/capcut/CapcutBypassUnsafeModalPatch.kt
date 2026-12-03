@@ -104,7 +104,6 @@ private fun redirectUnsafeModalIntent(method: MutableMethod) {
             move-result-object t1
             invoke-virtual {t0, t1}, Landroid/content/Intent;->setData(Landroid/net/Uri;)Landroid/content/Intent;
             :capcut_unsafe_modal_skip
-            nop
         """.trimIndent(),
     )
 }
