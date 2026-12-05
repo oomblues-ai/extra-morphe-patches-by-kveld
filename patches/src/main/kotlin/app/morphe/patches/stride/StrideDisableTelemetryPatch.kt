@@ -16,6 +16,7 @@ val strideDisableTelemetryPatch = patch(
     default = true,
 ) {
     compatibleWith(Constants.COMPATIBILITY_STRIDE)
+    dependsOn(strideTelemetryResourcePatch)
 
     execute {
         var patched = 0

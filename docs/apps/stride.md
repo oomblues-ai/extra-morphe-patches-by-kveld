@@ -41,14 +41,14 @@ The authoritative patch catalog with descriptions and options is generated in RE
 ### C. Telemetry & Usage Reporting Suppression
 
 - **Disable Telemetry**:
-  - *Objective*: Eliminate Firebase Analytics initialization on launch and prevent background `UsageCheckIn` session/heartbeat reporting.
-  - *How*: Removes the `FirebaseAnalytics.getInstance` invocation from `StrideApp.onCreate()V`, replaces the `UsageCheckIn` enqueue method (anchored on its outbound URL guard) with `return-void`, and replaces the `/api/checkin` worker with `return-void`. The separate endpoint-resolver hook was removed because endpoint resolution moved into the dispatch method.
+  - *Objective*: Eliminate Firebase crash reporting and analytics, and prevent background `UsageCheckIn` session/heartbeat reporting.
+  - *How*: Removes the `FirebaseAnalytics.getInstance` invocation from `StrideApp.onCreate()V`, replaces the `UsageCheckIn` enqueue method (anchored on its outbound URL guard) with `return-void`, and replaces the `/api/checkin` worker with `return-void`. A dependent manifest step disables `FirebaseInitProvider`, the Firebase component discovery, sessions and measurement services plus the DataTransport backend, removes the advertising identifier and ad-services permissions, and sets the Firebase collection opt-out flags; that step stops the Crashlytics settings and Firebase Installations requests the SDK issues at process start even when the analytics initializer is gone.
 
 ---
 
 ## 4. Known Limitations
 
-- **Firebase Component Discovery**: `FirebaseInitProvider` in `AndroidManifest.xml` continues to initialize Firebase Crashlytics and Firebase Sessions at process launch; stripping `FirebaseAnalytics.getInstance` suppresses explicit application-level analytics initialization only.
+- **Crash Log Sharing**: Stride also keeps a separate first-party crash log under the app's private `crash-logs` directory and shows it to the user to share manually; it is local-only and is not part of the Firebase suppression.
 - **User-Initiated Links**: Help, Telegram, and feedback actions triggered explicitly by user taps remain intact.
 
 ---
