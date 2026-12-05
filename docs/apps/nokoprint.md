@@ -44,10 +44,10 @@ The authoritative patch catalog with descriptions and options is generated in RE
   - *How*: Disables periodic worker jobs, alarm schedulers, and update check services in the manifest and runtime schedulers.
 
 ### C. Network Hardening & UX Cleanups
-- **Remove Extra Stores**:
+- **Disable Other Store Billing**:
   - *Objective*: Remove unneeded payment libraries for alternative app stores.
   - *How*: Strips billing frameworks for Huawei AppGallery, Samsung Galaxy Store, and Amazon Appstore from the manifest.
-- **Printer-Compatible Connections**:
+- **Allow LAN Printer Connections**:
   - *Objective*: Keep LAN printer discovery and driver downloads working while trusting user-installed certificates.
   - *How*: Updates the network security configuration to permit cleartext traffic (required by some printers) and adds user certificate trust. Less strict than stock; disable the patch for strict TLS-only.
 - **Skip Welcome Screen**:

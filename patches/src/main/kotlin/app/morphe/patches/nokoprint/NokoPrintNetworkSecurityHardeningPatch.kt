@@ -5,8 +5,8 @@ import app.morphe.patches.shared.Constants
 
 @Suppress("unused")
 val nokoPrintNetworkSecurityHardeningPatch = resourcePatch(
-    name = "Printer-Compatible Connections",
-    description = "Keeps HTTP cleartext for LAN printers and driver downloads and trusts user certificates. Less strict than stock; on by default because some printers need it, disable for maximum strictness.",
+    name = "Allow LAN Printer Connections",
+    description = "Allows cleartext HTTP for LAN printers and trusts user certificates.",
     default = true,
 ) {
     compatibleWith(Constants.COMPATIBILITY_NOKOPRINT)
@@ -15,7 +15,7 @@ val nokoPrintNetworkSecurityHardeningPatch = resourcePatch(
         decode("res/xml*")
         val configFile = get("res/xml/network_security_config.xml")
         if (!configFile.exists()) {
-            println("[Printer-Compatible Connections] network_security_config.xml not found - skipping.")
+            println("[Allow LAN Printer Connections] network_security_config.xml not found - skipping.")
             return@execute
         }
 
@@ -31,6 +31,6 @@ val nokoPrintNetworkSecurityHardeningPatch = resourcePatch(
 """.trimIndent()
 
         configFile.writeText(hardenedConfig)
-        println("[Printer-Compatible Connections] Configured network security config: enabled user certs, preserved cleartext traffic.")
+        println("[Allow LAN Printer Connections] Configured network security config: enabled user certs, preserved cleartext traffic.")
     }
 }

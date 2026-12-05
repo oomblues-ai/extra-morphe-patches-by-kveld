@@ -6,8 +6,8 @@ import org.w3c.dom.Element
 
 @Suppress("unused")
 val nokoPrintMultiStoreDebridgerPatch = resourcePatch(
-    name = "Remove Extra Stores",
-    description = "Disables payment components for other app stores you do not use.",
+    name = "Disable Other Store Billing",
+    description = "Disables billing components for app stores you do not use.",
     default = true,
 ) {
     compatibleWith(Constants.COMPATIBILITY_NOKOPRINT)
@@ -15,7 +15,7 @@ val nokoPrintMultiStoreDebridgerPatch = resourcePatch(
     execute {
         val manifestFile = get("AndroidManifest.xml")
         if (!manifestFile.exists()) {
-            println("[Remove Extra Stores] AndroidManifest.xml not found - skipping.")
+            println("[Disable Other Store Billing] AndroidManifest.xml not found - skipping.")
             return@execute
         }
 
@@ -123,6 +123,6 @@ val nokoPrintMultiStoreDebridgerPatch = resourcePatch(
             }
         }
 
-        println("[Remove Extra Stores] Disabled $disabledComponents OEM store components, stripped $removedPermissions permissions.")
+        println("[Disable Other Store Billing] Disabled $disabledComponents OEM store components, stripped $removedPermissions permissions.")
     }
 }
