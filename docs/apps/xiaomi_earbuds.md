@@ -27,7 +27,7 @@ The authoritative patch catalog with descriptions and options is generated in RE
 ## 3. Technical Breakdown
 
 ### A. OEM & Feature Unlocks
-- **Unlock for Other Phones**:
+- **Enable Features on Non-Xiaomi Phones**:
   - *Objective*: Enable complete feature settings and prevent warning dialogs on non-Xiaomi devices.
   - *How*: Bypasses brand checks by spoofing Xiaomi device attributes and removing account requirements for smart settings.
 - **Unlock Sound Features**:
