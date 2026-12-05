@@ -39,11 +39,12 @@ val strideDisableTelemetryPatch = patch(
         strideAppFingerprint.method.removeInstruction(onCreateMatch.index)
         patched++
 
-        // Endpoint resolution and check-in dispatch were inlined into one method.
+        // Obfuscated class names rotate every release, so the dispatch site is anchored on
+        // its own outbound URL check instead of the current class name.
         val dispatchFingerprint = Fingerprint(
-            definingClass = "Lbd/l;",
             returnType = "V",
             parameters = listOf("Ljava/lang/String;"),
+            strings = listOf("https://"),
             filters = listOf(
                 methodCall(
                     definingClass = "Landroid/content/Context;",

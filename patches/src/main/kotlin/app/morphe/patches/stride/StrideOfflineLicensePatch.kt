@@ -15,8 +15,11 @@ val strideOfflineLicensePatch = patch(
     compatibleWith(Constants.COMPATIBILITY_STRIDE)
 
     execute {
+        // The endpoint literal is decoded at runtime, so the client is anchored on the
+        // request markers it still carries as plain strings.
         val workerFingerprint = Fingerprint(
-            strings = listOf("https://stride-entitlement.narzo9990.workers.dev/v1/license/"),
+            parameters = listOf("Ljava/lang/String;", "Ljava/lang/String;"),
+            strings = listOf("Stride-Android", "application/json"),
         )
         val netMethod = workerFingerprint.methodOrNull
             ?: throw PatchException("Could not locate Stride entitlement verification routine")
@@ -41,9 +44,10 @@ val strideOfflineLicensePatch = patch(
         )
 
         // Intercept cryptographic token verifier in the same class
+        // The signature algorithm name is decoded at runtime too; the P1363 error literal
+        // is unique to the verifier in this build.
         val tokenVerifyFingerprint = Fingerprint(
-            definingClass = definingClass,
-            strings = listOf("SHA256withECDSA"),
+            strings = listOf("expected 64-byte P1363 signature"),
         )
         val tokenVerifyMethod = tokenVerifyFingerprint.methodOrNull
             ?: throw PatchException("Could not locate token verification method in $definingClass")

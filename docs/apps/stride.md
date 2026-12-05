@@ -36,13 +36,13 @@ The authoritative patch catalog with descriptions and options is generated in RE
 
 - **Offline License Validator**:
   - *Objective*: Allow license key activation and background re-verification to succeed offline without contacting the remote entitlement worker.
-  - *How*: Intercepts the entitlement HTTP client routine anchored by the entitlement endpoint and request markers to return a synthetic HTTP 200 `Pair` containing `{"token":"stride_offline_token"}`, and intercepts the ECDSA verifier anchored by `"SHA256withECDSA"` to return a valid token object with an extended expiration timestamp.
+  - *How*: Intercepts the entitlement HTTP client routine, anchored by the `Stride-Android` user agent and `application/json` request markers, to return a synthetic HTTP 200 `Pair` containing `{"token":"stride_offline_token"}`, and intercepts the ECDSA verifier, anchored by its `P1363` signature error literal, to return a valid token object with an extended expiration timestamp.
 
 ### C. Telemetry & Usage Reporting Suppression
 
 - **Disable Telemetry**:
   - *Objective*: Eliminate Firebase Analytics initialization on launch and prevent background `UsageCheckIn` session/heartbeat reporting.
-  - *How*: Removes the `FirebaseAnalytics.getInstance` invocation from `StrideApp.onCreate()V`, replaces the inlined `UsageCheckIn` dispatch method (anchored by the endpoint resource lookup) with `return-void`, and replaces the `/api/checkin` worker with `return-void`. The separate endpoint-resolver hook was removed because endpoint resolution moved into the dispatch method.
+  - *How*: Removes the `FirebaseAnalytics.getInstance` invocation from `StrideApp.onCreate()V`, replaces the `UsageCheckIn` enqueue method (anchored on its outbound URL guard) with `return-void`, and replaces the `/api/checkin` worker with `return-void`. The separate endpoint-resolver hook was removed because endpoint resolution moved into the dispatch method.
 
 ---
 
