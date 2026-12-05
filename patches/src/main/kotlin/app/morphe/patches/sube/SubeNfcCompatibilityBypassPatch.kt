@@ -21,8 +21,8 @@ private val nfcCompatibilityGateFingerprint = Fingerprint(
 
 @Suppress("unused")
 val subeNfcCompatibilityBypassPatch = bytecodePatch(
-    name = "Bypass SUBE NFC antenna check",
-    description = "Bypasses the com.nxp.mifare system feature check in SUBE so the app runs on devices whose ROM does not declare NXP Mifare support.",
+    name = "Bypass NFC Antenna Check",
+    description = "Bypasses the NXP Mifare feature check so the app runs without it.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_SUBE)
@@ -33,7 +33,7 @@ val subeNfcCompatibilityBypassPatch = bytecodePatch(
         val method = nfcCompatibilityGateFingerprint.method
         val implementation = method.implementation
         if (implementation == null) {
-            println("[Bypass SUBE NFC antenna check] Skipped: gate method implementation is null.")
+            println("[Bypass NFC Antenna Check] Skipped: gate method implementation is null.")
             return@execute
         }
 
@@ -68,6 +68,6 @@ val subeNfcCompatibilityBypassPatch = bytecodePatch(
             patched++
         }
 
-        println("[Bypass SUBE NFC antenna check] Applied $patched hooks -> NFC antenna compatibility check bypassed.")
+        println("[Bypass NFC Antenna Check] Applied $patched hooks -> NFC antenna compatibility check bypassed.")
     }
 }

@@ -54,8 +54,8 @@ private const val SINK_HOST = "0.0.0.0"
 
 @Suppress("unused")
 val subeFirebaseKillPatch = bytecodePatch(
-    name = "Cut Firebase Entirely",
-    description = "Rewrites the Firebase Installations API endpoint (firebaseinstallations.googleapis.com) to 0.0.0.0 in DEX bytecode across all classes, severing background FID registration and installation auth tokens. WARNING: Breaks push notifications (FCM) and cloud messaging.",
+    name = "Disable Firebase Entirely",
+    description = "Cuts Firebase registration and messaging; breaks push notifications.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_SUBE)
@@ -67,9 +67,9 @@ val subeFirebaseKillPatch = bytecodePatch(
         )
 
         if (rewrittenStrings == 0) {
-            error("[Cut Firebase Entirely] No Firebase installations endpoint literals found - failing closed.")
+            error("[Disable Firebase Entirely] No Firebase installations endpoint literals found - failing closed.")
         }
 
-        println("[Cut Firebase Entirely] Applied $rewrittenStrings endpoint rewrite(s) -> $TARGET_HOST redirected to $SINK_HOST.")
+        println("[Disable Firebase Entirely] Applied $rewrittenStrings endpoint rewrite(s) -> $TARGET_HOST redirected to $SINK_HOST.")
     }
 }

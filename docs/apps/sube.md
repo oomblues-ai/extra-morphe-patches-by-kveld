@@ -28,7 +28,7 @@ The authoritative patch catalog with descriptions and options is generated in RE
 
 ### A. Compatibility Bypass Layer (`bytecodePatch`)
 
-1. **Bypass SUBE NFC antenna check**:
+1. **Bypass NFC Antenna Check**:
    - **Objective**: Allow running card balance queries and accreditation on devices whose firmware does not declare `com.nxp.mifare` system feature support.
    - **How**: Hooks `com.nacionservicios.nssacommons.system.nfc.NfcCompatibility` gate evaluation method and replaces the static field reference returning `NfcCompatibility.d` (unsupported) with `NfcCompatibility.b` (supported).
 
@@ -48,7 +48,7 @@ The authoritative patch catalog with descriptions and options is generated in RE
    - **Objective**: Stop runtime telemetry event dispatching across Google Analytics and Crashlytics pipelines.
    - **How**: Injects immediate `return-void` instructions at bytecode entrypoints for Firebase Analytics (`logEvent`, `setUserProperty`), Google Measurement (`logEvent`, `logEventInternal`), and Firebase Crashlytics (`recordException`, `log`, `setCustomKey`).
 
-2. **Cut Firebase Entirely**:
+2. **Disable Firebase Entirely**:
    - **Objective**: Sever background Firebase Installations (FID) registration and token exchange traffic.
    - **How**: Rewrites the `firebaseinstallations.googleapis.com` const-string host literal in DEX bytecode to `0.0.0.0` using an indexed string fingerprint.
 
@@ -56,10 +56,10 @@ The authoritative patch catalog with descriptions and options is generated in RE
 
 ## 4. Behavioral Hazards Warning
 
-1. **Bypass SUBE NFC antenna check**:
+1. **Bypass NFC Antenna Check**:
    Bypassing the `com.nxp.mifare` check allows the application to proceed past startup device compatibility gates on devices where the OEM ROM omitted the NXP Mifare system feature declaration. However, if the physical device hardware lacks an NFC controller or an antenna physically capable of communicating with Mifare Classic or Ultralight contactless card ICs, physical balance reading and accreditation will fail at the hardware RF transceive level.
 
-2. **Cut Firebase Entirely (Opt-in Kill Switch)**:
+2. **Disable Firebase Entirely (Opt-in Kill Switch)**:
    Explicit WARNING: Enabling this patch severs all Firebase background traffic by disabling FCM receivers and rewriting the Firebase Installations API endpoint to `0.0.0.0`. This intentionally breaks push notifications (FCM), Firebase Installations (FID) registration, and token exchange. The app will be unable to receive cloud messages or background push notifications. Crash report delivery may also be delayed or impaired. Cold boot and core app functionality (balance queries, card accreditation, recharges) remain operational.
 
 ---
