@@ -50,13 +50,17 @@ The authoritative patch catalog with descriptions and options is generated in RE
   - *Objective*: Stop the app from downloading and showing promotional banners, including the "Instala Stride desde Play Store" card shown to sideloaded installs.
   - *How*: Resolves the announcements fetch routine by its Supabase endpoint literal and replaces its body with a synchronous empty list, so the caller never suspends and no request leaves the device. The banner, dismissals and cached payload belong to that remote feed.
 
+### E. Update Check Suppression
+
+- **Disable Update Check**:
+  - *Objective*: Stop the app from contacting GitHub to look for new releases.
+  - *How*: Rewrites the single `api.github.com` releases endpoint literal to a loopback sink. The existing request path fails softly and no release data is parsed, so the automatic and manual checks report no update.
 
 ### F. Store Migration Promo Suppression
 
 - **Hide Play Store Promo**:
   - *Objective*: Hide the "Instala Stride desde Play Store" home banner and stop its recurring migration notification.
   - *How*: Raises the banner visibility interval constant above any real timestamp so the home banner never becomes visible, and replaces the `PlayMoveWorker` coroutine body with an immediate success result so the periodic reminder notification is never posted.
-
 
 ---
 
