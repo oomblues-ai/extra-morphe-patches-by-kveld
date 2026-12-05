@@ -259,19 +259,23 @@ To use them, add `kveld9/kveld-morphe-patches` as a second source in Morphe Mana
 </details>
 
 <details>
-<summary>Stride&nbsp;&nbsp;•&nbsp;&nbsp;<b>3 patches</b></summary>
+<summary>Stride&nbsp;&nbsp;•&nbsp;&nbsp;<b>7 patches</b></summary>
 <br>
 
 **Supported versions:**
 
-| 1.0.18-direct |
+| 1.0.19-direct |
 | :---: |
-| Download com.vythera.stride v1.0.18-direct (APK) from GitHub Releases |
+| Download com.vythera.stride v1.0.19-direct (APK) from GitHub Releases |
 
 | Patch | Description | Options |
 |----------|----------------|-----------|
+| **Disable Promo Announcements** | Stops the app from downloading and showing promotional banners. |  |
 | **Disable Telemetry** | Disables analytics initialization and background usage check-ins. |  |
+| **Disable Update Check** | Stops the app from checking GitHub for new releases. |  |
+| **Hide Play Store Promo** | Hides the Play Store migration banner and stops its recurring reminder notification. |  |
 | **Offline License Validator** | Lets license activation and background checks succeed offline without contacting the license server. |  |
+| **Remove Firebase Tracking (Setup)** | Removes Firebase components, ad identifiers and tracking permissions from the manifest. |  |
 | **Unlock Pro** | Unlocks Stride Pro themes, retro skin, streak freeze, island overlay, and custom challenge goals locally. |  |
 
 </details>

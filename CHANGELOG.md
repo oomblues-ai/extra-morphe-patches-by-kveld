@@ -1,3 +1,16 @@
+## [1.35.0](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/compare/v1.34.7...v1.35.0) (2026-12-05)
+
+### Bug Fixes
+
+* **stride:** support Stride 1.0.19 ([b55e48f](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/b55e48f658e37f1870fda21ab502c767297944c6))
+
+### New Features
+
+* **stride:** hide the Play Store migration promo ([0fe62a9](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/0fe62a945bad85ebdb31ebf9060100203250726a))
+* **stride:** stop Firebase crash and analytics reporting ([51b42d1](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/51b42d19f16a92a560a0e555a4798ac11df97854))
+* **stride:** stop server-sent promo announcements ([e925faf](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/e925faf33b2328c1dce0aef61c36b09d7f5933c6))
+* **stride:** stop the GitHub update check ([c138bb2](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/c138bb28ab491a15fd34a50aeb5c9ce2f5f78fd6))
+
 ## [1.34.7](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/compare/v1.34.6...v1.34.7) (2026-12-03)
 
 ### Bug Fixes
