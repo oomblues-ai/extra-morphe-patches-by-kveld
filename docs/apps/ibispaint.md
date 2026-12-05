@@ -27,7 +27,7 @@ The authoritative patch catalog with descriptions and options is generated in RE
 
 ### A. Native Feature Unlocking Layer (`rawResourcePatch`)
 
-1. **Enable Prime membership**:
+1. **Enable Prime Membership**:
    - **Objective**: Unlocks features locked behind the Prime subscription paywall locally.
    - **How**: Performs in-situ binary patching of `libibispaint.so` in `lib/arm64-v8a/`:
      - Patches `_ZN9ibispaint13SystemChecker9isFailureEv` at file offset `0x1A9D0DC` with `mov w0, wzr; ret` (`0xE0, 0x03, 0x1F, 0x2A, 0xC0, 0x03, 0x5F, 0xD6`) to force false.

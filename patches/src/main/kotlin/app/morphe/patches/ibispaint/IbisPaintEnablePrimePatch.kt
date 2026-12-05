@@ -8,19 +8,19 @@ import java.io.RandomAccessFile
 
 @Suppress("unused")
 val ibisPaintEnablePrimePatch = rawResourcePatch(
-    name = "Enable Prime membership",
-    description = "Enables app features locked behind the subscription paywall.",
+    name = "Enable Prime Membership",
+    description = "Enables Prime features locked behind the subscription paywall.",
     default = true,
 ) {
     compatibleWith(Constants.COMPATIBILITY_IBIS_PAINT)
 
     execute {
         val libEntry = findArm64LibEntry(this)
-            ?: error("[Enable Prime membership] arm64-v8a libibispaint.so not found in package. An arm64-v8a split APK or merged bundle is required.")
+            ?: error("[Enable Prime Membership] arm64-v8a libibispaint.so not found in package. An arm64-v8a split APK or merged bundle is required.")
 
         val libFile = get(libEntry)
         if (!libFile.isFile) {
-            error("[Enable Prime membership] libibispaint.so could not be resolved on disk: $libEntry")
+            error("[Enable Prime Membership] libibispaint.so could not be resolved on disk: $libEntry")
         }
 
         val fileLength = libFile.length()
@@ -29,11 +29,11 @@ val ibisPaintEnablePrimePatch = rawResourcePatch(
             IS_PROMO_OFFSET + IS_PROMO_EXPECTED.size,
         )
         if (fileLength < requiredLength) {
-            error("[Enable Prime membership] libibispaint.so size ($fileLength bytes) is smaller than required ($requiredLength bytes).")
+            error("[Enable Prime Membership] libibispaint.so size ($fileLength bytes) is smaller than required ($requiredLength bytes).")
         }
 
         patchNativeBinary(libFile)
-        println("[Enable Prime membership] Patched 2 native hooks in libibispaint.so -> Prime membership enabled.")
+        println("[Enable Prime Membership] Patched 2 native hooks in libibispaint.so -> Prime membership enabled.")
     }
 }
 
@@ -91,7 +91,7 @@ private fun patchNativeBinary(libFile: File) {
             IS_FAILURE_OFFSET + IS_FAILURE_PATCH.size > fileLength
         ) {
             error(
-                "[Enable Prime membership] Binary bounds check failed: isFailure offset 0x${IS_FAILURE_OFFSET.toString(16)} " +
+                "[Enable Prime Membership] Binary bounds check failed: isFailure offset 0x${IS_FAILURE_OFFSET.toString(16)} " +
                     "exceeds file size $fileLength bytes."
             )
         }
@@ -99,7 +99,7 @@ private fun patchNativeBinary(libFile: File) {
             IS_PROMO_OFFSET + IS_PROMO_PATCH.size > fileLength
         ) {
             error(
-                "[Enable Prime membership] Binary bounds check failed: isPromotionalPrimeMember offset 0x${IS_PROMO_OFFSET.toString(16)} " +
+                "[Enable Prime Membership] Binary bounds check failed: isPromotionalPrimeMember offset 0x${IS_PROMO_OFFSET.toString(16)} " +
                     "exceeds file size $fileLength bytes."
             )
         }
@@ -109,7 +109,7 @@ private fun patchNativeBinary(libFile: File) {
         raf.readFully(failureBuf)
         if (!failureBuf.contentEquals(IS_FAILURE_EXPECTED)) {
             error(
-                "[Enable Prime membership] Original bytes mismatch at isFailure offset 0x${IS_FAILURE_OFFSET.toString(16)} " +
+                "[Enable Prime Membership] Original bytes mismatch at isFailure offset 0x${IS_FAILURE_OFFSET.toString(16)} " +
                     "(expected ${IS_FAILURE_EXPECTED.joinToString("") { "%02x".format(it) }}, " +
                     "got ${failureBuf.joinToString("") { "%02x".format(it) }})."
             )
@@ -120,7 +120,7 @@ private fun patchNativeBinary(libFile: File) {
         raf.readFully(promoBuf)
         if (!promoBuf.contentEquals(IS_PROMO_EXPECTED)) {
             error(
-                "[Enable Prime membership] Original bytes mismatch at isPromotionalPrimeMember offset 0x${IS_PROMO_OFFSET.toString(16)} " +
+                "[Enable Prime Membership] Original bytes mismatch at isPromotionalPrimeMember offset 0x${IS_PROMO_OFFSET.toString(16)} " +
                     "(expected ${IS_PROMO_EXPECTED.joinToString("") { "%02x".format(it) }}, " +
                     "got ${promoBuf.joinToString("") { "%02x".format(it) }})."
             )
