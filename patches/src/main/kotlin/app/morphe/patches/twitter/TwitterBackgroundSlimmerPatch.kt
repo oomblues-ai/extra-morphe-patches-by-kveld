@@ -8,7 +8,7 @@ import org.w3c.dom.Element
 
 @Suppress("unused")
 val twitterBackgroundSlimmerPatch = resourcePatch(
-    name = "Background Slimmer",
+    name = "Reduce Background Activity",
     description = "Disables background periodic jobs, home screen widgets, and companion services to reduce resource usage.",
     default = false,
 ) {
@@ -38,12 +38,12 @@ val twitterBackgroundSlimmerPatch = resourcePatch(
     execute {
         val manifestFile = get("AndroidManifest.xml")
         if (!manifestFile.exists()) {
-            println("[Background Slimmer] AndroidManifest.xml not found - skipping background slimmer.")
+            println("[Reduce Background Activity] AndroidManifest.xml not found - skipping background slimmer.")
             return@execute
         }
 
         if (!(disableWorkManager ?: true) && !(disableWidgets ?: true) && !(disableCastNfc ?: true)) {
-            println("[Background Slimmer] All background slimmer options disabled - skipping.")
+            println("[Reduce Background Activity] All background slimmer options disabled - skipping.")
             return@execute
         }
 
@@ -91,6 +91,6 @@ val twitterBackgroundSlimmerPatch = resourcePatch(
         }
 
         val totalDisabled = wmDisabled + widgetsDisabled + castNfcDisabled
-        println("[Background Slimmer] Disabled $totalDisabled background and companion components ($wmDisabled WorkManager, $widgetsDisabled widget, $castNfcDisabled Cast/NFC).")
+        println("[Reduce Background Activity] Disabled $totalDisabled background and companion components ($wmDisabled WorkManager, $widgetsDisabled widget, $castNfcDisabled Cast/NFC).")
     }
 }

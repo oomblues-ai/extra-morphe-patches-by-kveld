@@ -37,7 +37,7 @@ The authoritative patch catalog with descriptions and options is generated in RE
 
 ### A. Manifest & Background Optimization Layer (`resourcePatch`)
 
-1. **Background Slimmer**:
+1. **Reduce Background Activity**:
    - **Objective**: Reduce background battery and memory usage.
    - **How**: Disables background periodic jobs, home screen widgets, and Cast/NFC companion services.
 
