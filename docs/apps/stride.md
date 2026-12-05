@@ -44,12 +44,20 @@ The authoritative patch catalog with descriptions and options is generated in RE
   - *Objective*: Eliminate Firebase crash reporting and analytics, and prevent background `UsageCheckIn` session/heartbeat reporting.
   - *How*: Removes the `FirebaseAnalytics.getInstance` invocation from `StrideApp.onCreate()V`, replaces the `UsageCheckIn` enqueue method (anchored on its outbound URL guard) with `return-void`, and replaces the `/api/checkin` worker with `return-void`. A dependent manifest step disables `FirebaseInitProvider`, the Firebase component discovery, sessions and measurement services plus the DataTransport backend, removes the advertising identifier and ad-services permissions, and sets the Firebase collection opt-out flags; that step stops the Crashlytics settings and Firebase Installations requests the SDK issues at process start even when the analytics initializer is gone.
 
+### D. Promotional Content Suppression
+
+- **Disable Promo Announcements**:
+  - *Objective*: Stop the app from downloading and showing promotional banners, including the "Instala Stride desde Play Store" card shown to sideloaded installs.
+  - *How*: Resolves the announcements fetch routine by its Supabase endpoint literal and replaces its body with a synchronous empty list, so the caller never suspends and no request leaves the device. The banner, dismissals and cached payload belong to that remote feed.
+
+
 ---
 
 ## 4. Known Limitations
 
 - **Crash Log Sharing**: Stride also keeps a separate first-party crash log under the app's private `crash-logs` directory and shows it to the user to share manually; it is local-only and is not part of the Firebase suppression.
-- **User-Initiated Links**: Help, Telegram, and feedback actions triggered explicitly by user taps remain intact.
+- **User-Initiated Links**: Help, Telegram, Getaway and feedback actions triggered explicitly by user taps remain intact.
+- **Announcement Channel**: Disabling promo announcements stops every server-sent announcement, not only the store banner, so future in-app notices from that feed do not appear.
 
 ---
 
