@@ -60,7 +60,7 @@ The authoritative patch catalog with descriptions and options is generated in RE
 
    The patch installs an in-process proxy over the package manager interface (`ActivityThread.sPackageManager`) and binds it to the system service cache (`ServiceManager.sCache`). Any query returning `PackageInfo` for the application provides the official release certificate across both legacy signature arrays (`signatures`) and modern signing history structures (`signingInfo`). It also clears persisted security verdict keys (`sa`, `se`) from shared preferences and replaces the Pangle SSDK signature reporting helper (`com.pgl.ssdk.t.f`) so runtime queries resolve to the official certificate immediately upon application startup. Because the application reports the official signing certificate across all package manager queries and security helpers, the server never issues the unsafe package security notice.
 
-5. **Bypass Unsafe Package Modal**:
+5. **Skip Unsafe-Package Warning**:
    - **Objective**: Prevent blocking security warning dialogs on startup.
    - **How**: Rewrites the Lynx schema fallback to the template portal and redirects any page that would render the unsafe-package notice to templates, so the blocking security warning never appears.
 
@@ -80,11 +80,11 @@ The authoritative patch catalog with descriptions and options is generated in RE
    - **Objective**: Keep locked premium template styles and features usable in the template editor.
    - **How**: Overrides template purchase feature flags in the template view-model, forcing access and style availability gates to return true while disabling purchase restrictions.
 
-10. **Redirect API to v2 Boot**:
+10. **Use Alternate API Endpoints**:
     - **Objective**: Restore loading of effects, templates, feeds, and commerce/passport features in regions where default API hosts return choking or rate-limiting responses ("Too many people are using this feature now. Try again later").
     - **How**: Performs client-side bytecode const-string rewrites on candidate methods across the DEX string pool, mapping verified functional hosts (`editor-api.capcutapi.com`, `feed-api.capcutapi.com`, `commerce-api.capcutapi.com`, `passport-api.capcutapi.com`) to official alternate v2-boot hosts (`editor-api-v2-boot.capcutapi.com`, `feed-api-v2-boot.capcutapi.com`, `commerce-api-v2-boot.capcutapi.com`, `passport-api-v2-boot.capcutapi.com`). Additionally, the alternate hosts are registered as valid domains in the app's internal network pipeline (`ValidDomainManager`), so feeds and templates load instead of showing a connection error. Note: both `editor-api.capcut.com` and `i18n-api.faceueditor.com` were pruned per Rule R2 as their 2 occurrences each in classes20.dex are non-executable pool entries rather than rewritable bytecode const-strings (all active editor endpoints use `editor-api.capcutapi.com`). Telemetry and tracker hosts (APM/Slardar `mon.*`, Gecko `*gecko*`, AppLog `log.*` / `i.*`, BDTuring `vcs-*`, Pitaya, UserGrowth) are strictly excluded from redirection because their dispatchers are already neutralized in Block Telemetry & Trackers and must remain inactive.
 
-11. **Neutralize Play Billing**:
+11. **Disable CapCut Billing**:
     - **Objective**: Prevent crashes, hangs, and unhandled exceptions when Google Play Billing is invoked on devices without Google Mobile Services.
     - **How**: Stubs `BillingClientImpl.h` (`launchBillingFlow`) and `BillingClientImpl.f` (`isFeatureSupported`) to return `BillingResult` with `BILLING_UNAVAILABLE` (`zzdb.b`), stubs `BillingClientImpl.m` (`startConnection`) to notify `BillingClientStateListener.d` immediately with `BILLING_UNAVAILABLE`, stubs `BillingClientImpl.k` (`queryPurchasesAsync`) to return `BILLING_UNAVAILABLE` with an empty list, forces `BillingClientImpl.g` (`isReady`) to return `false`, and stubs `GoogleBillingService.isSupportGooglePay` and `GoogleIapExternalServiceProvider.isSupportGooglePay` to return `false`.
 
@@ -94,11 +94,11 @@ The authoritative patch catalog with descriptions and options is generated in RE
 
 ### C. Resource and Binary Debloat Axes
 
-1. **Locale Assets Slimmer (`resourcePatch`)**:
+1. **Remove Extra Language Assets (`resourcePatch`)**:
    - **Objective**: Reduce package size by removing unneeded CapCut asset language bundles.
    - **How**: Deletes unselected `assets/locales/*.json` files while preserving English. `res/values-*` string tables are left to the canonical universal Remove Extra Languages patch.
 
-2. **Native Bloat Slimmer (`rawResourcePatch`)**:
+2. **Remove Unused Native Libraries (`rawResourcePatch`)**:
    - **Objective**: Reduce disk space by stripping unused native libraries.
    - **How**: Empties target crash reporter and optional speech recognition binaries directly within the native library directories.
 
@@ -108,9 +108,9 @@ The authoritative patch catalog with descriptions and options is generated in RE
 
 1. **Opt-in Status**:
    Telemetry, resource slimmer, and API v2-boot redirection patches are opt-in and disabled by default.
-2. **Locale Assets Slimmer**:
+2. **Remove Extra Language Assets**:
    Asset language bundles for stripped languages will fall back to English. res/values-* tables are untouched by this patch.
-3. **Native Bloat Slimmer**:
+3. **Remove Unused Native Libraries**:
    Stripping speech recognition and synthesis engines disables voice effects, text-to-speech, and automatic captions.
 
 4. **VPN & Proxy Compatibility**:
@@ -135,7 +135,7 @@ re-verified by hand on every bump.
 - **Unlock Premium Templates**: the gates are the lettered methods `O6`, `R6`, `Q6`, `T6` and `U6` of `CutSamePurchaseViewModel`, each picked by a predicate over `IGeneralTemplatePaidExportFunction` and `IBusinessTemplateExportFunction`.
 - **Unlock Premium**: six of the fourteen gates are lettered methods (`B`, `y`, `x`, `v`, `A`, `t`) of `BusinessManager` selected by predicates; the other eight are stable named methods.
 - **Remove Watermark**: anchors on the lettered methods `C4`, `P0`, `D4`, `F4`, `w4` and `A2` of `WatermarkBusinessFunction`, plus `EditConfig.k`.
-- **Neutralize Play Billing**: anchors on the R8-renamed `BillingClientImpl` methods `h`, `m`, `g`, `f` and `k`, which change letter on every Play Billing bump.
+- **Disable CapCut Billing**: anchors on the R8-renamed `BillingClientImpl` methods `h`, `m`, `g`, `f` and `k`, which change letter on every Play Billing bump.
 - **Bypass Signature Check**: the widest bytecode surface of the set (signature reports, cracking verdicts, the security dialog, the version update gate, the package manager and service manager proxies, and the Pangle SSDK helper), so any of those entry points moving breaks it.
 
 ### B. Breaks on most releases
@@ -145,8 +145,8 @@ stable anchor:
 
 - **Bypass Effects Region Restriction** (the effect configuration builder and `EffectConfiguration.setDeviceId`)
 - **Bypass GeoBlock Region Restriction** (the `GeoBlockConfig` list getters)
-- **Bypass Unsafe Package Modal** (the Lynx schema constructor plus the deeplink and Lynx activities)
-- **Redirect API to v2 Boot** (the host string pool plus `ValidDomainManager`)
+- **Skip Unsafe-Package Warning** (the Lynx schema constructor plus the deeplink and Lynx activities)
+- **Use Alternate API Endpoints** (the host string pool plus `ValidDomainManager`)
 - **VPN & Proxy Compatibility** (`NetworkUtils.g` is lettered; the proxy and VPN probes are named)
 
 ### C. Fails silently
@@ -160,12 +160,12 @@ that renames them still reports a successful patching run while the hook does no
 
 Manifest, asset and resource work does not depend on obfuscated names and survives bumps:
 
-- **Locale Assets Slimmer** and **Native Bloat Slimmer** (asset and native library axes)
-- The manifest purge layers of **Block Telemetry & Trackers** and **Neutralize Play Billing**
+- **Remove Extra Language Assets** and **Remove Unused Native Libraries** (asset and native library axes)
+- The manifest purge layers of **Block Telemetry & Trackers** and **Disable CapCut Billing**
 
 ### Triage order for the next release
 
-1. **Unlock Ultra HD Export**, **Unlock Premium Templates**, **Unlock Premium**, **Remove Watermark**, **Neutralize Play Billing** and **Bypass Signature Check** first: they break on every bump.
+1. **Unlock Ultra HD Export**, **Unlock Premium Templates**, **Unlock Premium**, **Remove Watermark**, **Disable CapCut Billing** and **Bypass Signature Check** first: they break on every bump.
 2. Then the patches in section B, widest surface first.
 3. Then read the applied-hook summary of **Block Telemetry & Trackers** in the run log: a class that moved is skipped without failing the run.
 

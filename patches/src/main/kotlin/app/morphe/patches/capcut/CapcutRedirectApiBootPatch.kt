@@ -133,8 +133,8 @@ private fun escapeSmaliString(value: String): String = buildString {
 
 @Suppress("unused")
 val capcutRedirectApiBootPatch = bytecodePatch(
-    name = "Redirect API to v2 Boot",
-    description = "Loads effects, feeds and templates where default endpoints are blocked by using official alternate endpoints.",
+    name = "Use Alternate API Endpoints",
+    description = "Uses official alternate endpoints when the default effects, feed, or template hosts are blocked.",
     default = false,
 ) {
     compatibleWith(Constants.COMPATIBILITY_CAPCUT)
@@ -145,7 +145,7 @@ val capcutRedirectApiBootPatch = bytecodePatch(
         for (target in FUNCTIONAL_HOST_REDIRECTS) {
             val matches = target.fingerprint.matchAllOrNull()
             if (matches.isNullOrEmpty()) {
-                error("[Redirect API to v2 Boot] Host '${target.oldHost}' not found in DEX.")
+                error("[Use Alternate API Endpoints] Host '${target.oldHost}' not found in DEX.")
             }
             for (match in matches) {
                 val method = match.method
@@ -172,7 +172,7 @@ val capcutRedirectApiBootPatch = bytecodePatch(
                 for (target in FUNCTIONAL_HOST_REDIRECTS) {
                     if (originalString.contains(target.oldHost)) {
                         val reg = (ins as? OneRegisterInstruction)?.registerA
-                            ?: error("[Redirect API to v2 Boot] Instruction at index $index in ${method.definingClass}->${method.name} has no register.")
+                            ?: error("[Use Alternate API Endpoints] Instruction at index $index in ${method.definingClass}->${method.name} has no register.")
                         val newString = originalString.replace(target.oldHost, target.newHost)
                         replacements.add(
                             InstructionReplacement(
@@ -201,7 +201,7 @@ val capcutRedirectApiBootPatch = bytecodePatch(
         for (target in FUNCTIONAL_HOST_REDIRECTS) {
             val count = appliedCounts[target.oldHost] ?: 0
             if (count == 0) {
-                error("[Redirect API to v2 Boot] Host '${target.oldHost}' resolved candidate methods but 0 const-string instructions were rewritten.")
+                error("[Use Alternate API Endpoints] Host '${target.oldHost}' resolved candidate methods but 0 const-string instructions were rewritten.")
             }
         }
 
@@ -209,12 +209,12 @@ val capcutRedirectApiBootPatch = bytecodePatch(
         var patched = totalRewrites
 
         val validDomainMethod = ValidDomainManagerFingerprint.methodOrNull
-            ?: error("[Redirect API to v2 Boot] ValidDomainManager.b fingerprint did not resolve.")
+            ?: error("[Use Alternate API Endpoints] ValidDomainManager.b fingerprint did not resolve.")
         val instructions = validDomainMethod.implementation?.instructions?.toList()
-            ?: error("[Redirect API to v2 Boot] ValidDomainManager.b has no implementation.")
+            ?: error("[Use Alternate API Endpoints] ValidDomainManager.b has no implementation.")
         val returnIndex = instructions.indexOfLast { it.opcode == Opcode.RETURN_VOID }
         if (returnIndex < 0) {
-            error("[Redirect API to v2 Boot] ValidDomainManager.b has no return-void instruction.")
+            error("[Use Alternate API Endpoints] ValidDomainManager.b has no return-void instruction.")
         }
 
         validDomainMethod.addInstructions(
@@ -251,6 +251,6 @@ val capcutRedirectApiBootPatch = bytecodePatch(
         patched++
 
         val breakdown = FUNCTIONAL_HOST_REDIRECTS.joinToString(", ") { "${it.oldHost}: ${appliedCounts[it.oldHost] ?: 0}" }
-        println("[Redirect API to v2 Boot] Applied $patched hooks ($totalRewrites rewrites) -> $breakdown, alternate v2-boot hosts allowed in ValidDomainManager.")
+        println("[Use Alternate API Endpoints] Applied $patched hooks ($totalRewrites rewrites) -> $breakdown, alternate v2-boot hosts allowed in ValidDomainManager.")
     }
 }

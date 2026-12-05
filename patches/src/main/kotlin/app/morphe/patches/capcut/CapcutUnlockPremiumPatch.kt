@@ -152,7 +152,7 @@ private object BusinessManagerTFingerprint : Fingerprint(
 @Suppress("unused")
 val capcutUnlockPremiumPatch = bytecodePatch(
     name = "Unlock Premium",
-    description = "Forces CapCut VIP gates to return true (SubscribeImpl, PayVipImpl, UserVipInfo, UserDetailInfo, VipUserServiceImpl, SubscribeCloudImpl) plus central account status flags (BusinessManager). Cloud-gated assets may still fail.",
+    description = "Unlocks local VIP gates; cloud-gated assets may still fail.",
     default = true,
 ) {
     compatibleWith(Constants.COMPATIBILITY_CAPCUT)

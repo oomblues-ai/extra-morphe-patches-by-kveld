@@ -41,8 +41,8 @@ private const val TEMPLATE_PORTAL_URL =
 
 @Suppress("unused")
 val capcutBypassUnsafeModalPatch = bytecodePatch(
-    name = "Bypass Unsafe Package Modal",
-    description = "Stops the blocking security notice: the unsafe-package fallback opens the template portal instead, and any page that would render that notice is redirected to templates.",
+    name = "Skip Unsafe-Package Warning",
+    description = "Redirects the unsafe-package warning to the template portal instead of blocking the app.",
     default = true,
 ) {
     compatibleWith(Constants.COMPATIBILITY_CAPCUT)
@@ -50,13 +50,13 @@ val capcutBypassUnsafeModalPatch = bytecodePatch(
     execute {
         val method = LynxUnsafeModalDefaultFingerprint.method
         val instructions = method.implementation?.instructions?.toList()
-            ?: error("[Bypass Unsafe Package Modal] Target <init> has no instructions.")
+            ?: error("[Skip Unsafe-Package Warning] Target <init> has no instructions.")
 
         val matches = instructions.mapIndexedNotNull { index, ins ->
             val ref = (ins as? ReferenceInstruction)?.reference
             if (ref is StringReference && ref.string == UNSAFE_MODAL_URL) {
                 val reg = (ins as? OneRegisterInstruction)?.registerA
-                    ?: error("[Bypass Unsafe Package Modal] const-string has no register.")
+                    ?: error("[Skip Unsafe-Package Warning] const-string has no register.")
                 index to reg
             } else {
                 null
@@ -64,7 +64,7 @@ val capcutBypassUnsafeModalPatch = bytecodePatch(
         }
 
         if (matches.isEmpty()) {
-            error("[Bypass Unsafe Package Modal] Unsafe modal URL default not found.")
+            error("[Skip Unsafe-Package Warning] Unsafe modal URL default not found.")
         }
 
         matches.sortedByDescending { it.first }.forEach { (index, reg) ->
@@ -78,7 +78,7 @@ val capcutBypassUnsafeModalPatch = bytecodePatch(
         redirectUnsafeModalIntent(LynxModalHostFingerprint.method)
 
         val hooks = matches.size + 2
-        println("[Bypass Unsafe Package Modal] Applied $hooks hook(s) -> security notice blocked.")
+        println("[Skip Unsafe-Package Warning] Applied $hooks hook(s) -> security notice blocked.")
     }
 }
 

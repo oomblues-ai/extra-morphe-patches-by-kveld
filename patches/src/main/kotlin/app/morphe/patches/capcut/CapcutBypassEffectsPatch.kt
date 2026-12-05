@@ -39,7 +39,7 @@ private object EffectConfigurationSetDeviceIdFingerprint : Fingerprint(
 @Suppress("unused")
 val capcutBypassEffectsPatch = bytecodePatch(
     name = "Bypass Effects Region Restriction",
-    description = "Fixes effects, transitions, and templates failing to load (ByteDance Shark WAF block) by spoofing device_platform to 'windows' and using a stable per-install device identifier in effect requests.",
+    description = "Restores effects, transitions, and templates blocked by the region check.",
     default = true,
 ) {
     compatibleWith(Constants.COMPATIBILITY_CAPCUT)

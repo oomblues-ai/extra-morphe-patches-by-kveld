@@ -123,7 +123,7 @@ private object PglSignatureReportFingerprint : Fingerprint(
 @Suppress("unused")
 val capcutBypassSignaturePatch = bytecodePatch(
     name = "Bypass Signature Check",
-    description = "Spoofs the official APK signature (SHA-256) for tamper telemetry, drops the server-driven signature blacklist, silences the abnormal-source toast, and disables the Godzilla inject-detect gate so re-signed builds are not blocked.",
+    description = "Passes CapCut's local signature checks so re-signed builds run.",
     default = true,
 ) {
     compatibleWith(Constants.COMPATIBILITY_CAPCUT)

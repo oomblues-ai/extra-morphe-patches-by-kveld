@@ -7,8 +7,8 @@ import app.morphe.patches.shared.LocaleUtils
 
 @Suppress("unused")
 val capcutLocaleSlimmerPatch = resourcePatch(
-    name = "Locale Assets Slimmer",
-    description = "Strips unselected CapCut asset locale bundles (assets/locales/*.json) from the APK. English is always preserved. For res/values-* string tables use the canonical universal Remove Extra Languages patch.",
+    name = "Remove Extra Language Assets",
+    description = "Removes unselected CapCut asset locale bundles; English is always kept.",
     default = false,
 ) {
     compatibleWith(Constants.COMPATIBILITY_CAPCUT)
@@ -29,7 +29,7 @@ val capcutLocaleSlimmerPatch = resourcePatch(
         }
 
         if (assetsLocalesDir == null || !assetsLocalesDir.exists() || !assetsLocalesDir.isDirectory) {
-            println("[CapCut Locale Assets Slimmer] Skipped: assets/locales directory not found.")
+            println("[CapCut Remove Extra Language Assets] Skipped: assets/locales directory not found.")
             return@execute
         }
 
@@ -66,11 +66,11 @@ val capcutLocaleSlimmerPatch = resourcePatch(
         }
 
         if (strippedAssetFilesCount == 0) {
-            println("[CapCut Locale Assets Slimmer] No unselected asset locale files found to strip (retained locales: ${selectedLocales.sorted().joinToString(", ")}).")
+            println("[CapCut Remove Extra Language Assets] No unselected asset locale files found to strip (retained locales: ${selectedLocales.sorted().joinToString(", ")}).")
             return@execute
         }
 
         val savedFormatted = LocaleUtils.formatBytes(savedBytes)
-        println("[CapCut Locale Assets Slimmer] Stripped $strippedAssetFilesCount unselected asset locale files -> Saved $savedFormatted (retained locales: ${selectedLocales.sorted().joinToString(", ")})")
+        println("[CapCut Remove Extra Language Assets] Stripped $strippedAssetFilesCount unselected asset locale files -> Saved $savedFormatted (retained locales: ${selectedLocales.sorted().joinToString(", ")})")
     }
 }

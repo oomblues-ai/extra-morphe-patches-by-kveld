@@ -19,8 +19,8 @@ private val EMPTY_STUB_BYTES = byteArrayOf()
 
 @Suppress("unused")
 val capcutNativeSlimmerPatch = rawResourcePatch(
-    name = "Native Bloat Slimmer",
-    description = "Strips non-essential companion native libraries by zeroing bytes in-situ. Always zeroes AppLovin ad crash reporter. WARNING: Stripping speech recognition and synthesis engines (libspeech*.so) disables voice recognition, voiceover captions, and speech-to-text features.",
+    name = "Remove Unused Native Libraries",
+    description = "Zeroes unused companion native libraries; disabling speech engines breaks voice features.",
     default = false,
 ) {
     compatibleWith(Constants.COMPATIBILITY_CAPCUT)

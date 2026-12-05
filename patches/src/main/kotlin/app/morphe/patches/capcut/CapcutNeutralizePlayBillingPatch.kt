@@ -20,7 +20,7 @@ private val capcutBillingResourcePatch = resourcePatch(
     execute {
         val manifestFile = get("AndroidManifest.xml")
         if (!manifestFile.exists()) {
-            println("[Neutralize Play Billing] Skipped: AndroidManifest.xml not found.")
+            println("[Disable CapCut Billing] Skipped: AndroidManifest.xml not found.")
             return@execute
         }
 
@@ -32,7 +32,7 @@ private val capcutBillingResourcePatch = resourcePatch(
                 "com.android.billingclient.api.ProxyBillingActivityV2",
             )
 
-            println("[Neutralize Play Billing] Stripped ${stripped.size} permission(s) and disabled $disabled component(s) in AndroidManifest.xml.")
+            println("[Disable CapCut Billing] Stripped ${stripped.size} permission(s) and disabled $disabled component(s) in AndroidManifest.xml.")
         }
     }
 }
@@ -95,8 +95,8 @@ private object GoogleIapExternalServiceProviderIsSupportGooglePayFingerprint : F
 
 @Suppress("unused")
 val capcutNeutralizePlayBillingPatch = bytecodePatch(
-    name = "Neutralize Play Billing",
-    description = "Stubs Google Play Billing client calls and disables billing manifest components for graceful degradation on devices without GMS.",
+    name = "Disable CapCut Billing",
+    description = "Makes Play Billing unavailable so CapCut falls back cleanly without Google Play.",
     default = false,
 ) {
     compatibleWith(Constants.COMPATIBILITY_CAPCUT)
@@ -165,6 +165,6 @@ val capcutNeutralizePlayBillingPatch = bytecodePatch(
         GoogleIapExternalServiceProviderIsSupportGooglePayFingerprint.method.replaceWithReturnBoolean(false)
         patched++
 
-        println("[Neutralize Play Billing] Applied $patched hooks -> Play Billing client calls stubbed to fail closed.")
+        println("[Disable CapCut Billing] Applied $patched hooks -> Play Billing client calls stubbed to fail closed.")
     }
 }
