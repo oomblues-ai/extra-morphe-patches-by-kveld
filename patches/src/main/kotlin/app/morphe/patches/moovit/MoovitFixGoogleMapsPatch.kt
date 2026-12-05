@@ -39,7 +39,7 @@ private val moovitMapsApiKeyResourcePatch = resourcePatch(
     execute {
         val key = mapsApiKeyOption.value
         if (key.isNullOrBlank()) {
-            println("[Fix Google Maps] Skipped custom API key injection: no mapsApiKey provided. Signature spoofing still applies, but Google Maps tiles may stay blank. See docs/apps/moovit.md, section Fix Google Maps.")
+            println("[Restore Google Maps] Skipped custom API key injection: no mapsApiKey provided. Signature spoofing still applies, but Google Maps tiles may stay blank. See docs/apps/moovit.md, section Restore Google Maps.")
             return@execute
         }
 
@@ -69,7 +69,7 @@ private val moovitMapsApiKeyResourcePatch = resourcePatch(
             }
         }
 
-        println("[Fix Google Maps] Injected custom Google Maps API key into AndroidManifest.xml and strings.xml.")
+        println("[Restore Google Maps] Injected custom Google Maps API key into AndroidManifest.xml and strings.xml.")
     }
 }
 
@@ -80,7 +80,7 @@ private val acquireMapViewFactoryFingerprint = Fingerprint(
 
 @Suppress("unused")
 val moovitFixGoogleMapsPatch = bytecodePatch(
-    name = "Fix Google Maps",
+    name = "Restore Google Maps",
     description = "Restores Google Maps rendering by spoofing the original package signature to Google Play Services.",
     default = true,
 ) {
@@ -110,7 +110,7 @@ val moovitFixGoogleMapsPatch = bytecodePatch(
                 """,
             )
         }
-        println("[Fix Google Maps] Injected signature spoofing initializer into MoovitAppApplication.attachBaseContext -> Maps rendering restored.")
+        println("[Restore Google Maps] Injected signature spoofing initializer into MoovitAppApplication.attachBaseContext -> Maps rendering restored.")
 
         if (forceGoogleMapsOption.value == true) {
             val targetMethod = acquireMapViewFactoryFingerprint.method
@@ -119,7 +119,7 @@ val moovitFixGoogleMapsPatch = bytecodePatch(
                 0,
                 "sget-object $paramReg, Lcom/moovit/map/MapImplType;->GOOGLE:Lcom/moovit/map/MapImplType;",
             )
-            println("[Fix Google Maps] Forced Google Maps engine in map factory selector.")
+            println("[Restore Google Maps] Forced Google Maps engine in map factory selector.")
         }
     }
 }

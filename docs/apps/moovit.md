@@ -42,9 +42,9 @@ The authoritative patch catalog with descriptions and options is generated in RE
    - **Objective**: Neutralize runtime telemetry and tracking calls.
    - **How**: Short-circuits AppsFlyer, Braze, and Inneractive dispatchers and strips tracking permissions.
 
-2. **Fix Google Maps**:
+2. **Restore Google Maps**:
    - **Objective**: Prevent map tile rendering failures on re-signed builds.
-   - **How**: Spoofs original package signatures communicated to Google Play Services and, when a user-owned Google Maps API key is provided, injects it into AndroidManifest.xml and application strings. The patch spoofs the original package signature and emits a "[Fix Google Maps] Signature spoof active/inactive" verdict line to the user log. Also logs `[Fix Google Maps] SigningInfo spoof active (sha1=...).` or `[Fix Google Maps] Setup note: signingInfo NOT spoofed (<reason>).` to diagnose SigningInfo spoofing. Also probes Google Play Services availability, logging `[Fix Google Maps] Play Services availability: <code>.` to diagnose Google engine support. Provides an opt-in toggle (`forceGoogleMaps`, default `false`) to force the Google Maps engine in the map factory selector instead of the region default. Use this option to validate Google Maps rendering on test devices or in transit regions normally served by OSM/Nutiteq.
+   - **How**: Spoofs original package signatures communicated to Google Play Services and, when a user-owned Google Maps API key is provided, injects it into AndroidManifest.xml and application strings. The patch spoofs the original package signature and emits a "[Restore Google Maps] Signature spoof active/inactive" verdict line to the user log. Also logs `[Restore Google Maps] SigningInfo spoof active (sha1=...).` or `[Restore Google Maps] Setup note: signingInfo NOT spoofed (<reason>).` to diagnose SigningInfo spoofing. Also probes Google Play Services availability, logging `[Restore Google Maps] Play Services availability: <code>.` to diagnose Google engine support. Provides an opt-in toggle (`forceGoogleMaps`, default `false`) to force the Google Maps engine in the map factory selector instead of the region default. Use this option to validate Google Maps rendering on test devices or in transit regions normally served by OSM/Nutiteq.
 
    #### Google Maps API Key Setup Guide
 
@@ -88,18 +88,18 @@ The authoritative patch catalog with descriptions and options is generated in RE
    - To avoid unexpected charges, set up a budget alert in **Billing > Budgets & alerts** (e.g. at USD 1.00).
 
    ##### Step 4: Configure the Patch Option (Optional)
-   - In **Morphe Manager**: Select Moovit, configure the options for the **Fix Google Maps** patch, and paste your key into the `mapsApiKey` option field before patching.
+   - In **Morphe Manager**: Select Moovit, configure the options for the **Restore Google Maps** patch, and paste your key into the `mapsApiKey` option field before patching.
    - In **Morphe CLI**: Pass the key through the `mapsApiKey` patch option using your build environment's documented patch-option flag or configuration file.
    - Leaving the option empty is allowed: patching succeeds, but Google Maps rendering is not guaranteed.
 
    ##### Step 5: Verification & Logs
    When a valid key is provided, the patcher log confirms injection during the build:
    ```text
-   [Fix Google Maps] Injected custom Google Maps API key into AndroidManifest.xml and strings.xml.
+   [Restore Google Maps] Injected custom Google Maps API key into AndroidManifest.xml and strings.xml.
    ```
    If the `mapsApiKey` option is omitted or left blank, patching continues and the log reports the degraded state:
    ```text
-   [Fix Google Maps] Skipped custom API key injection: no mapsApiKey provided. Signature spoofing still applies, but Google Maps tiles may stay blank. See docs/apps/moovit.md, section Fix Google Maps.
+   [Restore Google Maps] Skipped custom API key injection: no mapsApiKey provided. Signature spoofing still applies, but Google Maps tiles may stay blank. See docs/apps/moovit.md, section Restore Google Maps.
    ```
 
 3. **Use Places API (New)**:
@@ -128,7 +128,7 @@ None related to resource trimming.
 
 ## 5. Known Limitations
 
-If map tiles stay blank, set a personal Google Maps API key through the `mapsApiKey` option first, then capture the "[Fix Google Maps]" verdict lines from the log when reporting.
+If map tiles stay blank, set a personal Google Maps API key through the `mapsApiKey` option first, then capture the "[Restore Google Maps]" verdict lines from the log when reporting.
 
 If search returns only stops/lines and no Places/Locations section, verify that **Places API (New)** and **Geocoding API** are enabled and allowed by the API key restrictions. The **Use Places API (New)** patch must also be enabled.
 
