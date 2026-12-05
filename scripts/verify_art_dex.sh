@@ -25,18 +25,57 @@ select_device() {
     fi
 
     local devices=()
-    mapfile -t devices < <(adb devices 2>/dev/null | awk 'NR>1 && $2=="device" {print $1}')
-    local count="${#devices[@]}"
+    mapfile -t devices < <(adb devices 2>/dev/null | tr -d '\r' | awk 'NR>1 && $2=="device" {print $1}')
 
-    if [[ "$count" -eq 1 ]]; then
-        export ANDROID_SERIAL="${devices[0]}"
+    local usb_devices=()
+    local waydroid_devices=()
+    local ignored_devices=()
+    local serial
+    for serial in "${devices[@]}"; do
+        if [[ "$serial" =~ ^192\.168\.240\.[0-9]+(:[0-9]+)?$ || "$serial" =~ ^waydroid(:[0-9]+)?$ ]]; then
+            waydroid_devices+=("$serial")
+        elif [[ "$serial" =~ :[0-9]+$ || "$serial" == *._adb* ]]; then
+            ignored_devices+=("$serial")
+        else
+            usb_devices+=("$serial")
+        fi
+    done
+
+    local usb_count="${#usb_devices[@]}"
+    local waydroid_count="${#waydroid_devices[@]}"
+    local ignored_count="${#ignored_devices[@]}"
+
+    if [[ "$usb_count" -eq 1 ]]; then
+        export ANDROID_SERIAL="${usb_devices[0]}"
         return 0
     fi
 
-    echo "$TAG ERROR: Expected 1 connected device in 'device' state, found $count." >&2
-    echo "$TAG Connected devices:" >&2
-    adb devices -l 2>/dev/null | awk -v tag="$TAG" 'NR>1 && NF {print tag "   " $0}' >&2
-    echo "$TAG Please set ANDROID_SERIAL=<serial> and re-run." >&2
+    if [[ "$usb_count" -gt 1 ]]; then
+        echo "$TAG ERROR: Expected 1 local USB device in 'device' state, found $usb_count." >&2
+        echo "$TAG Connected devices:" >&2
+        adb devices -l 2>/dev/null | awk -v tag="$TAG" 'NR>1 && NF {print tag "   " $0}' >&2
+        echo "$TAG Please set ANDROID_SERIAL=<serial> and re-run." >&2
+        exit 2
+    fi
+
+    if [[ "$waydroid_count" -eq 1 ]]; then
+        export ANDROID_SERIAL="${waydroid_devices[0]}"
+        return 0
+    fi
+
+    if [[ "$waydroid_count" -gt 1 ]]; then
+        echo "$TAG ERROR: Expected 1 Waydroid device in 'device' state, found $waydroid_count." >&2
+        echo "$TAG Connected devices:" >&2
+        adb devices -l 2>/dev/null | awk -v tag="$TAG" 'NR>1 && NF {print tag "   " $0}' >&2
+        echo "$TAG Please set ANDROID_SERIAL=<serial> and re-run." >&2
+        exit 2
+    fi
+
+    echo "$TAG ERROR: No local USB or Waydroid device found in 'device' state." >&2
+    if [[ "$ignored_count" -gt 0 ]]; then
+        echo "$TAG Ignored wireless/network ADB targets: ${ignored_devices[*]}" >&2
+    fi
+    echo "$TAG Connect a local USB device, start Waydroid, or set ANDROID_SERIAL=<serial> to override." >&2
     exit 2
 }
 
