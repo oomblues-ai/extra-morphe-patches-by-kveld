@@ -49,8 +49,8 @@ object Constants {
     )
 
     const val TWITTER_PACKAGE_NAME = "com.twitter.android"
-    const val TWITTER_TARGET_VERSION = "12.46.1-prod.01"
-    const val TWITTER_INPUT_SHA256 = "2ca1ece14186a74b1e4013693296ffc06afaf98900218612d032be1ca708cf15"
+    const val TWITTER_TARGET_VERSION = "12.48.1-prod.01"
+    const val TWITTER_INPUT_SHA256 = "6b3d2bda5dfc1c1df9fc5a5c4328a64edd1b31ccaa06c95c4e028dae19cd84fc"
 
     val COMPATIBILITY_TWITTER = Compatibility(
         name = "X",
@@ -60,7 +60,7 @@ object Constants {
         targets = listOf(
             AppTarget(
                 version = TWITTER_TARGET_VERSION,
-                description = "Download $TWITTER_PACKAGE_NAME v$TWITTER_TARGET_VERSION (APKM) arm64-v8a 480-640dpi versionCode 312461001 (BUNDLE 28 S) from APKMirror",
+                description = "Download $TWITTER_PACKAGE_NAME v$TWITTER_TARGET_VERSION (APKM) arm64-v8a 480-640dpi versionCode 312481001 (BUNDLE 28 S) from APKMirror",
             )
         )
     )
