@@ -105,23 +105,6 @@ To use them, add `kveld9/kveld-morphe-patches` as a second source in Morphe Mana
 </details>
 
 <details>
-<summary>X&nbsp;&nbsp;•&nbsp;&nbsp;<b>2 patches</b></summary>
-<br>
-
-**Supported versions:**
-
-| 12.46.1-prod.01 |
-| :---: |
-| Download com.twitter.android v12.46.1-prod.01 (APKM) arm64-v8a 480-640dpi versionCode 312461001 (BUNDLE 28 S) from APKMirror |
-
-| Patch | Description | Options |
-|----------|----------------|-----------|
-| **Background Slimmer** | Disables background periodic jobs, home screen widgets, and companion services to reduce resource usage. | • Disable WorkManager and Boot Receivers<br>• Disable Home Screen Widgets<br>• Disable Cast and NFC Companion Services |
-| **Block Telemetry & Trackers** | Blocks tracking services, analytics collection, and advertising identifiers, redirects Braze and Sentry endpoints to 0.0.0.0, and purges Sentry manifest metadata. | • Block Payments & Anti-Fraud Telemetry |
-
-</details>
-
-<details>
 <summary>NokoPrint - WiFi, Bluetooth, USB&nbsp;&nbsp;•&nbsp;&nbsp;<b>7 patches</b></summary>
 <br>
 
@@ -133,11 +116,11 @@ To use them, add `kveld9/kveld-morphe-patches` as a second source in Morphe Mana
 
 | Patch | Description | Options |
 |----------|----------------|-----------|
+| **Allow LAN Printer Connections** | Allows cleartext HTTP for LAN printers and trusts user certificates. |  |
 | **Block Ads** | Blocks ad loaders and unlocks ad-free status. |  |
 | **Block Trackers** | Blocks analytics and ad tracking. |  |
-| **Printer-Compatible Connections** | Keeps HTTP cleartext for LAN printers and driver downloads and trusts user certificates. Less strict than stock; on by default because some printers need it, disable for maximum strictness. |  |
+| **Disable Other Store Billing** | Disables billing components for app stores you do not use. |  |
 | **Remove Extra Files** | Deletes hidden ad files and trackers to shrink the app. |  |
-| **Remove Extra Stores** | Disables payment components for other app stores you do not use. |  |
 | **Skip Welcome Screen** | Skips the first-launch popup (the About menu still works). |  |
 | **Stop Background Sync** | Stops background tasks that drain the battery. |  |
 
@@ -156,18 +139,18 @@ To use them, add `kveld9/kveld-morphe-patches` as a second source in Morphe Mana
 | Patch | Description | Options |
 |----------|----------------|-----------|
 | **Block Telemetry & Trackers** | Neutralizes Google AppMeasurement, AppsFlyer, ByteDance AppLog, APM/Slardar, Gecko, Pitaya, BDTuring, and UserGrowth event dispatchers. |  |
-| **Bypass Effects Region Restriction** | Fixes effects, transitions, and templates failing to load (ByteDance Shark WAF block) by spoofing device_platform to 'windows' and using a stable per-install device identifier in effect requests. |  |
+| **Bypass Effects Region Restriction** | Restores effects, transitions, and templates blocked by the region check. |  |
 | **Bypass GeoBlock Region Restriction** | Forces CapCut GeoBlock config lists (cert, dock, entrance, page, scheme) to empty so region-blocked surfaces stay enabled. Server-refused content may still fail to load. |  |
-| **Bypass Signature Check** | Spoofs the official APK signature (SHA-256) for tamper telemetry, drops the server-driven signature blacklist, silences the abnormal-source toast, and disables the Godzilla inject-detect gate so re-signed builds are not blocked. |  |
-| **Bypass Unsafe Package Modal** | Stops the blocking security notice: the unsafe-package fallback opens the template portal instead, and any page that would render that notice is redirected to templates. |  |
-| **Locale Assets Slimmer** | Strips unselected CapCut asset locale bundles (assets/locales/*.json) from the APK. English is always preserved. For res/values-* string tables use the canonical universal Remove Extra Languages patch. | • Locales to keep |
-| **Native Bloat Slimmer** | Strips non-essential companion native libraries by zeroing bytes in-situ. Always zeroes AppLovin ad crash reporter. WARNING: Stripping speech recognition and synthesis engines (libspeech*.so) disables voice recognition, voiceover captions, and speech-to-text features. | • Trim Speech Engines (Breaks Voice Features) |
-| **Neutralize Play Billing** | Stubs Google Play Billing client calls and disables billing manifest components for graceful degradation on devices without GMS. |  |
-| **Redirect API to v2 Boot** | Loads effects, feeds and templates where default endpoints are blocked by using official alternate endpoints. |  |
+| **Bypass Signature Check** | Passes CapCut's local signature checks so re-signed builds run. |  |
+| **Disable CapCut Billing** | Makes Play Billing unavailable so CapCut falls back cleanly without Google Play. |  |
+| **Remove Extra Language Assets** | Removes unselected CapCut asset locale bundles; English is always kept. | • Locales to keep |
+| **Remove Unused Native Libraries** | Zeroes unused companion native libraries; disabling speech engines breaks voice features. | • Trim Speech Engines (Breaks Voice Features) |
 | **Remove Watermark** | Forces CapCut watermark-removal gates and default ending gate to allow export without watermark or outro. |  |
-| **Unlock Premium** | Forces CapCut VIP gates to return true (SubscribeImpl, PayVipImpl, UserVipInfo, UserDetailInfo, VipUserServiceImpl, SubscribeCloudImpl) plus central account status flags (BusinessManager). Cloud-gated assets may still fail. |  |
+| **Skip Unsafe-Package Warning** | Redirects the unsafe-package warning to the template portal instead of blocking the app. |  |
+| **Unlock Premium** | Unlocks local VIP gates; cloud-gated assets may still fail. |  |
 | **Unlock Premium Templates** | Marks premium template styles as available so locked template features stay usable. |  |
 | **Unlock Ultra HD Export** | Forces CapCut Ultra HD / high-resolution export gates to unlocked so 4K export options stay available. |  |
+| **Use Alternate API Endpoints** | Uses official alternate endpoints when the default effects, feed, or template hosts are blocked. |  |
 | **VPN & Proxy Compatibility** | Keeps region-restricted effects and tools working when the device connects through a VPN or an HTTP proxy. |  |
 
 </details>
@@ -185,8 +168,8 @@ To use them, add `kveld9/kveld-morphe-patches` as a second source in Morphe Mana
 | Patch | Description | Options |
 |----------|----------------|-----------|
 | **Block Telemetry & Trackers** | Neutralizes AppsFlyer, Braze, and Inneractive DEX dispatchers, disables analytics services/providers, and strips advertising permissions. |  |
-| **Fix Google Maps** | Restores Google Maps rendering by spoofing the original package signature to Google Play Services. | • Google Maps Platform API key<br>• Force Google Maps engine |
 | **Remove Ads** | Hides banner and inline ads and neutralizes ad unit ID lookups. |  |
+| **Restore Google Maps** | Restores Google Maps rendering by spoofing the original package signature to Google Play Services. | • Google Maps Platform API key<br>• Force Google Maps engine |
 | **Suppress Paywalls** | Suppresses subscription paywalls, onboarding upgrade dialogs, and promotional cards. |  |
 | **Unlock Moovit+** | Unlocks Moovit+ premium subscription features locally, including address search in favorites. |  |
 | **Use Places API (New)** | Switches search autocomplete from Places API (Legacy) to Places API (New). Legacy Places is not available in new Cloud projects. Requires Places API (New) to be enabled for the API key. |  |
@@ -206,10 +189,27 @@ To use them, add `kveld9/kveld-morphe-patches` as a second source in Morphe Mana
 | Patch | Description | Options |
 |----------|----------------|-----------|
 | **Block Telemetry & Trackers** | Neutralizes Google AppMeasurement, Firebase Analytics, and Firebase Crashlytics event dispatchers at bytecode entrypoints. |  |
-| **Bypass SUBE NFC antenna check** | Bypasses the com.nxp.mifare system feature check in SUBE so the app runs on devices whose ROM does not declare NXP Mifare support. |  |
-| **Cut Firebase Entirely** | Rewrites the Firebase Installations API endpoint (firebaseinstallations.googleapis.com) to 0.0.0.0 in DEX bytecode across all classes, severing background FID registration and installation auth tokens. WARNING: Breaks push notifications (FCM) and cloud messaging. |  |
+| **Bypass NFC Antenna Check** | Bypasses the NXP Mifare feature check so the app runs without it. |  |
 | **Cut Firebase Manifest** | Disables Firebase Cloud Messaging services and instance ID receivers in AndroidManifest.xml. Breaks push notifications and FCM background delivery. |  |
+| **Disable Firebase Entirely** | Cuts Firebase registration and messaging; breaks push notifications. |  |
 | **SUBE Telemetry Manifest Purge** | Strips advertising permissions, disables measurement services, providers, and install receivers, and injects opt-out metadata flags in AndroidManifest.xml. |  |
+
+</details>
+
+<details>
+<summary>X&nbsp;&nbsp;•&nbsp;&nbsp;<b>2 patches</b></summary>
+<br>
+
+**Supported versions:**
+
+| 12.48.1-prod.01 |
+| :---: |
+| Download com.twitter.android v12.48.1-prod.01 (APKM) arm64-v8a 480-640dpi versionCode 312481001 (BUNDLE 28 S) from APKMirror |
+
+| Patch | Description | Options |
+|----------|----------------|-----------|
+| **Block Telemetry & Trackers** | Blocks tracking services, analytics collection, and advertising identifiers, redirects Braze and Sentry endpoints to 0.0.0.0, and purges Sentry manifest metadata. | • Block Payments & Anti-Fraud Telemetry |
+| **Reduce Background Activity** | Disables background periodic jobs, home screen widgets, and companion services to reduce resource usage. | • Disable WorkManager and Boot Receivers<br>• Disable Home Screen Widgets<br>• Disable Cast and NFC Companion Services |
 
 </details>
 
@@ -246,6 +246,7 @@ To use them, add `kveld9/kveld-morphe-patches` as a second source in Morphe Mana
 |----------|----------------|-----------|
 | **Block Trackers** | Stops analytics and usage reporting. |  |
 | **Device Privacy Guard** | Hides hardware IDs and lets Bluetooth work without location. |  |
+| **Enable Features on Non-Xiaomi Phones** | Enables full features on Samsung, Pixel, and other non-Xiaomi phones. |  |
 | **Offline Only** | Fully disconnects the app from the internet. Pair your earbuds first. |  |
 | **Run on Rooted Devices** | Lets the app run on rooted phones and network tools without crashing. |  |
 | **Safer Connections** | Blocks unencrypted traffic and disables certificate pinning. |  |
@@ -253,7 +254,6 @@ To use them, add `kveld9/kveld-morphe-patches` as a second source in Morphe Mana
 | **Skip Popups & Tutorials** | Skips startup agreements, tutorials, and promo banners. |  |
 | **Stop Background Activity** | Stops persistent notifications and background battery drain. |  |
 | **Unlock Sound Features** | Enables spatial audio and hearing features on all devices. |  |
-| **Unlock for Other Phones** | Enables full features on Samsung, Pixel, and other non-Xiaomi phones. |  |
 | **Update Without Account** | Lets guests check and install earbud firmware updates. |  |
 
 </details>
@@ -264,9 +264,9 @@ To use them, add `kveld9/kveld-morphe-patches` as a second source in Morphe Mana
 
 **Supported versions:**
 
-| 1.0.19-direct |
+| 1.1.1-direct |
 | :---: |
-| Download com.vythera.stride v1.0.19-direct (APK) from GitHub Releases |
+| Download com.vythera.stride v1.1.1-direct (APK) from GitHub Releases |
 
 | Patch | Description | Options |
 |----------|----------------|-----------|
@@ -292,7 +292,7 @@ To use them, add `kveld9/kveld-morphe-patches` as a second source in Morphe Mana
 
 | Patch | Description | Options |
 |----------|----------------|-----------|
-| **Enable Prime membership** | Enables app features locked behind the subscription paywall. |  |
+| **Enable Prime Membership** | Enables Prime features locked behind the subscription paywall. |  |
 
 </details>
 

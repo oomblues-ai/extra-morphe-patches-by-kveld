@@ -1,3 +1,21 @@
+## [1.35.1](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/compare/v1.35.0...v1.35.1) (2026-12-07)
+
+### Bug Fixes
+
+* **adb:** prefer local USB and Waydroid over wireless targets ([3b931a2](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/3b931a270d7b60f8b979ef964532dbcdbc70b20d))
+* **stride:** support Stride 1.1.1 ([fb3c54f](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/fb3c54f965c6f4cb82ce65b1ab4369a8c418ff98))
+* **twitter:** support 12.48.1-prod.01 ([c81e2b1](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/c81e2b1552f2a17be99d4aada91f0b927246615e))
+
+### Code Refactoring
+
+* **capcut:** clarify patch names and descriptions ([822ffaf](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/822ffaf98a7905a08d84f28a4c8ca1dbbece87d4))
+* **ibispaint:** capitalize Prime membership patch ([44004e8](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/44004e8f599ef58c12fff038eee82b31b223b007))
+* **moovit:** rename Google Maps patch ([01c3a60](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/01c3a60ebd75f556aa6febdf8df83c93cba4b753))
+* **nokoprint:** clarify store and printer patch names ([6704009](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/67040094b5c55403eeb0f5567f7c7e358a34839b))
+* **sube:** clarify NFC and Firebase patch names ([2820c52](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/2820c52c3b44bd4aba8811778a659958335a42ae))
+* **twitter:** rename background activity patch ([eaf217c](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/eaf217c066b1b63f5a500ec72b296503d4bd00d5))
+* **xiaomi:** rename non-Xiaomi phone unlock patch ([074c838](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/074c838a1ca72b7f2669310df93b369129ea1e00))
+
 ## [1.35.0](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/compare/v1.34.7...v1.35.0) (2026-12-05)
 
 ### Bug Fixes
